@@ -4,7 +4,7 @@
   "level": "中級",
   "levelEn": "Intermediate",
   "date": "2026/11/29 号",
-  "image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80",
+  "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Crect width='800' height='450' fill='%23f0fdf4'/%3E%3Crect x='210' y='55' width='168' height='330' rx='28' fill='%230f172a'/%3E%3Crect x='226' y='84' width='136' height='272' rx='8' fill='%23ffffff'/%3E%3Ccircle cx='294' cy='216' r='44' fill='%2322c55e'/%3E%3Cpath d='M274 216 L288 232 L316 200' stroke='%23fff' stroke-width='8' fill='none' stroke-linecap='round'/%3E%3Cpath d='M430 165 Q484 216 430 268 M464 140 Q536 216 464 292' stroke='%230284c7' stroke-width='10' fill='none' stroke-linecap='round'/%3E%3Crect x='550' y='155' width='104' height='122' rx='16' fill='%230284c7'/%3E%3Ctext x='602' y='234' font-size='46' font-weight='bold' fill='%23fff' text-anchor='middle' font-family='sans-serif'%3E¥%3C/text%3E%3C/svg%3E",
   "titleRuby": "<ruby>日本<rt>にほん</rt></ruby>のキャッシュレス<ruby>決済<rt>けっさい</rt></ruby>が<ruby>急拡大<rt>きゅうかくだい</rt></ruby>、<ruby>現金派<rt>げんきんは</rt></ruby>のシニア<ruby>世代<rt>せだい</rt></ruby>も<ruby>変化<rt>へんか</rt></ruby>",
   "titleEn": "Cashless Payments Surge in Japan, Even Among Seniors",
   "sections": [
