@@ -408,6 +408,7 @@
   </div>
 
   <script>
+    const MATERIAL_SESSION_KEY = "kotohogi_material_ui_state_v1";
     const initialParams = new URLSearchParams(window.location.search);
     const role = initialParams.get('role') || 'student';
 
@@ -470,9 +471,27 @@
     let selectedMaterialId = null;
     let showEn = true;
 
-    // URLから現在の状態を読み取る共通関数
-    function applyStateFromUrl() {
+    function applyEnglishDisplayState() {
+      const btn = document.getElementById('btn-en');
+      btn.classList.toggle('on', showEn);
+      btn.textContent = showEn ? "🌐 英訳表示: ON / English: ON" : "🌐 英訳表示: OFF / English: OFF";
+      document.body.classList.toggle('hide-en', !showEn);
+    }
+
+    function applyStateFromUrlAndSession() {
       const p = new URLSearchParams(window.location.search);
+      const savedRaw = sessionStorage.getItem(MATERIAL_SESSION_KEY);
+      const saved = savedRaw ? JSON.parse(savedRaw) : {};
+
+      if (p.has('en')) {
+        showEn = p.get('en') !== '0';
+      } else if (typeof saved.showEn === 'boolean') {
+        showEn = saved.showEn;
+      } else {
+        showEn = true;
+      }
+      applyEnglishDisplayState();
+
       const cat = p.get('cat');
       const id = p.get('id');
 
@@ -496,14 +515,22 @@
       currentView = 'categories';
     }
 
-    // ブラウザ履歴に状態を追加（戻る・進むボタン対応 & リフレッシュ時保持）
-    function navigateTo(view, cat, id) {
+    function navigateTo(view, cat, id, push = true) {
       currentView = view;
       selectedCategory = cat || null;
       selectedMaterialId = id || null;
 
+      const stateObj = { view: currentView, cat: selectedCategory, id: selectedMaterialId, showEn };
+      sessionStorage.setItem(MATERIAL_SESSION_KEY, JSON.stringify(stateObj));
+
       const newUrl = new URL(window.location.href);
       newUrl.searchParams.set('role', role);
+      if (!showEn) {
+        newUrl.searchParams.set('en', '0');
+      } else {
+        newUrl.searchParams.delete('en');
+      }
+
       if (view === 'categories') {
         newUrl.searchParams.delete('cat');
         newUrl.searchParams.delete('id');
@@ -514,14 +541,27 @@
         newUrl.searchParams.set('cat', selectedCategory);
         newUrl.searchParams.set('id', selectedMaterialId);
       }
-      window.history.pushState({ view, cat: selectedCategory, id: selectedMaterialId }, '', newUrl.toString());
+
+      if (push) {
+        window.history.pushState(stateObj, '', newUrl.toString());
+      } else {
+        window.history.replaceState(stateObj, '', newUrl.toString());
+      }
       render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // ブラウザの「戻る」「進む」ボタンが押された時のイベント
-    window.addEventListener('popstate', () => {
-      applyStateFromUrl();
+    window.addEventListener('popstate', (e) => {
+      if (e.state) {
+        currentView = e.state.view || 'categories';
+        selectedCategory = e.state.cat || null;
+        selectedMaterialId = e.state.id || null;
+        showEn = typeof e.state.showEn === 'boolean' ? e.state.showEn : true;
+        applyEnglishDisplayState();
+        sessionStorage.setItem(MATERIAL_SESSION_KEY, JSON.stringify(e.state));
+      } else {
+        applyStateFromUrlAndSession();
+      }
       render();
     });
 
@@ -531,13 +571,8 @@
         if (!res.ok) throw new Error('index.json not found');
         articleIndex = await res.json();
 
-        applyStateFromUrl();
-        // 初期状態をreplaceStateで履歴に記録
-        const initUrl = new URL(window.location.href);
-        initUrl.searchParams.set('role', role);
-        window.history.replaceState({ view: currentView, cat: selectedCategory, id: selectedMaterialId }, '', initUrl.toString());
-
-        await render();
+        applyStateFromUrlAndSession();
+        navigateTo(currentView, selectedCategory, selectedMaterialId, false);
       } catch (err) {
         document.getElementById('main-view-container').innerHTML = `
           <div style="background:#fef2f2; border:2px solid #ef4444; padding:1.5rem; border-radius:12px; color:#991b1b;">
@@ -549,27 +584,34 @@
     }
 
     function openCategory(catKey) {
-      navigateTo('themes', catKey, null);
+      navigateTo('themes', catKey, null, true);
     }
 
     function backToCategories() {
-      navigateTo('categories', null, null);
+      navigateTo('categories', null, null, true);
     }
 
     function openMaterial(matId) {
-      navigateTo('detail', selectedCategory, matId);
+      navigateTo('detail', selectedCategory, matId, true);
     }
 
     function backToThemes() {
-      navigateTo('themes', selectedCategory, null);
+      navigateTo('themes', selectedCategory, null, true);
     }
 
     function toggleEnglish() {
       showEn = !showEn;
-      const btn = document.getElementById('btn-en');
-      btn.classList.toggle('on', showEn);
-      btn.textContent = showEn ? "🌐 英訳表示: ON / English: ON" : "🌐 英訳表示: OFF / English: OFF";
-      document.body.classList.toggle('hide-en', !showEn);
+      applyEnglishDisplayState();
+      const stateObj = { view: currentView, cat: selectedCategory, id: selectedMaterialId, showEn };
+      sessionStorage.setItem(MATERIAL_SESSION_KEY, JSON.stringify(stateObj));
+
+      const newUrl = new URL(window.location.href);
+      if (!showEn) {
+        newUrl.searchParams.set('en', '0');
+      } else {
+        newUrl.searchParams.delete('en');
+      }
+      window.history.pushState(stateObj, '', newUrl.toString());
     }
 
     async function fetchArticleDetail(id) {
