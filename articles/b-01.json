@@ -1,0 +1,30 @@
+{
+  "id": "b-01",
+  "category": "business",
+  "level": "中級",
+  "levelEn": "Intermediate",
+  "date": "Business 01",
+  "image": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=80",
+  "titleRuby": "<ruby>就職面接<rt>しゅうしょくめんせつ</rt></ruby>で<ruby>好印象<rt>こういんしょう</rt></ruby>を<ruby>与<rt>あた</rt></ruby>える「<ruby>自己<rt>じこ</rt></ruby>PR」と「<ruby>志望動機<rt>しぼうどうき</rt></ruby>」",
+  "titleEn": "Job Interview Mastery: Self-PR & Motivation",
+  "sections": [
+    {
+      "headingJa": "面接の基本構成",
+      "headingEn": "Interview Structure",
+      "ruby": "<ruby>結論<rt>けつろん</rt></ruby>ファーストで<ruby>話<rt>はな</rt></ruby>すのが<ruby>日本企業<rt>にほんきぎょう</rt></ruby>の<ruby>面接<rt>めんせつ</rt></ruby>の<ruby>鉄則<rt>てっそく</rt></ruby>です。\n<ruby>例<rt>れい</rt></ruby>：「<ruby>私<rt>わたし</rt></ruby>の<ruby>強<rt>つよ</rt></ruby>みは<ruby>粘<rt>ねば</rt></ruby>り<ruby>強<rt>づよ</rt></ruby>さです。<ruby>御社<rt>おんしゃ</rt></ruby>でもこの<ruby>強<rt>つよ</rt></ruby>みを<ruby>活<rt>いか</rt></ruby>かして<ruby>貢献<rt>こうけん</rt></ruby>したいです。」",
+      "en": "State your conclusion first: 'My strength is perseverance. I would love to contribute to your company.'"
+    }
+  ],
+  "vocab": [
+    { "word": "御社（おんしゃ）", "meaning": "Your company (spoken)" },
+    { "word": "貢献する（こうけんする）", "meaning": "To contribute" }
+  ],
+  "discussionRuby": [
+    "<ruby>先生<rt>せんせい</rt></ruby>を<ruby>面接官<rt>めんせつかん</rt></ruby>に<ruby>見立<rt>みた</rt></ruby>てて、1<ruby>分間<rt>ふんかん</rt></ruby>の<ruby>自己<rt>じこ</rt></ruby>PR<ruby>模擬面接<rt>もぎめんせつ</rt></ruby>をやってみましょう！"
+  ],
+  "discussionEn": [
+    "Do a 1-minute mock interview with the teacher!"
+  ],
+  "teacherGuideJa": "元管理職・元人事の視点から、話し方や結論の伝え方をフィードバックしてあげてください。",
+  "teacherGuideEn": "Give constructive feedback on clarity and structure."
+}
