@@ -1,0 +1,33 @@
+{
+  "id": "g-01",
+  "category": "grammar",
+  "level": "初級",
+  "levelEn": "Beginner",
+  "date": "Unit 01",
+  "image": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80",
+  "titleRuby": "「〜は 〜です」を<ruby>使<rt>つか</rt></ruby>って<ruby>自己紹介<rt>じこしょうかい</rt></ruby>をしよう",
+  "titleEn": "Self-Introduction Using '~ wa ~ desu'",
+  "sections": [
+    {
+      "headingJa": "1. 重要文法ポイント",
+      "headingEn": "1. Key Grammar",
+      "ruby": "【<ruby>名前<rt>なまえ</rt></ruby>・<ruby>国<rt>くに</rt></ruby>・<ruby>仕事<rt>しごと</rt></ruby>】＋ は ＋ 【<ruby>名詞<rt>めいし</rt></ruby>】＋ です。\n<ruby>例<rt>れい</rt></ruby>1：はじめまして。<ruby>私<rt>わたし</rt></ruby>はジョスリンです。\n<ruby>例<rt>れい</rt></ruby>2：アメリカから<ruby>来<rt>き</rt></ruby>ました。<ruby>大学生<rt>だいがくせい</rt></ruby>です。",
+      "en": "[Topic] + wa + [Noun] + desu.\nEx 1: Nice to meet you. I am Jocelyn.\nEx 2: I am from the USA. I am a university student."
+    }
+  ],
+  "vocab": [
+    { "word": "はじめまして", "meaning": "Nice to meet you" },
+    { "word": "大学生（だいがくせい）", "meaning": "University student" },
+    { "word": "会社員（かいしゃいん）", "meaning": "Office worker" }
+  ],
+  "discussionRuby": [
+    "<ruby>先生<rt>せんせい</rt></ruby>と<ruby>生徒<rt>せいと</rt></ruby>でお<ruby>互<rt>たが</rt></ruby>いに<ruby>自己紹介<rt>じこしょうかい</rt></ruby>をしてみましょう！",
+    "あなたの<ruby>出身国<rt>しゅっしんこく</rt></ruby>と<ruby>職業<rt>しょくぎょう</rt></ruby>を<ruby>日本語<rt>にほんご</rt></ruby>で<ruby>言<rt>い</rt></ruby>ってみましょう。"
+  ],
+  "discussionEn": [
+    "Let's introduce ourselves to each other!",
+    "Say your home country and job in Japanese."
+  ],
+  "teacherGuideJa": "一番最初の入門レッスンです。ゆっくり笑顔で相槌を打ちながら自己紹介を引き出しましょう。",
+  "teacherGuideEn": "First introductory lesson. Speak warmly and slowly to help them introduce themselves."
+}
