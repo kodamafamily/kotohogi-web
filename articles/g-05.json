@@ -1,0 +1,30 @@
+{
+  "id": "g-05",
+  "category": "grammar",
+  "level": "中級",
+  "levelEn": "Intermediate",
+  "date": "Unit 05",
+  "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Cdefs%3E%3ClinearGradient id='fujiG' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e3a8a'/%3E%3Cstop offset='100%25' stop-color='%2393c5fd'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='450' fill='url(%23fujiG)'/%3E%3Ccircle cx='640' cy='95' r='55' fill='%23fef08a' opacity='0.85'/%3E%3Cpolygon points='400,65 120,380 680,380' fill='%231e293b'/%3E%3Cpolygon points='400,65 310,170 355,155 400,185 445,155 490,170' fill='%23ffffff'/%3E%3Cellipse cx='200' cy='385' rx='240' ry='55' fill='%23f1f5f9' opacity='0.9'/%3E%3Cellipse cx='600' cy='395' rx='260' ry='60' fill='%23e2e8f0' opacity='0.95'/%3E%3C/svg%3E",
+  "titleRuby": "「〜たことがあります」を<ruby>使<rt>つか</rt></ruby>って<ruby>経験<rt>けいけん</rt></ruby>や<ruby>趣味<rt>しゅみ</rt></ruby>を<ruby>話<rt>はな</rt></ruby>そう",
+  "titleEn": "Talking About Past Experiences ('~ta koto ga arimasu')",
+  "sections": [
+    {
+      "headingJa": "1. 重要文法ポイント",
+      "headingEn": "1. Key Grammar",
+      "ruby": "【<ruby>動詞<rt>どうし</rt></ruby>た<ruby>形<rt>けい</rt></ruby>】＋ ことがあります（＝ I have done ~ before）\n<ruby>例<rt>れい</rt></ruby>1：<ruby>私<rt>わたし</rt></ruby>は<ruby>富士山<rt>ふじさん</rt></ruby>に<ruby>登<rt>のぼ</rt></ruby>ったことがあります。\n<ruby>例<rt>れい</rt></ruby>2：お<ruby>寿司<rt>すし</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ったことがありますか？ ― はい、あります。",
+      "en": "[Verb Ta-form] + koto ga arimasu\nEx 1: I have climbed Mt. Fuji before.\nEx 2: Have you ever made sushi?"
+    }
+  ],
+  "vocab": [
+    { "word": "登る（のぼる）→ 登った", "meaning": "To climb → climbed" },
+    { "word": "まだありません", "meaning": "Not yet" }
+  ],
+  "discussionRuby": [
+    "<ruby>生徒<rt>せいと</rt></ruby>さんから<ruby>先生<rt>せんせい</rt></ruby>へ「<ruby>先生<rt>せんせい</rt></ruby>は〜したことがありますか？」と3つ<ruby>質問<rt>しつもん</rt></ruby>してみましょう！"
+  ],
+  "discussionEn": [
+    "Ask the teacher 3 questions using '~ta koto ga arimasu ka?'!"
+  ],
+  "teacherGuideJa": "先生の海外旅行や仕事での珍しい経験を話してあげると会話が弾みます。",
+  "teacherGuideEn": "Share interesting travel or career experiences to spark conversation."
+}
