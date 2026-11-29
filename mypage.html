@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>生徒マイページ | KOTOHOGI</title>
+  <title>KOTOHOGI | 生徒用マイページ</title>
   <style>
     :root {
       --primary: #f59e0b;
@@ -133,7 +133,6 @@
 
   <header>
     <a href="student.html" class="brand-link">
-      <!-- 公式握手ロゴマーク -->
       <svg class="logo-svg" viewBox="0 0 260 160" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M48 16L68 34L32 76L12 58" stroke="#f97316" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter"/>
         <path d="M58 44C76 54 98 54 114 46" stroke="#f97316" stroke-width="11" stroke-linecap="round"/>
@@ -164,7 +163,6 @@
   <div class="container">
     <h1 class="page-title" id="mp-title">👤 生徒マイページ</h1>
 
-    <!-- 1. 予約済みの授業・オンラインミーティング入室 -->
     <div class="card-section">
       <h2 id="mp-sec-upcoming">🎥 予約済みの授業・オンライン入室（Zoom）</h2>
       <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.8rem;" id="mp-upcoming-desc">
@@ -173,13 +171,11 @@
       <div id="upcoming-lessons-area"></div>
     </div>
 
-    <!-- 2. 回数券ステータス -->
     <div class="card-section">
       <h2 id="mp-sec-tickets">🎟 回数券（チケット）残高・購入</h2>
       <div id="ticket-status-area"></div>
     </div>
 
-    <!-- 3. マイフィルター設定 -->
     <div class="card-section">
       <h2 id="mp-sec-filter">⭐ マイフィルター設定（お気に入り検索条件の保存）</h2>
       <div class="mf-row">
@@ -231,13 +227,11 @@
       </div>
     </div>
 
-    <!-- 4. これまでの授業履歴 -->
     <div class="card-section">
       <h2>📚 これまでの授業履歴（総受講回数：<span id="total-lessons">0</span>回）</h2>
       <div class="history-list" id="history-list"></div>
     </div>
 
-    <!-- 5. デジタル教材ライブラリ（予習・復習・テーマ選択） -->
     <div class="card-section">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem; flex-wrap:wrap; gap:0.5rem;">
         <h2 style="margin-bottom:0;">📖 デジタル教材ライブラリ（予習・復習）</h2>
@@ -272,7 +266,6 @@
     </div>
   </div>
 
-  <!-- 先生詳細ポップアップ -->
   <div class="modal-overlay" id="teacher-popup">
     <div class="modal">
       <button class="modal-close-x" onclick="closePopup()">✕</button>
