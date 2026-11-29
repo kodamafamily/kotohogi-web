@@ -1,0 +1,30 @@
+{
+  "id": "n-03",
+  "category": "news",
+  "level": "初級",
+  "levelEn": "Beginner",
+  "date": "2026/11/15 号",
+  "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Crect width='800' height='450' fill='%23fef3c7'/%3E%3Crect y='305' width='800' height='145' fill='%2378350f'/%3E%3Cpath d='M210 210 Q400 398 590 210 Z' fill='%231e293b'/%3E%3Cellipse cx='400' cy='210' rx='190' ry='40' fill='%23d97706'/%3E%3Ccircle cx='344' cy='205' r='20' fill='%2316a34a'/%3E%3Ccircle cx='444' cy='210' r='24' fill='%23fef08a'/%3E%3Cline x1='180' y1='128' x2='620' y2='104' stroke='%23451a03' stroke-width='10' stroke-linecap='round'/%3E%3Cline x1='180' y1='148' x2='620' y2='128' stroke='%23451a03' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E",
+  "titleRuby": "<ruby>日本<rt>にほん</rt></ruby>の「<ruby>和食<rt>わしょく</rt></ruby>」と<ruby>発酵食品<rt>はっこうしょくひん</rt></ruby>が<ruby>世界<rt>せかい</rt></ruby>で<ruby>人気<rt>にんき</rt></ruby>、<ruby>味噌<rt>みそ</rt></ruby>や<ruby>納豆<rt>なっとう</rt></ruby>に<ruby>注目<rt>ちゅうもく</rt></ruby>",
+  "titleEn": "Japanese Washoku & Fermented Foods Gain Global Popularity",
+  "sections": [
+    {
+      "headingJa": "ニュース本文",
+      "headingEn": "News Text",
+      "ruby": "ユネスコ<ruby>無形文化遺産<rt>むけいぶんかいさん</rt></ruby>に<ruby>登録<rt>とうろく</rt></ruby>されている「<ruby>和食<rt>わしょく</rt></ruby>」の<ruby>中<rt>なか</rt></ruby>でも、<ruby>味噌<rt>みそ</rt></ruby>・<ruby>醤油<rt>しょうゆ</rt></ruby>・<ruby>納豆<rt>なっとう</rt></ruby>・<ruby>甘酒<rt>あまざけ</rt></ruby>などの<ruby>発酵食品<rt>はっこうしょくひん</rt></ruby>が<ruby>健康志向<rt>けんこうしこう</rt></ruby>の<ruby>海外旅行者<rt>かいがいりょこうしゃ</rt></ruby>に<ruby>大人気<rt>だいにんき</rt></ruby>です。",
+      "en": "Japanese fermented foods such as miso, soy sauce, and natto are hugely popular among health-conscious travelers."
+    }
+  ],
+  "vocab": [
+    { "word": "発酵食品（はっこうしょくひん）", "meaning": "Fermented foods" },
+    { "word": "健康志向（けんこうしこう）", "meaning": "Health-conscious" }
+  ],
+  "discussionRuby": [
+    "<ruby>一番<rt>いちばん</rt></ruby><ruby>好<rt>す</rt></ruby>きな<ruby>日本食<rt>にほんしょく</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか？<ruby>納豆<rt>なっとう</rt></ruby>や<ruby>味噌汁<rt>みそしる</rt></ruby>は<ruby>食<rt>た</rt></ruby>べたことがありますか？"
+  ],
+  "discussionEn": [
+    "What is your favorite Japanese food? Have you tried miso soup or natto?"
+  ],
+  "teacherGuideJa": "先生の得意な家庭料理や美味しいお味噌汁の具材について話しましょう。",
+  "teacherGuideEn": "Share your favorite home-cooked Japanese dishes."
+}
