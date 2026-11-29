@@ -104,7 +104,7 @@
     .history-item:hover { border-color: var(--primary); background: #fffbeb; }
 
     .material-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.9rem; }
-    .material-card { border: 1px solid #d6d3d1; border-radius: 8px; padding: 1rem; background: #fafaf9; }
+    .material-card { border: 1px solid #d6d3d1; border-radius: 8px; padding: 1rem; background: #fafaf9; display: flex; flex-direction: column; justify-content: space-between; }
     .material-tag {
       display: inline-block; background: #bae6fd; color: #0c4a6e;
       font-size: 0.72rem; font-weight: bold; padding: 0.15rem 0.5rem; border-radius: 4px; margin-bottom: 0.4rem;
@@ -164,6 +164,7 @@
   <div class="container">
     <h1 class="page-title" id="mp-title">👤 生徒マイページ</h1>
 
+    <!-- 1. 予約済みの授業・オンラインミーティング入室 -->
     <div class="card-section">
       <h2 id="mp-sec-upcoming">🎥 予約済みの授業・オンライン入室（Zoom）</h2>
       <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.8rem;" id="mp-upcoming-desc">
@@ -172,11 +173,13 @@
       <div id="upcoming-lessons-area"></div>
     </div>
 
+    <!-- 2. 回数券ステータス -->
     <div class="card-section">
       <h2 id="mp-sec-tickets">🎟 回数券（チケット）残高・購入</h2>
       <div id="ticket-status-area"></div>
     </div>
 
+    <!-- 3. マイフィルター設定 -->
     <div class="card-section">
       <h2 id="mp-sec-filter">⭐ マイフィルター設定（お気に入り検索条件の保存）</h2>
       <div class="mf-row">
@@ -228,30 +231,48 @@
       </div>
     </div>
 
+    <!-- 4. これまでの授業履歴 -->
     <div class="card-section">
       <h2>📚 これまでの授業履歴（総受講回数：<span id="total-lessons">0</span>回）</h2>
       <div class="history-list" id="history-list"></div>
     </div>
 
+    <!-- 5. デジタル教材ライブラリ（予習・復習・テーマ選択） -->
     <div class="card-section">
-      <h2>📖 過去に閲覧・授業で使用した教材</h2>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem; flex-wrap:wrap; gap:0.5rem;">
+        <h2 style="margin-bottom:0;">📖 デジタル教材ライブラリ（予習・復習）</h2>
+        <a href="material.html?role=student" class="btn-action" style="text-decoration:none; background:#16a34a;">📚 すべての教材テーマから選ぶ ＞</a>
+      </div>
       <div class="material-grid">
         <div class="material-card">
-          <span class="material-tag">日常会話・日本文化</span>
-          <h3 style="font-size:0.98rem; margin-bottom:0.3rem;">第4回：大相撲の観戦マナーと歴史</h3>
-          <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.6rem;">最終閲覧日：2026/2/10（担当：石原 美緒子 先生）</p>
-          <button class="btn-action" style="padding:0.4rem 0.8rem; font-size:0.8rem;" onclick="alert('デジタルテキストを開きます。')">教材を復習する</button>
+          <div>
+            <span class="material-tag">📰 日本のニュース記事</span>
+            <h3 style="font-size:0.98rem; margin-bottom:0.3rem;">日本のキャッシュレス決済が急拡大</h3>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.6rem;">対象：中級〜上級 ／ ふりがな・英訳切替対応</p>
+          </div>
+          <a href="material.html?role=student&id=news-2026-11" class="btn-action" style="display:inline-block; text-align:center; text-decoration:none; padding:0.45rem 0.8rem; font-size:0.8rem;">この教材を開く</a>
         </div>
         <div class="material-card">
-          <span class="material-tag">ビジネス・敬語</span>
-          <h3 style="font-size:0.98rem; margin-bottom:0.3rem;">面接で好印象を与える尊敬語・謙譲語</h3>
-          <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.6rem;">最終閲覧日：2026/1/25（担当：児玉 峻 先生）</p>
-          <button class="btn-action" style="padding:0.4rem 0.8rem; font-size:0.8rem;" onclick="alert('デジタルテキストを開きます。')">教材を復習する</button>
+          <div>
+            <span class="material-tag">📖 日本の昔話・物語</span>
+            <h3 style="font-size:0.98rem; margin-bottom:0.3rem;">かさこじぞう（見返りを求めない思いやり）</h3>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.6rem;">対象：初級後半〜中級 ／ 音読・文化交流用</p>
+          </div>
+          <a href="material.html?role=student&id=story-kasakojizo" class="btn-action" style="display:inline-block; text-align:center; text-decoration:none; padding:0.45rem 0.8rem; font-size:0.8rem;">この教材を開く</a>
+        </div>
+        <div class="material-card">
+          <div>
+            <span class="material-tag">📘 基礎・日常文法テキスト</span>
+            <h3 style="font-size:0.98rem; margin-bottom:0.3rem;">「〜たことがあります」で経験や趣味を話そう</h3>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.6rem;">対象：初級 ／ ロールプレイ会話練習付き</p>
+          </div>
+          <a href="material.html?role=student&id=grammar-experience" class="btn-action" style="display:inline-block; text-align:center; text-decoration:none; padding:0.45rem 0.8rem; font-size:0.8rem;">この教材を開く</a>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- 先生詳細ポップアップ -->
   <div class="modal-overlay" id="teacher-popup">
     <div class="modal">
       <button class="modal-close-x" onclick="closePopup()">✕</button>
