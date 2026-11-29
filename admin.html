@@ -60,6 +60,13 @@
       border: 1px solid #d6d3d1; margin-bottom: 1.8rem; overflow-x: auto;
     }
     .panel h2 { font-size: 1.15rem; margin-bottom: 1rem; border-left: 4px solid var(--primary); padding-left: 0.6rem; }
+    .search-bar-row {
+      display: flex; gap: 0.5rem; align-items: center; margin-bottom: 1rem; flex-wrap: wrap;
+    }
+    .search-input {
+      padding: 0.48rem 0.8rem; border: 1px solid #a8a29e; border-radius: 6px;
+      font-size: 0.86rem; min-width: 260px;
+    }
     table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 650px; }
     th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #e7e5e4; }
     th { background: #fafaf9; font-weight: bold; }
@@ -70,6 +77,23 @@
     .btn-export {
       background: #16a34a; color: #fff; border: none; padding: 0.5rem 1rem;
       border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.85rem;
+    }
+
+    /* 監査ログ・CSV出力モーダル */
+    .modal-overlay {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.55); justify-content: center; align-items: center;
+      z-index: 200; padding: 0.85rem;
+    }
+    .modal {
+      background: #fff; border: 2px solid #16a34a; border-radius: 12px;
+      padding: 1.6rem; max-width: 500px; width: 100%; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    .modal h3 { font-size: 1.2rem; margin-bottom: 0.7rem; color: #15803d; }
+    .modal p { font-size: 0.92rem; margin-bottom: 1.2rem; line-height: 1.65; }
+    .modal-close-btn {
+      width: 100%; padding: 0.75rem; background: #44403c; color: #fff;
+      border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.95rem;
     }
   </style>
 </head>
@@ -128,8 +152,13 @@
           <h2 style="margin-bottom:0.2rem;">👥 登録生徒・個人情報管理台帳（暗号化保管）</h2>
           <p style="font-size:0.78rem; color:#57534e;">※クレジットカード番号は自社DBに保存せず、Stripeの決済トークンIDのみを保持しています（非保持化準拠）。</p>
         </div>
-        <button class="btn-export" onclick="alert('アクセスログを記録した上で、暗号化CSVを出力します。')">個人情報台帳CSV出力（監査ログ記録）</button>
+        <button class="btn-export" onclick="openExportModal()">個人情報台帳CSV出力（監査ログ記録）</button>
       </div>
+
+      <div class="search-bar-row">
+        <input type="text" id="admin-search-input" class="search-input" placeholder="会員ID・氏名・メールアドレスで検索..." oninput="handleSearchInput()">
+      </div>
+
       <table>
         <thead>
           <tr>
@@ -147,6 +176,18 @@
     </div>
   </div>
 
+  <!-- CSV出力確認モーダル -->
+  <div class="modal-overlay" id="export-modal">
+    <div class="modal">
+      <h3>✅ 監査ログ記録＆暗号化CSV出力完了</h3>
+      <p>
+        管理者操作ログ（日時・IPアドレス・操作アカウント）を記録した上で、個人情報管理台帳の暗号化CSVファイルを生成いたしました。<br><br>
+        ※クレジットカード番号は非保持化されているため、出力データには決済トークンIDのみが含まれます。
+      </p>
+      <button class="modal-close-btn" onclick="closeExportModal()">閉じる</button>
+    </div>
+  </div>
+
   <script>
     const STORAGE_KEY = "kotohogi_demo_state_v4";
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
@@ -158,18 +199,93 @@
       users[0].tickets = saved.tickets;
     }
 
-    const tbody = document.getElementById('student-master-body');
-    tbody.innerHTML = users.map(u => `
-      <tr>
-        <td><code>${u.id}</code></td>
-        <td><strong>${u.name}</strong></td>
-        <td>${u.email}</td>
-        <td>${u.country}</td>
-        <td><span class="token-pill">${u.cardToken}</span></td>
-        <td><strong>${Number(u.tickets).toFixed(1)} 回分</strong></td>
-        <td>${u.joinedAt}</td>
-      </tr>
-    `).join('');
+    let searchQuery = '';
+    let isExportModalOpen = false;
+
+    function renderUsersTable() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = q
+        ? users.filter(u =>
+            (u.id || '').toLowerCase().includes(q) ||
+            (u.name || '').toLowerCase().includes(q) ||
+            (u.email || '').toLowerCase().includes(q)
+          )
+        : users;
+
+      const tbody = document.getElementById('student-master-body');
+      tbody.innerHTML = filtered.map(u => `
+        <tr>
+          <td><code>${u.id}</code></td>
+          <td><strong>${u.name}</strong></td>
+          <td>${u.email}</td>
+          <td>${u.country}</td>
+          <td><span class="token-pill">${u.cardToken}</span></td>
+          <td><strong>${Number(u.tickets).toFixed(1)} 回分</strong></td>
+          <td>${u.joinedAt}</td>
+        </tr>
+      `).join('');
+    }
+
+    // ① リフレッシュ時の状態保持 & ② ブラウザの戻る/進むボタン対応
+    function syncUrlHistory(push = true) {
+      const url = new URL(window.location.href);
+      if (searchQuery.trim()) {
+        url.searchParams.set('q', searchQuery.trim());
+      } else {
+        url.searchParams.delete('q');
+      }
+      if (isExportModalOpen) {
+        url.searchParams.set('modal', 'export');
+      } else {
+        url.searchParams.delete('modal');
+      }
+      const stateObj = { q: searchQuery, modal: isExportModalOpen };
+      if (push) {
+        window.history.pushState(stateObj, '', url.toString());
+      } else {
+        window.history.replaceState(stateObj, '', url.toString());
+      }
+    }
+
+    function applyUrlState(push = false) {
+      const p = new URLSearchParams(window.location.search);
+      searchQuery = p.get('q') || '';
+      isExportModalOpen = p.get('modal') === 'export';
+
+      document.getElementById('admin-search-input').value = searchQuery;
+      renderUsersTable();
+      document.getElementById('export-modal').style.display = isExportModalOpen ? 'flex' : 'none';
+
+      if (!push) {
+        syncUrlHistory(false);
+      }
+    }
+
+    window.addEventListener('popstate', () => {
+      applyUrlState(true);
+    });
+
+    function handleSearchInput() {
+      searchQuery = document.getElementById('admin-search-input').value;
+      renderUsersTable();
+      syncUrlHistory(false);
+    }
+
+    function openExportModal() {
+      isExportModalOpen = true;
+      document.getElementById('export-modal').style.display = 'flex';
+      syncUrlHistory(true);
+    }
+
+    function closeExportModal() {
+      isExportModalOpen = false;
+      document.getElementById('export-modal').style.display = 'none';
+      syncUrlHistory(true);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyUrlState(false);
+    });
   </script>
 </body>
 </html>
