@@ -1,0 +1,30 @@
+{
+  "id": "l-01",
+  "category": "life",
+  "level": "初級",
+  "levelEn": "Beginner",
+  "date": "Life 01",
+  "image": "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=800&q=80",
+  "titleRuby": "<ruby>温泉<rt>おんせん</rt></ruby>・<ruby>銭湯<rt>せんとう</rt></ruby>の<ruby>楽<rt>たの</rt></ruby>しみ<ruby>方<rt>かた</rt></ruby>と<ruby>入浴<rt>にゅうよく</rt></ruby>マナー<ruby>完全<rt>かんぜん</rt></ruby>ガイド",
+  "titleEn": "Complete Guide to Japanese Onsen & Bathhouse Etiquette",
+  "sections": [
+    {
+      "headingJa": "温泉の3つの基本マナー",
+      "headingEn": "3 Basic Onsen Rules",
+      "ruby": "① <ruby>湯船<rt>ゆぶね</rt></ruby>に<ruby>入<rt>はい</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に<ruby>必<rt>かなら</rt></ruby>ず「かけ<ruby>湯<rt>ゆ</rt></ruby>」をして<ruby>体<rt>からだ</rt></ruby>を<ruby>洗<rt>あら</rt></ruby>う。\n② タオルはお<ruby>湯<rt>ゆ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>入<rt>い</rt></ruby>れない。\n③ <ruby>脱衣所<rt>だついじょ</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に<ruby>体<rt>からだ</rt></ruby>をよく<ruby>拭<rt>ふ</rt></ruby>く。",
+      "en": "1. Wash before entering the bath. 2. Keep towels out of the water. 3. Dry off before the changing room."
+    }
+  ],
+  "vocab": [
+    { "word": "湯船（ゆぶね）", "meaning": "Soaking tub" },
+    { "word": "露天風呂（ろてんぶろ）", "meaning": "Open-air hot spring" }
+  ],
+  "discussionRuby": [
+    "<ruby>日本<rt>にほん</rt></ruby>の<ruby>温泉<rt>おんせん</rt></ruby>に<ruby>行<rt>い</rt></ruby>ったことはありますか？<ruby>露天風呂<rt>ろてんぶろ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ってみたいですか？"
+  ],
+  "discussionEn": [
+    "Have you visited a Japanese onsen? Would you like to try an open-air bath?"
+  ],
+  "teacherGuideJa": "温泉上がりのコーヒー牛乳や浴衣の着方なども教えてあげましょう。",
+  "teacherGuideEn": "Share fun cultural details like wearing yukata and drinking milk after a bath."
+}
