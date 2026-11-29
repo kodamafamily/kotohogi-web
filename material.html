@@ -56,7 +56,7 @@
       padding: 0.75rem 1rem;
     }
     .control-inner {
-      max-width: 1080px;
+      max-width: 1050px;
       margin: 0 auto;
       display: flex;
       justify-content: flex-end;
@@ -96,7 +96,7 @@
     }
 
     /* メインコンテナ */
-    .container { max-width: 1080px; margin: 1.8rem auto; padding: 0 1rem; }
+    .container { max-width: 1050px; margin: 1.8rem auto; padding: 0 1rem; }
 
     /* 画面1：大カテゴリー選択画面（最初はこれだけ表示） */
     .cat-hero-title {
@@ -135,97 +135,122 @@
       background: #fef3c7;
       color: #92400e;
       font-weight: bold;
-      font-size: 0.82rem;
-      padding: 0.25rem 0.75rem;
+      font-size: 0.84rem;
+      padding: 0.28rem 0.85rem;
       border-radius: 20px;
       align-self: flex-start;
     }
 
-    /* 画面2：テーマ一覧＆難易度フィルター */
-    .nav-breadcrumb {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.8rem;
-      margin-bottom: 1.2rem;
-      background: #fff;
-      padding: 0.9rem 1.2rem;
-      border-radius: 12px;
-      border: 1px solid #d6d3d1;
-    }
-    .btn-step-back {
-      background: #f5f5f4;
-      border: 1.5px solid #78716c;
-      color: var(--text-main);
-      padding: 0.45rem 0.95rem;
-      border-radius: 8px;
-      font-weight: bold;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-    .btn-step-back:hover { background: #e7e5e4; }
-
-    .level-filter-bar {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.3rem;
-    }
-    .lvl-chip {
-      padding: 0.4rem 0.95rem;
-      border-radius: 20px;
-      border: 1.5px solid #d6d3d1;
-      background: #fff;
-      font-weight: bold;
-      font-size: 0.84rem;
-      cursor: pointer;
-    }
-    .lvl-chip.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary-dark);
-    }
-
-    .theme-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 1.1rem;
-    }
-    .theme-card {
-      border: 2px solid #e7e5e4;
-      border-radius: 12px;
-      padding: 1.15rem;
-      background: #fff;
-      cursor: pointer;
-      transition: 0.15s;
+    /* 画面2：左上に戻るボタンを配置したナビゲーションバー */
+    .top-left-nav {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.8rem;
+      margin-bottom: 1.4rem;
     }
-    .theme-card:hover {
-      border-color: var(--primary);
-      background: #fffbeb;
-    }
-    .theme-illust {
-      margin-bottom: 0.75rem;
+    .btn-step-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #fff;
+      border: 2px solid #57534e;
+      color: var(--text-main);
+      padding: 0.5rem 1.1rem;
       border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid #e7e5e4;
+      font-weight: bold;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .btn-step-back:hover {
+      background: #f5f5f4;
+      border-color: #1c1917;
+    }
+    .category-banner-header {
+      background: #fff;
+      border-left: 6px solid var(--primary);
+      border-radius: 8px;
+      padding: 0.9rem 1.3rem;
+      width: 100%;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
     }
 
-    /* 難易度バッジ（初級＝緑、中級＝青、上級＝紫） */
+    /* 横1列（横長ブロック）で縦に羅列するテーマ一覧 */
+    .theme-list-vertical {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .theme-row-card {
+      display: flex;
+      align-items: stretch;
+      background: #fff;
+      border: 2px solid #e7e5e4;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: 0.15s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .theme-row-card:hover {
+      border-color: var(--primary);
+      background: #fffbeb;
+      transform: translateX(3px);
+    }
+    .theme-row-visual {
+      width: 240px;
+      min-height: 145px;
+      flex-shrink: 0;
+      background: #f1f5f9;
+      border-right: 1px solid #e7e5e4;
+    }
+    .theme-row-body {
+      flex: 1;
+      padding: 1.1rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .theme-row-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .theme-row-title {
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+    .theme-row-summary {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+    .theme-row-arrow {
+      display: flex;
+      align-items: center;
+      padding: 0 1.3rem;
+      font-weight: bold;
+      color: var(--primary-dark);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    /* 難易度バッジ（各テーマブロック内にわかりやすく表示） */
     .diff-badge {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.8rem;
       font-weight: bold;
-      padding: 0.16rem 0.6rem;
+      padding: 0.2rem 0.7rem;
       border-radius: 6px;
     }
-    .diff-初級 { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-    .diff-中級 { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
-    .diff-上級 { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+    .diff-初級 { background: #dcfce7; color: #166534; border: 1.5px solid #22c55e; }
+    .diff-中級 { background: #e0f2fe; color: #075985; border: 1.5px solid #0284c7; }
+    .diff-上級 { background: #f3e8ff; color: #6b21a8; border: 1.5px solid #9333ea; }
 
     /* 画面3：教材本文シート */
     .lesson-sheet {
@@ -310,11 +335,14 @@
     .discussion-list { padding-left: 1.3rem; }
     .discussion-list li { margin-bottom: 0.75rem; font-weight: bold; }
 
-    @media (max-width: 640px) {
+    @media (max-width: 700px) {
       header { padding: 0.65rem 0.9rem; }
       .logo-svg { width: 44px; height: 28px; }
       .logo-text { font-size: 1.25rem; }
       .big-category-grid { grid-template-columns: 1fr; }
+      .theme-row-card { flex-direction: column; }
+      .theme-row-visual { width: 100%; height: 140px; border-right: none; border-bottom: 1px solid #e7e5e4; }
+      .theme-row-arrow { display: none; }
       .lesson-sheet { padding: 1.2rem 1rem; }
       .sheet-title { font-size: 1.25rem; }
     }
@@ -361,7 +389,7 @@
     </div>
   </div>
 
-  <!-- メインコンテンツ（3段階ビュー：1.カテゴリー選択 → 2.テーマ一覧 → 3.教材本文） -->
+  <!-- メインコンテンツ -->
   <div class="container" id="main-view-container"></div>
 
   <script src="materials-data.js"></script>
@@ -385,54 +413,50 @@
         icon: "📘",
         titleJa: "文法テキスト",
         titleEn: "Grammar Textbook",
-        descJa: "自己紹介などの超入門から、日常会話・上級表現まで段階的に学べる全20ユニット",
-        descEn: "20 step-by-step units from basic self-introductions to advanced daily expressions"
+        descJa: "自己紹介などの超入門から、日常会話・上級表現まで段階的に学べるカリキュラム",
+        descEn: "Step-by-step units from basic self-introductions to advanced daily expressions"
       },
       {
         key: "story",
         icon: "📖",
         titleJa: "日本の昔話",
         titleEn: "Japanese Folktales",
-        descJa: "海外の方も共感できる日本の名作昔話・物語を先生と一緒に音読（全10話）",
-        descEn: "Read classic Japanese folktales together with your teacher (10 stories)"
+        descJa: "海外の方も共感できる日本の名作昔話・物語を先生と一緒に音読",
+        descEn: "Read classic Japanese folktales together with your teacher"
       },
       {
         key: "news",
         icon: "📰",
         titleJa: "ニュース記事",
         titleEn: "News Articles",
-        descJa: "日本の文化・技術・社会トレンドをテーマに先生と議論する定期発行記事（全10記事）",
-        descEn: "Regularly updated articles on Japanese culture, tech, and society (10 articles)"
+        descJa: "日本の文化・技術・社会トレンドをテーマに先生と議論する定期発行記事",
+        descEn: "Regularly updated articles on Japanese culture, tech, and society"
       },
       {
         key: "business",
         icon: "💼",
         titleJa: "ビジネス日本語・面接",
         titleEn: "Business & Job Interviews",
-        descJa: "就職面接の自己PR、尊敬語・謙譲語、職場のマナーを元会社員講師から学ぶ（全3記事）",
-        descEn: "Master job interviews, keigo, and workplace manners with former professionals (3 units)"
+        descJa: "就職面接の自己PR、尊敬語・謙譲語、職場のマナーを元会社員講師から学ぶ",
+        descEn: "Master job interviews, keigo, and workplace manners with former professionals"
       },
       {
         key: "life",
         icon: "🗾",
         titleJa: "日本の生活・マナー",
         titleEn: "Japanese Life & Manners",
-        descJa: "病院での症状説明、温泉の入り方、ゴミ出しルールなど暮らしの知恵（全3記事）",
-        descEn: "Practical daily survival tips: hospitals, onsen etiquette, and neighborhood rules (3 units)"
+        descJa: "病院での症状説明、温泉の入り方、ゴミ出しルールなど暮らしの知恵",
+        descEn: "Practical daily survival tips: hospitals, onsen etiquette, and neighborhood rules"
       }
     ];
 
-    // ビュー状態: 'categories'（大枠選択） / 'themes'（テーマ一覧） / 'detail'（本文閲覧）
     let currentView = 'categories';
     let selectedCategory = null;
-    let selectedLevel = 'all';
     let selectedMaterialId = null;
-
     let showRuby = true;
     let showEn = true;
     let isLargeFont = false;
 
-    // URLに ?id=xxx が直接指定されている場合は詳細画面から開く
     if (initialId) {
       const found = KOTOHOGI_MATERIALS.find(m => m.id === initialId);
       if (found) {
@@ -444,7 +468,6 @@
 
     function openCategory(catKey) {
       selectedCategory = catKey;
-      selectedLevel = 'all';
       currentView = 'themes';
       render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -455,11 +478,6 @@
       currentView = 'categories';
       render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function setLevelFilter(lvl) {
-      selectedLevel = lvl;
-      render();
     }
 
     function openMaterial(matId) {
@@ -533,72 +551,48 @@
       }
 
       // ========================================================
-      // 2. カテゴリー選択後：難易度絞り込み＆細かいテーマ一覧
+      // 2. カテゴリー選択後：左上に戻るボタン ＋ 横1列の横長ブロックで縦に羅列
       // ========================================================
       if (currentView === 'themes') {
         const catInfo = CATEGORIES.find(c => c.key === selectedCategory);
-        const allInCat = KOTOHOGI_MATERIALS.filter(m => m.category === selectedCategory);
-        const filtered = selectedLevel === 'all'
-          ? allInCat
-          : allInCat.filter(m => m.level === selectedLevel);
+        const list = KOTOHOGI_MATERIALS.filter(m => m.category === selectedCategory);
 
-        const levelOptions = [
-          { key: 'all', ja: 'すべて', en: 'All Levels' },
-          { key: '初級', ja: '初級', en: 'Beginner' },
-          { key: '中級', ja: '中級', en: 'Intermediate' },
-          { key: '上級', ja: '上級', en: 'Advanced' }
-        ];
-
-        const levelBtnsHtml = levelOptions.map(opt => `
-          <button class="lvl-chip ${selectedLevel === opt.key ? 'active' : ''}" onclick="setLevelFilter('${opt.key}')">
-            ${opt.ja} <span class="en-inline">/ ${opt.en}</span>
-          </button>
-        `).join('');
-
-        const themeCardsHtml = filtered.map(m => `
-          <div class="theme-card" onclick="openMaterial('${m.id}')">
-            <div>
-              ${m.illustrationSvg ? `<div class="theme-illust">${m.illustrationSvg}</div>` : ''}
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem; gap:0.4rem; flex-wrap:wrap;">
-                <span class="diff-badge diff-${m.level}">${m.level} <span class="en-inline" style="color:inherit;">/ ${m.levelEn}</span></span>
-                <span style="font-size:0.78rem; color:#78716c; font-weight:bold;">${m.date}</span>
+        const themeRowsHtml = list.map(m => `
+          <div class="theme-row-card" onclick="openMaterial('${m.id}')">
+            <div class="theme-row-visual">${m.illustrationSvg}</div>
+            <div class="theme-row-body">
+              <div class="theme-row-meta">
+                <span class="diff-badge diff-${m.level}">難易度：${m.level} <span class="en-inline" style="color:inherit;">/ ${m.levelEn}</span></span>
+                <span style="font-size:0.8rem; color:#78716c; font-weight:bold;">${m.date}</span>
               </div>
-              <div style="font-weight:bold; font-size:1.05rem; line-height:1.45;">${m.titleJa}</div>
-              <div class="en-block">${m.titleEn}</div>
+              <div class="theme-row-title">${m.titleJa}</div>
+              <div class="en-block" style="font-weight:bold;">${m.titleEn}</div>
+              <div class="theme-row-summary">${m.summaryJa}</div>
+              <div class="en-block">${m.summaryEn}</div>
             </div>
-            <div style="margin-top:0.85rem; font-size:0.84rem; font-weight:bold; color:#d97706;">
-              ▶ この教材を開く <span class="en-inline">/ Open Lesson</span>
-            </div>
+            <div class="theme-row-arrow">開く ＞</div>
           </div>
         `).join('');
 
         container.innerHTML = `
-          <div class="nav-breadcrumb">
-            <div>
-              <span style="font-size:1.25rem; font-weight:bold;">${catInfo.icon} ${catInfo.titleJa}</span>
-              <span class="en-inline" style="font-size:1rem; font-weight:bold;">(${catInfo.titleEn})</span>
-            </div>
+          <div class="top-left-nav">
             <button class="btn-step-back" onclick="backToCategories()">
-              ← カテゴリー選択に戻る <span class="en-inline">/ Back to Categories</span>
+              ← カテゴリーの選択に戻る <span class="en-inline">/ Back to Categories</span>
             </button>
+            <div class="category-banner-header">
+              <span style="font-size:1.3rem; font-weight:bold;">${catInfo.icon} ${catInfo.titleJa}</span>
+              <span class="en-inline" style="font-size:1.05rem; font-weight:bold;">(${catInfo.titleEn})</span>
+              <span style="margin-left:0.8rem; font-size:0.88rem; color:#57534e;">全 ${list.length} テーマ</span>
+            </div>
           </div>
 
-          <div class="level-filter-bar">
-            <span style="font-weight:bold; font-size:0.88rem; margin-right:0.3rem;">
-              難易度で絞り込み <span class="en-inline">/ Difficulty:</span>
-            </span>
-            ${levelBtnsHtml}
-          </div>
-
-          <div class="theme-grid">
-            ${themeCardsHtml || '<p style="color:#57534e;">該当する難易度の教材がありません。「すべて」を選択してください。</p>'}
-          </div>
+          <div class="theme-list-vertical">${themeRowsHtml}</div>
         `;
         return;
       }
 
       // ========================================================
-      // 3. テーマ選択後：教材本文ビューア（Zoom画面共有・予習用）
+      // 3. テーマ選択後：教材本文ビューア（左上にも戻るボタンを配置）
       // ========================================================
       if (currentView === 'detail') {
         const m = KOTOHOGI_MATERIALS.find(item => item.id === selectedMaterialId) || KOTOHOGI_MATERIALS[0];
@@ -639,16 +633,15 @@
         `).join('');
 
         container.innerHTML = `
-          <div class="nav-breadcrumb">
+          <div class="top-left-nav">
             <button class="btn-step-back" onclick="backToThemes()">
               ← 「${catInfo.titleJa}」のテーマ一覧へ戻る <span class="en-inline">/ Back to Topics</span>
             </button>
-            <span class="diff-badge diff-${m.level}">${m.level} <span class="en-inline" style="color:inherit;">/ ${m.levelEn}</span></span>
           </div>
 
           <div class="lesson-sheet">
             <div class="sheet-meta">
-              <span><strong>${catInfo.icon} ${catInfo.titleJa} <span class="en-inline">(${catInfo.titleEn})</span></strong></span>
+              <span><strong>${catInfo.icon} ${catInfo.titleJa} <span class="en-inline">(${catInfo.titleEn})</span></strong> ｜ <span class="diff-badge diff-${m.level}">難易度：${m.level} <span class="en-inline" style="color:inherit;">/ ${m.levelEn}</span></span></span>
               <span>${m.date}</span>
             </div>
             <h1 class="sheet-title">
