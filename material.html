@@ -171,7 +171,7 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.03);
     }
 
-    /* 横1列の横長ブロック一覧 */
+    /* 横1列の横長ブロック一覧（実写写真サムネイル対応） */
     .theme-list-vertical { display: flex; flex-direction: column; gap: 1rem; }
     .theme-row-card {
       display: flex;
@@ -190,11 +190,19 @@
       transform: translateX(3px);
     }
     .theme-row-visual {
-      width: 250px;
-      min-height: 155px;
+      width: 260px;
+      min-height: 165px;
       flex-shrink: 0;
-      background: #f1f5f9;
+      background: #e7e5e4;
       border-right: 1px solid #e7e5e4;
+      position: relative;
+      overflow: hidden;
+    }
+    .theme-row-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
     .theme-row-body {
       flex: 1;
@@ -249,11 +257,18 @@
     }
     .sheet-visual-hero {
       width: 100%;
-      height: 210px;
+      height: 280px;
       border-radius: 10px;
       overflow: hidden;
-      margin-bottom: 1.1rem;
+      margin-bottom: 1.2rem;
       border: 1px solid #e7e5e4;
+      background: #f5f5f4;
+    }
+    .sheet-visual-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
     .sheet-meta {
       display: flex;
@@ -329,15 +344,23 @@
     .discussion-list { padding-left: 1.3rem; }
     .discussion-list li { margin-bottom: 0.85rem; font-weight: bold; line-height: 2.1; }
 
+    .loading-box {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+      font-weight: bold;
+    }
+
     @media (max-width: 700px) {
       header { padding: 0.65rem 0.9rem; }
       .logo-svg { width: 44px; height: 28px; }
       .logo-text { font-size: 1.25rem; }
       .big-category-grid { grid-template-columns: 1fr; }
       .theme-row-card { flex-direction: column; }
-      .theme-row-visual { width: 100%; height: 155px; border-right: none; border-bottom: 1px solid #e7e5e4; }
+      .theme-row-visual { width: 100%; height: 180px; border-right: none; border-bottom: 1px solid #e7e5e4; }
       .theme-row-arrow { display: none; }
       .lesson-sheet { padding: 1.2rem 1rem; }
+      .sheet-visual-hero { height: 200px; }
       .sheet-title { font-size: 1.25rem; }
     }
   </style>
@@ -380,9 +403,10 @@
     </div>
   </div>
 
-  <div class="container" id="main-view-container"></div>
+  <div class="container" id="main-view-container">
+    <div class="loading-box">教材データを読み込んでいます... / Loading Materials...</div>
+  </div>
 
-  <script src="materials-data.js"></script>
   <script>
     const params = new URLSearchParams(window.location.search);
     const role = params.get('role') || 'student';
@@ -441,21 +465,42 @@
       }
     ];
 
+    let articleIndex = []; // articles/index.json の目次データ
+    let articleCache = {}; // 読み込んだ個別記事のキャッシュ
     let currentView = 'categories';
     let selectedCategory = null;
     let selectedMaterialId = null;
     let showEn = true;
 
-    if (initialId) {
-      const found = KOTOHOGI_MATERIALS.find(m => m.id === initialId);
-      if (found) {
-        selectedCategory = found.category;
-        selectedMaterialId = found.id;
-        currentView = 'detail';
+    // 1. 最初に軽量な目次ファイル（articles/index.json）だけを読み込む
+    async function initApp() {
+      try {
+        const res = await fetch('articles/index.json?v=' + Date.now());
+        if (!res.ok) throw new Error('index.json not found');
+        articleIndex = await res.json();
+
+        if (initialId) {
+          const found = articleIndex.find(m => m.id === initialId);
+          if (found) {
+            selectedCategory = found.category;
+            selectedMaterialId = found.id;
+            currentView = 'detail';
+          }
+        } else if (initialCat && CATEGORIES.some(c => c.key === initialCat)) {
+          selectedCategory = initialCat;
+          currentView = 'themes';
+        }
+
+        syncUrlState();
+        await render();
+      } catch (err) {
+        document.getElementById('main-view-container').innerHTML = `
+          <div style="background:#fef2f2; border:2px solid #ef4444; padding:1.5rem; border-radius:12px; color:#991b1b;">
+            <strong>⚠️ 教材目次ファイル（articles/index.json）が見つかりません</strong><br>
+            GitHubのリポジトリ内に <code>articles/index.json</code> と各記事ファイル（例：<code>articles/g-01.json</code>）を作成してください。
+          </div>
+        `;
       }
-    } else if (initialCat && CATEGORIES.some(c => c.key === initialCat)) {
-      selectedCategory = initialCat;
-      currentView = 'themes';
     }
 
     function syncUrlState() {
@@ -474,36 +519,36 @@
       window.history.replaceState({}, '', newUrl.toString());
     }
 
-    function openCategory(catKey) {
+    async function openCategory(catKey) {
       selectedCategory = catKey;
       currentView = 'themes';
       syncUrlState();
-      render();
+      await render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function backToCategories() {
+    async function backToCategories() {
       selectedCategory = null;
       selectedMaterialId = null;
       currentView = 'categories';
       syncUrlState();
-      render();
+      await render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function openMaterial(matId) {
+    async function openMaterial(matId) {
       selectedMaterialId = matId;
       currentView = 'detail';
       syncUrlState();
-      render();
+      await render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function backToThemes() {
+    async function backToThemes() {
       selectedMaterialId = null;
       currentView = 'themes';
       syncUrlState();
-      render();
+      await render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -515,12 +560,23 @@
       document.body.classList.toggle('hide-en', !showEn);
     }
 
-    function render() {
+    // 個別記事ファイル（articles/{id}.json）を必要な時だけ取得
+    async function fetchArticleDetail(id) {
+      if (articleCache[id]) return articleCache[id];
+      const res = await fetch(`articles/${id}.json?v=` + Date.now());
+      if (!res.ok) throw new Error(`articles/${id}.json not found`);
+      const data = await res.json();
+      articleCache[id] = data;
+      return data;
+    }
+
+    async function render() {
       const container = document.getElementById('main-view-container');
 
+      // 画面1：大カテゴリー選択
       if (currentView === 'categories') {
         const cardsHtml = CATEGORIES.map(cat => {
-          const count = KOTOHOGI_MATERIALS.filter(m => m.category === cat.key).length;
+          const count = articleIndex.filter(m => m.category === cat.key).length;
           return `
             <div class="big-cat-card" onclick="openCategory('${cat.key}')">
               <div>
@@ -545,13 +601,16 @@
         return;
       }
 
+      // 画面2：テーマ一覧（左上に戻るボタン ＋ 実写写真付き横長ブロック）
       if (currentView === 'themes') {
         const catInfo = CATEGORIES.find(c => c.key === selectedCategory);
-        const list = KOTOHOGI_MATERIALS.filter(m => m.category === selectedCategory);
+        const list = articleIndex.filter(m => m.category === selectedCategory);
 
         const themeRowsHtml = list.map(m => `
           <div class="theme-row-card" onclick="openMaterial('${m.id}')">
-            <div class="theme-row-visual">${m.illustrationSvg}</div>
+            <div class="theme-row-visual">
+              <img src="${m.image}" alt="${m.titleEn}" loading="lazy">
+            </div>
             <div class="theme-row-body">
               <div class="theme-row-meta">
                 <span class="diff-badge diff-${m.level}">難易度：${m.level} <span class="en-inline" style="color:inherit;">/ ${m.levelEn}</span></span>
@@ -583,81 +642,95 @@
         return;
       }
 
+      // 画面3：個別記事の本文ビューア（articles/{id}.json を動的読み込み）
       if (currentView === 'detail') {
-        const m = KOTOHOGI_MATERIALS.find(item => item.id === selectedMaterialId) || KOTOHOGI_MATERIALS[0];
-        const catInfo = CATEGORIES.find(c => c.key === m.category);
+        container.innerHTML = `<div class="loading-box">記事を読み込んでいます... / Loading Article...</div>`;
+        try {
+          const m = await fetchArticleDetail(selectedMaterialId);
+          const catInfo = CATEGORIES.find(c => c.key === m.category);
 
-        const guideHtml = role === 'teacher'
-          ? `<div class="teacher-guide-box">
-              <strong>👩‍🏫 【講師用ガイド】</strong> ${m.teacherGuideJa}
-              <div class="en-block"><strong>[Teacher's Guide]</strong> ${m.teacherGuideEn}</div>
-              <div style="font-size:0.82rem; margin-top:0.35rem;">※Zoomの「画面共有」でこのページを映し、「コメントを付ける（注釈）」機能を使うと生徒と一緒に画面へ線を引いたり文字を書き込んだりできます。</div>
-            </div>`
-          : `<div class="teacher-guide-box" style="background:#f0fdf4; border-color:#22c55e; color:#14532d;">
-              <strong>🎓 【生徒用 予習・学習ガイド】</strong> ふりがなや英訳を確認しながら声に出して読んでみましょう。授業中は先生と一緒に「ディスカッション質問」について日本語でお話しします。
-              <div class="en-block" style="color:#166534;"><strong>[Study Guide]</strong> Read aloud while checking furigana and English translations before class. During the lesson, enjoy discussing the questions below with your teacher!</div>
-            </div>`;
+          const guideHtml = role === 'teacher'
+            ? `<div class="teacher-guide-box">
+                <strong>👩‍🏫 【講師用ガイド】</strong> ${m.teacherGuideJa}
+                <div class="en-block"><strong>[Teacher's Guide]</strong> ${m.teacherGuideEn}</div>
+                <div style="font-size:0.82rem; margin-top:0.35rem;">※Zoomの「画面共有」でこのページを映し、「コメントを付ける（注釈）」機能を使うと生徒と一緒に画面へ線を引いたり文字を書き込んだりできます。</div>
+              </div>`
+            : `<div class="teacher-guide-box" style="background:#f0fdf4; border-color:#22c55e; color:#14532d;">
+                <strong>🎓 【生徒用 予習・学習ガイド】</strong> ふりがなや英訳を確認しながら声に出して読んでみましょう。授業中は先生と一緒に「ディスカッション質問」について日本語でお話しします。
+                <div class="en-block" style="color:#166534;"><strong>[Study Guide]</strong> Read aloud while checking furigana and English translations before class. During the lesson, enjoy discussing the questions below with your teacher!</div>
+              </div>`;
 
-        const sectionsHtml = m.sections.map(sec => `
-          <div class="section-block">
-            <h3>${sec.headingJa} <span class="en-inline">(${sec.headingEn})</span></h3>
-            <div class="jp-paragraph">${sec.ruby}</div>
-            <div class="en-block" style="margin-top:0.5rem;"><strong>[English]</strong> ${sec.en}</div>
-          </div>
-        `).join('');
-
-        const vocabHtml = m.vocab.map(v => `
-          <div class="vocab-item">
-            <div style="font-weight:bold;">${v.word}</div>
-            <div class="en-block">${v.meaning}</div>
-          </div>
-        `).join('');
-
-        const discHtml = m.discussionRuby.map((qRuby, i) => `
-          <li>
-            <div>${qRuby}</div>
-            <div class="en-block">${m.discussionEn[i] || ''}</div>
-          </li>
-        `).join('');
-
-        container.innerHTML = `
-          <div class="top-left-nav">
-            <button class="btn-step-back" onclick="backToThemes()">
-              ← 「${catInfo.titleJa}」のテーマ一覧へ戻る <span class="en-inline">/ Back to Topics</span>
-            </button>
-          </div>
-
-          <div class="lesson-sheet">
-            <div class="sheet-visual-hero">${m.illustrationSvg}</div>
-            <div class="sheet-meta">
-              <span><strong>${catInfo.icon} ${catInfo.titleJa} <span class="en-inline">(${catInfo.titleEn})</span></strong> ｜ <span class="diff-badge diff-${m.level}">難易度：${m.level} <span class="en-inline" style="color:inherit;">/ ${m.levelEn}</span></span></span>
-              <span>${m.date}</span>
-            </div>
-            <h1 class="sheet-title">
-              ${m.titleRuby}
-              <div class="en-block" style="font-size:0.95rem;">${m.titleEn}</div>
-            </h1>
-
-            ${guideHtml}
-
-            ${sectionsHtml}
-
+          const sectionsHtml = m.sections.map(sec => `
             <div class="section-block">
-              <h3>📝 重要単語・表現 <span class="en-inline">(Key Vocabulary)</span></h3>
-              <div class="vocab-grid">${vocabHtml}</div>
+              <h3>${sec.headingJa} <span class="en-inline">(${sec.headingEn})</span></h3>
+              <div class="jp-paragraph">${sec.ruby}</div>
+              <div class="en-block" style="margin-top:0.5rem;"><strong>[English]</strong> ${sec.en}</div>
+            </div>
+          `).join('');
+
+          const vocabHtml = m.vocab.map(v => `
+            <div class="vocab-item">
+              <div style="font-weight:bold;">${v.word}</div>
+              <div class="en-block">${v.meaning}</div>
+            </div>
+          `).join('');
+
+          const discHtml = m.discussionRuby.map((qRuby, i) => `
+            <li>
+              <div>${qRuby}</div>
+              <div class="en-block">${m.discussionEn[i] || ''}</div>
+            </li>
+          `).join('');
+
+          container.innerHTML = `
+            <div class="top-left-nav">
+              <button class="btn-step-back" onclick="backToThemes()">
+                ← 「${catInfo.titleJa}」のテーマ一覧へ戻る <span class="en-inline">/ Back to Topics</span>
+              </button>
             </div>
 
-            <div class="discussion-box">
-              <h3>💬 先生と話すディスカッション質問 <span class="en-inline">(Discussion Questions)</span></h3>
-              <ol class="discussion-list">${discHtml}</ol>
+            <div class="lesson-sheet">
+              <div class="sheet-visual-hero">
+                <img src="${m.image}" alt="${m.titleEn}">
+              </div>
+              <div class="sheet-meta">
+                <span><strong>${catInfo.icon} ${catInfo.titleJa} <span class="en-inline">(${catInfo.titleEn})</span></strong> ｜ <span class="diff-badge diff-${m.level}">難易度：${m.level} <span class="en-inline" style="color:inherit;">/ ${m.levelEn}</span></span></span>
+                <span>${m.date}</span>
+              </div>
+              <h1 class="sheet-title">
+                ${m.titleRuby}
+                <div class="en-block" style="font-size:0.95rem;">${m.titleEn}</div>
+              </h1>
+
+              ${guideHtml}
+
+              ${sectionsHtml}
+
+              <div class="section-block">
+                <h3>📝 重要単語・表現 <span class="en-inline">(Key Vocabulary)</span></h3>
+                <div class="vocab-grid">${vocabHtml}</div>
+              </div>
+
+              <div class="discussion-box">
+                <h3>💬 先生と話すディスカッション質問 <span class="en-inline">(Discussion Questions)</span></h3>
+                <ol class="discussion-list">${discHtml}</ol>
+              </div>
             </div>
-          </div>
-        `;
+          `;
+        } catch (err) {
+          container.innerHTML = `
+            <div class="top-left-nav">
+              <button class="btn-step-back" onclick="backToThemes()">← テーマ一覧へ戻る</button>
+            </div>
+            <div style="background:#fef2f2; border:2px solid #ef4444; padding:1.5rem; border-radius:12px; color:#991b1b;">
+              記事ファイル（<code>articles/${selectedMaterialId}.json</code>）がまだ作成されていません。
+            </div>
+          `;
+        }
       }
     }
 
-    syncUrlState();
-    render();
+    initApp();
   </script>
 </body>
 </html>
