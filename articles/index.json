@@ -1,0 +1,62 @@
+[
+  {
+    "id": "g-01",
+    "category": "grammar",
+    "level": "初級",
+    "levelEn": "Beginner",
+    "date": "Unit 01",
+    "image": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80",
+    "titleRuby": "「〜は 〜です」を<ruby>使<rt>つか</rt></ruby>って<ruby>自己紹介<rt>じこしょうかい</rt></ruby>をしよう",
+    "titleEn": "Self-Introduction Using '~ wa ~ desu'",
+    "summaryJa": "名前・出身国・職業を丁寧に伝える一番最初の基本文型です。",
+    "summaryEn": "Learn the essential starter pattern to introduce your name, country, and occupation."
+  },
+  {
+    "id": "s-01",
+    "category": "story",
+    "level": "初級",
+    "levelEn": "Beginner",
+    "date": "昔話 01",
+    "image": "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=800&q=80",
+    "titleRuby": "かさこじぞう（<ruby>見返<rt>みかえ</rt></ruby>りを<ruby>求<rt>もと</rt></ruby>めない<ruby>思<rt>おも</rt></ruby>いやり）",
+    "titleEn": "Kasako Jizo (Selfless Kindness on New Year's Eve)",
+    "summaryJa": "雪の中で寒そうなお地蔵様に売れ残った笠をかぶせてあげる心温まる物語。",
+    "summaryEn": "A poor elderly couple places woven hats on freezing Jizo statues on New Year's Eve."
+  },
+  {
+    "id": "n-01",
+    "category": "news",
+    "level": "中級",
+    "levelEn": "Intermediate",
+    "date": "2026/11/29 号",
+    "image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80",
+    "titleRuby": "<ruby>日本<rt>にほん</rt></ruby>のキャッシュレス<ruby>決済<rt>けっさい</rt></ruby>が<ruby>急拡大<rt>きゅうかくだい</rt></ruby>、<ruby>現金派<rt>げんきんは</rt></ruby>のシニア<ruby>世代<rt>せだい</rt></ruby>も<ruby>変化<rt>へんか</rt></ruby>",
+    "titleEn": "Cashless Payments Surge in Japan, Even Among Seniors",
+    "summaryJa": "スマホ決済や交通系ICカードが普及する一方、災害時の停電に備え現金を持つ知恵も。",
+    "summaryEn": "Smartphone payments surge among seniors, while small cash is kept for disaster outages."
+  },
+  {
+    "id": "b-01",
+    "category": "business",
+    "level": "中級",
+    "levelEn": "Intermediate",
+    "date": "Business 01",
+    "image": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=80",
+    "titleRuby": "<ruby>就職面接<rt>しゅうしょくめんせつ</rt></ruby>で<ruby>好印象<rt>こういんしょう</rt></ruby>を<ruby>与<rt>あた</rt></ruby>える「<ruby>自己<rt>じこ</rt></ruby>PR」と「<ruby>志望動機<rt>しぼうどうき</rt></ruby>」",
+    "titleEn": "Job Interview Mastery: Self-PR & Motivation",
+    "summaryJa": "結論ファーストで強みとエピソードを論理的に伝える日本式面接の基本。",
+    "summaryEn": "State your conclusion first and back it up with concrete experiences."
+  },
+  {
+    "id": "l-01",
+    "category": "life",
+    "level": "初級",
+    "levelEn": "Beginner",
+    "date": "Life 01",
+    "image": "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=800&q=80",
+    "titleRuby": "<ruby>温泉<rt>おんせん</rt></ruby>・<ruby>銭湯<rt>せんとう</rt></ruby>の<ruby>楽<rt>たの</rt></ruby>しみ<ruby>方<rt>かた</rt></ruby>と<ruby>入浴<rt>にゅうよく</rt></ruby>マナー<ruby>完全<rt>かんぜん</rt></ruby>ガイド",
+    "titleEn": "Complete Guide to Japanese Onsen & Bathhouse Etiquette",
+    "summaryJa": "かけ湯の作法やタオルの扱いなど、初めてでも安心して温泉を楽しむルール。",
+    "summaryEn": "Basic rules like washing before soaking and keeping towels out of the bathwater."
+  }
+]
