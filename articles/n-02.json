@@ -1,0 +1,30 @@
+{
+  "id": "n-02",
+  "category": "news",
+  "level": "中級",
+  "levelEn": "Intermediate",
+  "date": "2026/11/22 号",
+  "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Cdefs%3E%3ClinearGradient id='shink' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%230284c7'/%3E%3Cstop offset='100%25' stop-color='%23e0f2fe'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='450' fill='url(%23shink)'/%3E%3Cpolygon points='590,65 410,310 770,310' fill='%231e3a8a'/%3E%3Cpolygon points='590,65 530,145 590,132 650,145' fill='%23ffffff'/%3E%3Crect y='310' width='800' height='140' fill='%23334155'/%3E%3Cpath d='M30 302 L490 302 Q590 302 630 262 Q550 225 450 225 L30 225 Z' fill='%23ffffff' stroke='%230f172a' stroke-width='4'/%3E%3Cpath d='M30 272 L604 272' stroke='%230284c7' stroke-width='12'/%3E%3Crect x='90' y='240' width='48' height='20' rx='4' fill='%2338bdf8'/%3E%3Crect x='170' y='240' width='48' height='20' rx='4' fill='%2338bdf8'/%3E%3Crect x='250' y='240' width='48' height='20' rx='4' fill='%2338bdf8'/%3E%3C/svg%3E",
+  "titleRuby": "<ruby>日本<rt>にほん</rt></ruby>の<ruby>新幹線<rt>しんかんせん</rt></ruby>が<ruby>開業<rt>かいぎょう</rt></ruby>60<ruby>周年超<rt>しゅうねんちょう</rt></ruby>、<ruby>定時運行<rt>ていじうんこう</rt></ruby>と「7<ruby>分間<rt>ふんかん</rt></ruby>の<ruby>清掃<rt>せいそう</rt></ruby>」",
+  "titleEn": "Japan's Shinkansen Celebrates Over 60 Years & 7-Minute Cleaning",
+  "sections": [
+    {
+      "headingJa": "ニュース本文",
+      "headingEn": "News Text",
+      "ruby": "<ruby>日本<rt>にほん</rt></ruby>の<ruby>新幹線<rt>しんかんせん</rt></ruby>は<ruby>年間<rt>ねんかん</rt></ruby>を<ruby>通<rt>つう</rt></ruby>じた<ruby>平均遅延時間<rt>へいきんちえんじかん</rt></ruby>が1<ruby>分未満<rt>ふんみまん</rt></ruby>という<ruby>正確<rt>せいかく</rt></ruby>さを<ruby>誇<rt>ほこ</rt></ruby>ります。また、<ruby>東京駅<rt>とうきょうえき</rt></ruby>での<ruby>折<rt>お</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>し<ruby>時間<rt>じかん</rt></ruby>に<ruby>専門<rt>せんもん</rt></ruby>スタッフがわずか7<ruby>分間<rt>ふんかん</rt></ruby>で<ruby>全車両<rt>ぜんしゃりょう</rt></ruby>を<ruby>清掃<rt>せいそう</rt></ruby>する「7<ruby>分間<rt>ふんかん</rt></ruby>の<ruby>奇跡<rt>きせき</rt></ruby>」は<ruby>海外<rt>かいがい</rt></ruby>の<ruby>大学<rt>だいがく</rt></ruby>でも<ruby>研究<rt>けんきゅう</rt></ruby>されています。",
+      "en": "Japan's Shinkansen averages less than a 1-minute delay, and its 7-minute turnaround cleaning is studied globally."
+    }
+  ],
+  "vocab": [
+    { "word": "定時運行（ていじうんこう）", "meaning": "Punctual operation" },
+    { "word": "駅弁（えきべん）", "meaning": "Station boxed lunch" }
+  ],
+  "discussionRuby": [
+    "<ruby>新幹線<rt>しんかんせん</rt></ruby>に<ruby>乗<rt>の</rt></ruby>ったことはありますか？<ruby>車窓<rt>しゃそう</rt></ruby>からの<ruby>富士山<rt>ふじさん</rt></ruby>や<ruby>駅弁<rt>えきべん</rt></ruby>について<ruby>話<rt>はな</rt></ruby>しましょう！"
+  ],
+  "discussionEn": [
+    "Have you ridden the Shinkansen? Talk about Mt. Fuji views and Ekiben lunches!"
+  ],
+  "teacherGuideJa": "先生の出張や旅行での新幹線の思い出を話してあげましょう。",
+  "teacherGuideEn": "Share your memories of Shinkansen trips and favorite station lunches."
+}
