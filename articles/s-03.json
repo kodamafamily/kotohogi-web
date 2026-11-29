@@ -1,0 +1,30 @@
+{
+  "id": "s-03",
+  "category": "story",
+  "level": "初級",
+  "levelEn": "Beginner",
+  "date": "昔話 03",
+  "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Crect width='800' height='450' fill='%23fef3c7'/%3E%3Crect y='315' width='800' height='135' fill='%2378350f'/%3E%3Cellipse cx='400' cy='355' rx='150' ry='35' fill='%23451a03' opacity='0.5'/%3E%3Cpolygon points='400,95 260,330 540,330' fill='%23ffffff' stroke='%23cbd5e1' stroke-width='6'/%3E%3Crect x='348' y='232' width='104' height='98' rx='10' fill='%231e293b'/%3E%3Ccircle cx='190' cy='295' r='28' fill='%2394a3b8'/%3E%3Ccircle cx='610' cy='295' r='28' fill='%2394a3b8'/%3E%3C/svg%3E",
+  "titleRuby": "おむすびころりん（<ruby>素直<rt>すなお</rt></ruby>な<ruby>心<rt>こころ</rt></ruby>と<ruby>欲張<rt>よくば</rt></ruby>りすぎない<ruby>教訓<rt>きょうくん</rt></ruby>）",
+  "titleEn": "The Rolling Rice Ball (Honesty vs. Greed)",
+  "sections": [
+    {
+      "headingJa": "あらすじ・本文",
+      "headingEn": "Story Text",
+      "ruby": "<ruby>優<rt>やさ</rt></ruby>しいおじいさんが<ruby>山<rt>やま</rt></ruby>でおむすびを<ruby>落<rt>お</rt></ruby>として<ruby>穴<rt>あな</rt></ruby>に<ruby>転<rt>ころ</rt></ruby>がり<ruby>込<rt>こ</rt></ruby>むと、<ruby>中<rt>なか</rt></ruby>からネズミたちの<ruby>楽<rt>たの</rt></ruby>しい<ruby>歌声<rt>うたごえ</rt></ruby>が<ruby>聞<rt>き</rt></ruby>こえてきました。おじいさんが<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>歌<rt>うた</rt></ruby>って<ruby>踊<rt>おど</rt></ruby>ると、ネズミたちはお<ruby>礼<rt>れい</rt></ruby>に<ruby>小判<rt>こばん</rt></ruby>をくれました。しかし、それを<ruby>真似<rt>まね</rt></ruby>した<ruby>欲張<rt>よくば</rt></ruby>りな<ruby>隣人<rt>りんじん</rt></ruby>は<ruby>失敗<rt>しっぱい</rt></ruby>してしまいます。",
+      "en": "When a kind old man dropped his rice ball down a hole, he sang and danced with cheerful mice and received gold coins, while a greedy neighbor failed."
+    }
+  ],
+  "vocab": [
+    { "word": "転がる（ころがる）", "meaning": "To roll" },
+    { "word": "欲張り（よくばり）", "meaning": "Greedy" }
+  ],
+  "discussionRuby": [
+    "<ruby>日本<rt>にほん</rt></ruby>のおにぎりで<ruby>好<rt>す</rt></ruby>きな<ruby>具材<rt>ぐざい</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか？"
+  ],
+  "discussionEn": [
+    "What is your favorite Japanese onigiri filling?"
+  ],
+  "teacherGuideJa": "おにぎりの具材（鮭・梅干し・ツナマヨ等）について楽しくお話ししましょう。",
+  "teacherGuideEn": "Chat about favorite rice ball fillings like salmon or pickled plum."
+}
