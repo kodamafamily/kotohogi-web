@@ -114,7 +114,7 @@
 <body>
 
   <header>
-    <a href="student.html" class="brand-link">
+    <a href="student.html" class="brand-link" id="reg-logo-link">
       <svg class="logo-svg" viewBox="0 0 260 160" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M48 16L68 34L32 76L12 58" stroke="#f97316" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter"/>
         <path d="M58 44C76 54 98 54 114 46" stroke="#f97316" stroke-width="11" stroke-linecap="round"/>
@@ -249,17 +249,51 @@
     const STORAGE_KEY = "kotohogi_demo_state_v4";
     let regLang = 'ja';
 
-    function toggleRegLang() {
-      regLang = regLang === 'ja' ? 'en' : 'ja';
-      const isJa = regLang === 'ja';
+    // ① リフレッシュ時の状態保持 & ② ブラウザの戻る/進むボタン対応
+    function syncUrlHistory(push = true) {
+      const url = new URL(window.location.href);
+      if (regLang === 'en') {
+        url.searchParams.set('lang', 'en');
+      } else {
+        url.searchParams.delete('lang');
+      }
+      const stateObj = { lang: regLang };
+      if (push) {
+        window.history.pushState(stateObj, '', url.toString());
+      } else {
+        window.history.replaceState(stateObj, '', url.toString());
+      }
+    }
 
+    function applyUrlState(push = false) {
+      const p = new URLSearchParams(window.location.search);
+      regLang = p.get('lang') === 'en' ? 'en' : 'ja';
+      applyRegTexts();
+      if (!push) {
+        syncUrlHistory(false);
+      }
+    }
+
+    window.addEventListener('popstate', () => {
+      applyUrlState(true);
+    });
+
+    // ③ 英語キャッチコピー：Life Experience for Learning. New Purpose for Living.
+    function applyRegTexts() {
+      const isJa = regLang === 'ja';
+      const langQuery = isJa ? '' : '?lang=en';
+
+      document.documentElement.lang = isJa ? 'ja' : 'en';
+      document.getElementById('reg-logo-link').href = `student.html${langQuery}`;
+      document.getElementById('reg-back-btn').href = `student.html${langQuery}`;
       document.getElementById('reg-lang-btn').textContent = isJa ? "🌐 English" : "🌐 日本語";
+
       document.getElementById('reg-header-tagline').textContent = isJa
         ? "〜日本語教育に経験を。人生にやりがいを。〜"
-        : "~ Experience for Japanese Education. Purpose for Life. ~";
+        : "Life Experience for Learning. New Purpose for Living.";
       document.getElementById('reg-hero-sub').textContent = isJa
         ? "〜日本語教育に経験を。人生にやりがいを。〜"
-        : "~ Experience for Japanese Education. Purpose for Life. ~";
+        : "Life Experience for Learning. New Purpose for Living.";
       document.getElementById('reg-back-btn').textContent = isJa ? "先生一覧" : "Find Teachers";
 
       document.getElementById('reg-hero-h1').innerHTML = isJa
@@ -322,6 +356,12 @@
         : "Sign Up & Find Teachers (Free) ＞";
     }
 
+    function toggleRegLang() {
+      regLang = regLang === 'ja' ? 'en' : 'ja';
+      applyRegTexts();
+      syncUrlHistory(true);
+    }
+
     function handleRegister(e) {
       e.preventDefault();
       const name = document.getElementById('reg-name').value.trim();
@@ -364,8 +404,13 @@
       alert(regLang === 'ja'
         ? `ようこそ、${name} さん！会員登録が完了しました。`
         : `Welcome, ${name}! Your registration is complete.`);
-      window.location.href = "student.html";
+      const langQuery = regLang === 'en' ? '?lang=en' : '';
+      window.location.href = `student.html${langQuery}`;
     }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyUrlState(false);
+    });
   </script>
 </body>
 </html>
