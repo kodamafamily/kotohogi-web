@@ -1,0 +1,30 @@
+{
+  "id": "g-04",
+  "category": "grammar",
+  "level": "初級",
+  "levelEn": "Beginner",
+  "date": "Unit 04",
+  "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Cdefs%3E%3ClinearGradient id='sky4' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%230284c7'/%3E%3Cstop offset='100%25' stop-color='%23bae6fd'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='450' fill='url(%23sky4)'/%3E%3Cpolygon points='620,85 460,300 780,300' fill='%231e3a8a' opacity='0.8'/%3E%3Cpolygon points='620,85 572,150 620,138 668,150' fill='%23fff'/%3E%3Crect y='300' width='800' height='150' fill='%23475569'/%3E%3Crect y='300' width='800' height='12' fill='%23facc15'/%3E%3Crect x='40' y='155' width='480' height='142' rx='14' fill='%23ffffff' stroke='%231e293b' stroke-width='4'/%3E%3Crect x='40' y='215' width='480' height='20' fill='%2316a34a'/%3E%3Crect x='75' y='172' width='70' height='32' rx='4' fill='%2338bdf8'/%3E%3Crect x='165' y='172' width='70' height='32' rx='4' fill='%2338bdf8'/%3E%3Crect x='255' y='172' width='70' height='32' rx='4' fill='%2338bdf8'/%3E%3Crect x='345' y='172' width='70' height='32' rx='4' fill='%2338bdf8'/%3E%3C/svg%3E",
+  "titleRuby": "「〜に<ruby>行<rt>い</rt></ruby>きます／<ruby>来<rt>き</rt></ruby>ます／<ruby>帰<rt>かえ</rt></ruby>ります」で<ruby>移動<rt>いどう</rt></ruby>を<ruby>伝<rt>つた</rt></ruby>えよう",
+  "titleEn": "Expressing Movement with 'Ikimasu / Kimasu / Kaerimasu'",
+  "sections": [
+    {
+      "headingJa": "1. 重要文法ポイント",
+      "headingEn": "1. Key Grammar",
+      "ruby": "【<ruby>場所<rt>ばしょ</rt></ruby>】＋ へ（に）＋ <ruby>行<rt>い</rt></ruby>きます／<ruby>来<rt>き</rt></ruby>ます／<ruby>帰<rt>かえ</rt></ruby>ります。\n<ruby>例<rt>れい</rt></ruby>1：<ruby>週末<rt>しゅうまつ</rt></ruby>はスーパーへ<ruby>行<rt>い</rt></ruby>きます。\n<ruby>例<rt>れい</rt></ruby>2：<ruby>電車<rt>でんしゃ</rt></ruby>で<ruby>東京<rt>とうきょう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。",
+      "en": "[Place] + e (ni) + ikimasu / kimasu / kaerimasu.\nEx 1: I go to the supermarket on weekends.\nEx 2: I go to Tokyo by train."
+    }
+  ],
+  "vocab": [
+    { "word": "週末（しゅうまつ）", "meaning": "Weekend" },
+    { "word": "電車（でんしゃ）", "meaning": "Train" }
+  ],
+  "discussionRuby": [
+    "<ruby>今度<rt>こんど</rt></ruby>の<ruby>週末<rt>しゅうまつ</rt></ruby>はどこへ<ruby>行<rt>い</rt></ruby>きますか？<ruby>何<rt>なに</rt></ruby>で<ruby>行<rt>い</rt></ruby>きますか？"
+  ],
+  "discussionEn": [
+    "Where are you going this weekend, and how will you get there?"
+  ],
+  "teacherGuideJa": "日本の電車の便利さや車窓の景色についても話題を広げられます。",
+  "teacherGuideEn": "Chat about Japanese trains and scenic routes."
+}
