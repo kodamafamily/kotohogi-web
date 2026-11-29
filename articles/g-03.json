@@ -1,0 +1,30 @@
+{
+  "id": "g-03",
+  "category": "grammar",
+  "level": "初級",
+  "levelEn": "Beginner",
+  "date": "Unit 03",
+  "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Cdefs%3E%3ClinearGradient id='morn' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fed7aa'/%3E%3Cstop offset='100%25' stop-color='%23fef9c3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='450' fill='url(%23morn)'/%3E%3Crect y='310' width='800' height='140' fill='%239a3412'/%3E%3Ccircle cx='270' cy='200' r='90' fill='%23fff' stroke='%23334155' stroke-width='10'/%3E%3Cline x1='270' y1='200' x2='270' y2='135' stroke='%230f172a' stroke-width='8' stroke-linecap='round'/%3E%3Cline x1='270' y1='200' x2='318' y2='200' stroke='%23dc2626' stroke-width='6' stroke-linecap='round'/%3E%3Cellipse cx='540' cy='345' rx='95' ry='20' fill='%23451a03' opacity='0.4'/%3E%3Cpath d='M480 255 L600 255 L585 338 Q540 350 495 338 Z' fill='%23ffffff'/%3E%3Cellipse cx='540' cy='255' rx='60' ry='14' fill='%23451a03'/%3E%3Cpath d='M520 225 Q530 185 520 145 M555 225 Q565 185 555 145' stroke='%23fff' stroke-width='5' fill='none' opacity='0.75'/%3E%3C/svg%3E",
+  "titleRuby": "「〜ます／〜ません」で<ruby>毎日<rt>まいにち</rt></ruby>の<ruby>習慣<rt>しゅうかん</rt></ruby>を<ruby>話<rt>はな</rt></ruby>そう",
+  "titleEn": "Talking About Daily Routines Using '~masu / ~masen'",
+  "sections": [
+    {
+      "headingJa": "1. 重要文法ポイント",
+      "headingEn": "1. Key Grammar",
+      "ruby": "<ruby>毎朝<rt>まいあさ</rt></ruby>コーヒーを<ruby>飲<rt>の</rt></ruby>みます。（<ruby>肯定<rt>こうてい</rt></ruby>）／ お<ruby>酒<rt>さけ</rt></ruby>は<ruby>飲<rt>の</rt></ruby>みません。（<ruby>否定<rt>ひてい</rt></ruby>）\n<ruby>例<rt>れい</rt></ruby>：<ruby>私<rt>わたし</rt></ruby>は<ruby>毎日<rt>まいにち</rt></ruby>7<ruby>時<rt>じ</rt></ruby>に<ruby>起<rt>お</rt></ruby>きます。<ruby>夜<rt>よる</rt></ruby>はテレビを<ruby>見<rt>み</rt></ruby>ません。",
+      "en": "I drink coffee every morning. / I don't drink alcohol.\nEx: I wake up at 7 every day. I don't watch TV at night."
+    }
+  ],
+  "vocab": [
+    { "word": "起きます（おきます）", "meaning": "To wake up" },
+    { "word": "寝ます（ねます）", "meaning": "To sleep" }
+  ],
+  "discussionRuby": [
+    "<ruby>毎朝<rt>まいあさ</rt></ruby><ruby>何時<rt>なんじ</rt></ruby>に<ruby>起<rt>お</rt></ruby>きますか？<ruby>朝<rt>あさ</rt></ruby>ごはんは<ruby>何<rt>なに</rt></ruby>を<ruby>食<rt>た</rt></ruby>べますか？"
+  ],
+  "discussionEn": [
+    "What time do you wake up every morning? What do you eat for breakfast?"
+  ],
+  "teacherGuideJa": "先生の朝のルーティン（散歩や新聞など）も紹介してあげましょう。",
+  "teacherGuideEn": "Share your own morning routine with the student."
+}
