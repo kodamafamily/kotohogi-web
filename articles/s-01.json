@@ -1,0 +1,32 @@
+{
+  "id": "s-01",
+  "category": "story",
+  "level": "初級",
+  "levelEn": "Beginner",
+  "date": "昔話 01",
+  "image": "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=800&q=80",
+  "titleRuby": "かさこじぞう（<ruby>見返<rt>みかえ</rt></ruby>りを<ruby>求<rt>もと</rt></ruby>めない<ruby>思<rt>おも</rt></ruby>いやり）",
+  "titleEn": "Kasako Jizo (Selfless Kindness on New Year's Eve)",
+  "sections": [
+    {
+      "headingJa": "あらすじ・本文",
+      "headingEn": "Story Text",
+      "ruby": "むかし、<ruby>貧<rt>まず</rt></ruby>しいけれど<ruby>心<rt>こころ</rt></ruby>の<ruby>優<rt>やさ</rt></ruby>しいおじいさんとおばあさんがいました。<ruby>大晦日<rt>おおみそか</rt></ruby>の<ruby>雪<rt>ゆき</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>、<ruby>売<rt>う</rt></ruby>れ<ruby>残<rt>のこ</rt></ruby>った<ruby>笠<rt>かさ</rt></ruby>を<ruby>寒<rt>さむ</rt></ruby>そうなお<ruby>地蔵様<rt>じぞうさま</rt></ruby>にかぶせてあげたところ、その<ruby>夜遅<rt>よるおそ</rt></ruby>くにお<ruby>地蔵様<rt>じぞうさま</rt></ruby>たちが<ruby>感謝<rt>かんしゃ</rt></ruby>の<ruby>印<rt>しるし</rt></ruby>としてお<ruby>米<rt>こめ</rt></ruby>やお<ruby>餅<rt>もち</rt></ruby>を<ruby>届<rt>とど</rt></ruby>けてくれました。",
+      "en": "Long ago, a poor yet kind elderly couple lived together. On a snowy New Year's Eve, the old man placed his unsold hats on cold Jizo statues, and late that night they brought rice and mochi in gratitude."
+    }
+  ],
+  "vocab": [
+    { "word": "大晦日（おおみそか）", "meaning": "New Year's Eve" },
+    { "word": "お地蔵様（おじぞうさま）", "meaning": "Roadside Jizo statue" }
+  ],
+  "discussionRuby": [
+    "おばあさんが<ruby>怒<rt>おこ</rt></ruby>らず<ruby>笑顔<rt>えがお</rt></ruby>で<ruby>迎<rt>むか</rt></ruby>えた<ruby>場面<rt>ばめん</rt></ruby>についてどう<ruby>感<rt>かん</rt></ruby>じましたか？",
+    "<ruby>日本<rt>にほん</rt></ruby>の<ruby>大晦日<rt>おおみそか</rt></ruby>やお<ruby>正月<rt>しょうがつ</rt></ruby>の<ruby>過<rt>す</rt></ruby>ごし<ruby>方<rt>かた</rt></ruby>について<ruby>聞<rt>き</rt></ruby>いてみたいことはありますか？"
+  ],
+  "discussionEn": [
+    "How did you feel about the old woman welcoming him with a smile?",
+    "What would you like to ask about Japanese New Year traditions?"
+  ],
+  "teacherGuideJa": "お地蔵様の意味や日本の大晦日・お正月の風習を補足してあげましょう。",
+  "teacherGuideEn": "Explain Jizo statues and share Japanese New Year customs."
+}
