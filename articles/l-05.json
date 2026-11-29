@@ -1,0 +1,30 @@
+{
+  "id": "l-05",
+  "category": "life",
+  "level": "中級",
+  "levelEn": "Intermediate",
+  "date": "Life 05",
+  "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Crect width='800' height='450' fill='%23fef2f2'/%3E%3Crect x='170' y='92' width='460' height='36' rx='8' fill='%23dc2626'/%3E%3Crect x='210' y='158' width='380' height='24' fill='%23dc2626'/%3E%3Crect x='256' y='128' width='36' height='270' fill='%23b91c1c'/%3E%3Crect x='508' y='128' width='36' height='270' fill='%23b91c1c'/%3E%3C/svg%3E",
+  "titleRuby": "<ruby>日本<rt>にほん</rt></ruby>の<ruby>神社<rt>じんじゃ</rt></ruby>とお<ruby>寺<rt>てら</rt></ruby>の<ruby>参拝<rt>さんぱい</rt></ruby>マナー（<ruby>二礼二拍手一礼<rt>にれいにはくしゅいちれい</rt></ruby>と<ruby>手水舎<rt>ちょうずや</rt></ruby>）",
+  "titleEn": "Shrine & Temple Etiquette in Japan",
+  "sections": [
+    {
+      "headingJa": "参拝の基本作法",
+      "headingEn": "Shrine & Temple Manners",
+      "ruby": "<ruby>鳥居<rt>とりい</rt></ruby>をくぐる<ruby>前<rt>まえ</rt></ruby>に<ruby>一礼<rt>いちれい</rt></ruby>し、<ruby>参道<rt>さんどう</rt></ruby>の<ruby>端<rt>はし</rt></ruby>を<ruby>歩<rt>ある</rt></ruby>きます。<ruby>神社<rt>じんじゃ</rt></ruby>では「<ruby>二礼二拍手一礼<rt>にれいにはくしゅいちれい</rt></ruby>」、お<ruby>寺<rt>てら</rt></ruby>では<ruby>拍手<rt>はくしゅ</rt></ruby>をせずに<ruby>静<rt>しず</rt></ruby>かに<ruby>手<rt>て</rt></ruby>を<ruby>合<rt>あ</rt></ruby>わせます。",
+      "en": "At shrines: bow twice, clap twice, bow once. At temples: bow quietly without clapping."
+    }
+  ],
+  "vocab": [
+    { "word": "参拝（さんぱい）", "meaning": "Visiting a shrine/temple to pray" },
+    { "word": "おみくじ", "meaning": "Written fortune slip" }
+  ],
+  "discussionRuby": [
+    "<ruby>日本<rt>にほん</rt></ruby>の<ruby>神社<rt>じんじゃ</rt></ruby>やお<ruby>寺<rt>てら</rt></ruby>でおみくじを<ruby>引<rt>ひ</rt></ruby>いたことはありますか？"
+  ],
+  "discussionEn": [
+    "Have you ever drawn an 'Omikuji' fortune slip at a Japanese shrine?"
+  ],
+  "teacherGuideJa": "神道（神社）と仏教（お寺）の共存という日本ならではの宗教観も興味深い話題です。",
+  "teacherGuideEn": "Explain the harmonious coexistence of Shinto shrines and Buddhist temples."
+}
