@@ -281,6 +281,8 @@
 
   <script>
     const STORAGE_KEY = "kotohogi_demo_state_v4";
+    const MYPAGE_SESSION_KEY = "kotohogi_mypage_ui_state_v1";
+
     const teacherMaster = {
       1: { id: 1, name: "児玉 峻 (66)", nameEn: "Shun Kodama (66)", icon: "👨🏻", rating: 4.6, rank: "プレミアム先生", rankEn: "Premium Teacher", price: 3000, langs: "🇯🇵 🇺🇸", levels: ["基礎会話", "日常会話", "ビジネス", "読み", "書き"], hobbies: ["建築", "スポーツ", "相撲"], career: "東京大学 建築学科卒業 / 不動産デベロッパー勤務経験あり", careerEn: "B.Eng. in Architecture, The University of Tokyo / Former Real Estate Developer", message: "スポーツや建築が好きな生徒さん、是非一緒にお話ししましょう！", messageEn: "If you love sports or architecture, let's chat together in Japanese!" },
       2: { id: 2, name: "石原 美緒子 (72)", nameEn: "Mioko Ishihara (72)", icon: "👩🏻‍🦳", rating: 4.6, rank: "プレミアム先生", rankEn: "Premium Teacher", price: 3000, langs: "🇯🇵 🇬🇧 🇦🇪", levels: ["基礎会話", "日常会話", "読み"], hobbies: ["スポーツ", "J-POP・音楽", "映画・ドラマ", "旅行・温泉"], career: "一橋大学 法学部卒業 / 航空会社勤務経験あり", careerEn: "LL.B., Hitotsubashi University / Former Airline Staff", message: "楽しい授業を心がけています！みなさんに日本語学習を継続していただけるようサポートいたします！", messageEn: "I strive to make every lesson fun! I will support you so you can keep enjoying your Japanese studies." },
@@ -307,8 +309,38 @@
     let langMode = 'ja';
     let activePopupTeacherId = null;
 
+    function captureMyPageSnapshot() {
+      return {
+        lang: langMode,
+        teacher: activePopupTeacherId,
+        draftFilter: { ...draftFilter }
+      };
+    }
+
+    function applyMyPageSnapshot(snap) {
+      if (!snap) return;
+      langMode = snap.lang === 'en' ? 'en' : 'ja';
+      activePopupTeacherId = snap.teacher ? Number(snap.teacher) : null;
+      if (snap.draftFilter) {
+        draftFilter = { ...snap.draftFilter };
+      }
+
+      applyLanguageTexts();
+      renderPage(false);
+
+      if (activePopupTeacherId) {
+        renderPopupContent(activePopupTeacherId);
+        document.getElementById('teacher-popup').style.display = 'flex';
+      } else {
+        document.getElementById('teacher-popup').style.display = 'none';
+      }
+    }
+
     // ① リフレッシュ時の状態保持 & ② ブラウザの戻る/進むボタン対応
     function syncUrlHistory(push = true) {
+      const snap = captureMyPageSnapshot();
+      sessionStorage.setItem(MYPAGE_SESSION_KEY, JSON.stringify(snap));
+
       const url = new URL(window.location.href);
       if (langMode === 'en') {
         url.searchParams.set('lang', 'en');
@@ -320,37 +352,43 @@
       } else {
         url.searchParams.delete('teacher');
       }
-      const stateObj = { lang: langMode, teacher: activePopupTeacherId };
+
       if (push) {
-        window.history.pushState(stateObj, '', url.toString());
+        window.history.pushState(snap, '', url.toString());
       } else {
-        window.history.replaceState(stateObj, '', url.toString());
+        window.history.replaceState(snap, '', url.toString());
       }
     }
 
-    function applyUrlState(push = false) {
+    function initFromUrlAndSession() {
       const p = new URLSearchParams(window.location.search);
-      langMode = p.get('lang') === 'en' ? 'en' : 'ja';
-      const tId = p.get('teacher');
-      activePopupTeacherId = tId ? Number(tId) : null;
+      const savedRaw = sessionStorage.getItem(MYPAGE_SESSION_KEY);
+      let snap = savedRaw ? JSON.parse(savedRaw) : {
+        lang: 'ja',
+        teacher: null,
+        draftFilter: { ...getState().myFilter }
+      };
 
-      applyLanguageTexts();
-      renderPage();
-
-      if (activePopupTeacherId) {
-        renderPopupContent(activePopupTeacherId);
-        document.getElementById('teacher-popup').style.display = 'flex';
-      } else {
-        document.getElementById('teacher-popup').style.display = 'none';
+      if (p.has('lang')) {
+        snap.lang = p.get('lang') === 'en' ? 'en' : 'ja';
+      }
+      if (p.has('teacher')) {
+        snap.teacher = Number(p.get('teacher'));
+      } else if (savedRaw && !p.has('teacher')) {
+        snap.teacher = null;
       }
 
-      if (!push) {
-        syncUrlHistory(false);
-      }
+      applyMyPageSnapshot(snap);
+      syncUrlHistory(false);
     }
 
-    window.addEventListener('popstate', () => {
-      applyUrlState(true);
+    window.addEventListener('popstate', (e) => {
+      if (e.state) {
+        applyMyPageSnapshot(e.state);
+        sessionStorage.setItem(MYPAGE_SESSION_KEY, JSON.stringify(e.state));
+      } else {
+        initFromUrlAndSession();
+      }
     });
 
     // ③ 英語キャッチコピー：Life Experience for Learning. New Purpose for Living.
@@ -418,7 +456,7 @@
     function toggleLang() {
       langMode = langMode === 'ja' ? 'en' : 'ja';
       applyLanguageTexts();
-      renderPage();
+      renderPage(false);
       if (activePopupTeacherId) {
         renderPopupContent(activePopupTeacherId);
       }
@@ -439,6 +477,7 @@
           draftFilter[type] = val;
           btn.classList.add('active');
         }
+        syncUrlHistory(true);
       });
     });
 
@@ -448,9 +487,11 @@
         : `[Launching Zoom Room]\n\nTeacher: ${teacherName}\nDate & Time: ${dateStr}\nURL: ${url}`);
     }
 
-    function renderPage() {
+    function renderPage(resetDraftFromSaved = true) {
       state = getState();
-      draftFilter = { ...state.myFilter };
+      if (resetDraftFromSaved) {
+        draftFilter = { ...state.myFilter };
+      }
       const isJa = langMode === 'ja';
       const uName = state.user ? state.user.name : "Jocelyn";
       document.getElementById('mp-title').textContent = isJa
@@ -536,4 +577,58 @@
 
     function buyTickets() {
       state.tickets = Math.round((state.tickets + 11.0) * 10) / 10;
-      localStorage.setItem(STORAGE_
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderPage(false);
+      alert(langMode === 'ja' ? "11回分回数券（¥20,000）を購入しました！" : "Purchased 11-Ticket Pack (¥20,000)!");
+    }
+
+    function saveMyFilter() {
+      state.myFilter = { ...draftFilter };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderPage(true);
+      syncUrlHistory(true);
+      alert(langMode === 'ja' ? "マイフィルターを保存しました！" : "My Filter settings saved!");
+    }
+
+    function renderPopupContent(id) {
+      const t = teacherMaster[id] || teacherMaster[1];
+      const isJa = langMode === 'ja';
+      const langQuery = isJa ? '' : '&lang=en';
+      document.getElementById('popup-body').innerHTML = `
+        <div style="display:flex; gap:1rem; align-items:center; margin-bottom:1rem;">
+          <div style="font-size:2.6rem; background:#f5f5f4; width:72px; height:72px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0;">${t.icon}</div>
+          <div>
+            <h3 style="font-size:1.2rem;">${isJa ? t.name : t.nameEn} <span style="color:#eab308;">★ ${t.rating}</span></h3>
+            <div style="font-size:0.84rem; color:var(--primary-dark); font-weight:bold;">${isJa ? t.rank : t.rankEn}（¥${t.price.toLocaleString()} / 1h）</div>
+            <div style="margin-top:0.2rem; font-size:0.88rem;">${isJa ? '対応言語：' : 'Languages: '}${t.langs}</div>
+          </div>
+        </div>
+        <div style="background:#fafaf9; padding:0.9rem; border-radius:8px; font-size:0.86rem; margin-bottom:1rem;">
+          <p><strong>${isJa ? '経歴：' : 'Career: '}</strong>${isJa ? t.career : t.careerEn}</p>
+          <p style="margin-top:0.35rem;"><strong>${isJa ? '対応レベル：' : 'Levels: '}</strong>${t.levels.join('・')}</p>
+          <p style="margin-top:0.35rem;"><strong>${isJa ? '趣味：' : 'Hobbies: '}</strong>${t.hobbies.join('・')}</p>
+          <p style="margin-top:0.35rem;"><strong>${isJa ? '生徒に一言：' : 'Message: '}</strong>${isJa ? t.message : t.messageEn}</p>
+        </div>
+        <a href="student.html?book=${t.id}${langQuery}" class="btn-action" style="display:block; text-align:center; text-decoration:none; padding:0.85rem;">${isJa ? 'この先生の予約へすすむ' : 'Proceed to Booking'}</a>
+      `;
+    }
+
+    function openTeacherPopup(id) {
+      activePopupTeacherId = id;
+      renderPopupContent(id);
+      document.getElementById('teacher-popup').style.display = 'flex';
+      syncUrlHistory(true);
+    }
+
+    function closePopup() {
+      activePopupTeacherId = null;
+      document.getElementById('teacher-popup').style.display = 'none';
+      syncUrlHistory(true);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initFromUrlAndSession();
+    });
+  </script>
+</body>
+</html>
