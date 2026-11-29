@@ -1,0 +1,30 @@
+{
+  "id": "l-04",
+  "category": "life",
+  "level": "中級",
+  "levelEn": "Intermediate",
+  "date": "Life 04",
+  "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Crect width='800' height='450' fill='%23f0fdf4'/%3E%3Crect x='184' y='138' width='120' height='220' rx='16' fill='%2322c55e'/%3E%3Crect x='340' y='138' width='120' height='220' rx='16' fill='%233b82f6'/%3E%3Crect x='496' y='138' width='120' height='220' rx='16' fill='%23f59e0b'/%3E%3C/svg%3E",
+  "titleRuby": "<ruby>日本<rt>にほん</rt></ruby>のゴミ<ruby>分別<rt>ぶんべつ</rt></ruby>ルールとご<ruby>近所付<rt>きんじょづ</rt></ruby>き<ruby>合<rt>あ</rt></ruby>いのマナー",
+  "titleEn": "Garbage Sorting Rules & Neighborhood Etiquette in Japan",
+  "sections": [
+    {
+      "headingJa": "日本の暮らしのルール",
+      "headingEn": "Daily Living Rules",
+      "ruby": "<ruby>日本<rt>にほん</rt></ruby>の<ruby>自治体<rt>じちたい</rt></ruby>では「<ruby>燃<rt>も</rt></ruby>えるゴミ」「<ruby>燃<rt>も</rt></ruby>えないゴミ」「<ruby>資源<rt>しげん</rt></ruby>ゴミ（ペットボトル・<ruby>缶<rt>かん</rt></ruby>・<ruby>瓶<rt>びん</rt></ruby>）」の<ruby>分別<rt>ぶんべつ</rt></ruby>と、<ruby>決<rt>き</rt></ruby>められた<ruby>曜日<rt>ようび</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>に<ruby>出<rt>だ</rt></ruby>すルールがあります。",
+      "en": "Sort burnable, non-burnable, and recyclable waste according to local day schedules."
+    }
+  ],
+  "vocab": [
+    { "word": "分別（ぶんべつ）", "meaning": "Waste sorting" },
+    { "word": "資源ゴミ（しげんごみ）", "meaning": "Recyclables" }
+  ],
+  "discussionRuby": [
+    "あなたの<ruby>国<rt>くに</rt></ruby>と<ruby>日本<rt>にほん</rt></ruby>のゴミ<ruby>出<rt>だ</rt></ruby>しルールで<ruby>違<rt>ちが</rt></ruby>うところはどこですか？"
+  ],
+  "discussionEn": [
+    "How do garbage rules in your country differ from Japan?"
+  ],
+  "teacherGuideJa": "来日したばかりの外国人の方が最も戸惑いやすい生活ルールなので親切に解説しましょう。",
+  "teacherGuideEn": "Offer practical advice on Japanese apartment and trash rules."
+}
