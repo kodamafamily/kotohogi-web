@@ -74,6 +74,25 @@
       margin-top: 2rem; background: #fffbeb; border: 1px solid #fcd34d;
       border-radius: 10px; padding: 1.1rem 1.4rem; font-size: 0.98rem; text-align: center;
     }
+
+    /* 確認ダイアログ用モーダル（履歴・リフレッシュ対応） */
+    .modal-overlay {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.55); justify-content: center; align-items: center;
+      z-index: 200; padding: 0.85rem;
+    }
+    .modal {
+      background: #fff; border: 3px solid var(--primary); border-radius: 14px;
+      padding: 1.8rem; max-width: 520px; width: 100%; position: relative;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+    }
+    .modal h3 { font-size: 1.3rem; margin-bottom: 0.8rem; color: var(--text-main); }
+    .modal p { font-size: 1.02rem; color: var(--text-main); margin-bottom: 1.3rem; line-height: 1.7; }
+    .modal-close-btn {
+      width: 100%; padding: 0.85rem; background: #57534e; color: #fff;
+      border: none; border-radius: 10px; font-size: 1.05rem; font-weight: bold; cursor: pointer;
+    }
+
     @media (max-width: 640px) {
       header { padding: 0.65rem 0.9rem; }
       .logo-svg { width: 44px; height: 28px; }
@@ -133,7 +152,7 @@
           <h2>📅 本日の授業予定</h2>
           <p><strong>2026/2/15 (土) 10:00〜11:00</strong><br>生徒：Jocelyn（ジョスリン）さん<br>内容：日常会話・昔話トーク</p>
         </div>
-        <button class="senior-btn" onclick="alert('Zoom会議室をワンクリックで起動します！')">授業を始める（Zoom起動）</button>
+        <button class="senior-btn" onclick="openActionModal('zoom')">授業を始める（Zoom起動）</button>
       </div>
 
       <div class="senior-card" style="border-color: #16a34a;">
@@ -149,7 +168,7 @@
           <h2>📝 授業完了の報告</h2>
           <p>授業が終わりましたら、下のボタンを押して完了報告を行ってください。</p>
         </div>
-        <button class="senior-btn btn-blue" onclick="alert('授業完了報告を受け付けました。月末締めで翌月15日にお振り込みいたします。')">授業報告をする</button>
+        <button class="senior-btn btn-blue" onclick="openActionModal('report')">授業報告をする</button>
       </div>
 
       <div class="senior-card">
@@ -157,7 +176,7 @@
           <h2>🎓 オンラインツール講習</h2>
           <p>Zoomの画面共有やテキストの使い方を、スタッフとマンツーマンで練習できます。</p>
         </div>
-        <button class="senior-btn btn-gray" onclick="alert('サポートスタッフとの無料練習予約画面へ移動します。')">操作練習を予約する</button>
+        <button class="senior-btn btn-gray" onclick="openActionModal('training')">操作練習を予約する</button>
       </div>
     </div>
 
@@ -165,6 +184,89 @@
       操作に迷ったときは、いつでもKOTOHOGIサポート窓口（<strong>0120-XXX-XXX</strong> / 毎日 9:00〜18:00）までお電話ください。
     </div>
   </div>
+
+  <!-- 確認モーダル -->
+  <div class="modal-overlay" id="teacher-action-modal">
+    <div class="modal">
+      <h3 id="modal-action-title"></h3>
+      <p id="modal-action-desc"></p>
+      <button class="modal-close-btn" onclick="closeActionModal()">閉じる（もとの画面に戻る）</button>
+    </div>
+  </div>
+
+  <script>
+    const MODAL_MESSAGES = {
+      zoom: {
+        title: "🎥 Zoom会議室をワンクリックで起動します",
+        desc: "本日の生徒さん（Jocelyn さん / 10:00〜11:00）専用のオンライン会議室に接続します。<br><br>入室後は「画面共有」ボタンから「📖 デジタル教材一覧」の画面を映して授業を進めてください。"
+      },
+      report: {
+        title: "✅ 授業完了報告を受け付けました",
+        desc: "本日の授業完了報告を記録いたしました。<br><br>今回の受講報酬（<strong>2,000円</strong>）は、月末締めで翌月15日にご登録の銀行口座へ自動でお振り込みいたします。"
+      },
+      training: {
+        title: "🎓 オンラインツール操作練習の予約",
+        desc: "運営サポートスタッフとのマンツーマン練習枠（30分・無料）をご予約いただけます。<br><br>Zoomの画面共有やデジタル教材の操作方法を、本番前にゆっくり練習できます。"
+      }
+    };
+
+    let currentModalKey = null;
+
+    // ① リフレッシュ時の状態保持 & ② ブラウザの戻る/進むボタン対応
+    function syncUrlHistory(push = true) {
+      const url = new URL(window.location.href);
+      if (currentModalKey && MODAL_MESSAGES[currentModalKey]) {
+        url.searchParams.set('modal', currentModalKey);
+      } else {
+        url.searchParams.delete('modal');
+      }
+      const stateObj = { modal: currentModalKey };
+      if (push) {
+        window.history.pushState(stateObj, '', url.toString());
+      } else {
+        window.history.replaceState(stateObj, '', url.toString());
+      }
+    }
+
+    function applyUrlState(push = false) {
+      const p = new URLSearchParams(window.location.search);
+      const modalKey = p.get('modal');
+      if (modalKey && MODAL_MESSAGES[modalKey]) {
+        currentModalKey = modalKey;
+        document.getElementById('modal-action-title').textContent = MODAL_MESSAGES[modalKey].title;
+        document.getElementById('modal-action-desc').innerHTML = MODAL_MESSAGES[modalKey].desc;
+        document.getElementById('teacher-action-modal').style.display = 'flex';
+      } else {
+        currentModalKey = null;
+        document.getElementById('teacher-action-modal').style.display = 'none';
+      }
+      if (!push) {
+        syncUrlHistory(false);
+      }
+    }
+
+    window.addEventListener('popstate', () => {
+      applyUrlState(true);
+    });
+
+    function openActionModal(key) {
+      currentModalKey = key;
+      document.getElementById('modal-action-title').textContent = MODAL_MESSAGES[key].title;
+      document.getElementById('modal-action-desc').innerHTML = MODAL_MESSAGES[key].desc;
+      document.getElementById('teacher-action-modal').style.display = 'flex';
+      syncUrlHistory(true);
+    }
+
+    function closeActionModal() {
+      currentModalKey = null;
+      document.getElementById('teacher-action-modal').style.display = 'none';
+      syncUrlHistory(true);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyUrlState(false);
+    });
+  </script>
 
 </body>
 </html>
