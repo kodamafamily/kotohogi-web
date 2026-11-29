@@ -1,0 +1,30 @@
+{
+  "id": "s-05",
+  "category": "story",
+  "level": "中級",
+  "levelEn": "Intermediate",
+  "date": "昔話 05",
+  "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Cdefs%3E%3ClinearGradient id='night5' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e1b4b'/%3E%3Cstop offset='100%25' stop-color='%234c1d95'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='450' fill='url(%23night5)'/%3E%3Ccircle cx='570' cy='130' r='75' fill='%23fef08a' opacity='0.9'/%3E%3Cpath d='M170 275 Q310 138 510 200 Q370 260 170 275 Z' fill='%23ffffff'/%3E%3Cpath d='M270 215 Q350 90 430 180' fill='%23f8fafc'/%3E%3Cpolygon points='510,200 576,188 516,216' fill='%23f97316'/%3E%3Ccircle cx='484' cy='194' r='6' fill='%23dc2626'/%3E%3C/svg%3E",
+  "titleRuby": "<ruby>鶴<rt>つる</rt></ruby>の<ruby>恩返<rt>おんがえ</rt></ruby>し（<ruby>約束<rt>やくそく</rt></ruby>と<ruby>信頼<rt>しんらい</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>）",
+  "titleEn": "The Crane's Return of a Favor (Promises & Trust)",
+  "sections": [
+    {
+      "headingJa": "あらすじ・本文",
+      "headingEn": "Story Text",
+      "ruby": "<ruby>罠<rt>わな</rt></ruby>にかかった<ruby>鶴<rt>つる</rt></ruby>を<ruby>助<rt>たす</rt></ruby>けたおじいさんの<ruby>家<rt>いえ</rt></ruby>に、<ruby>美<rt>うつく</rt></ruby>しい<ruby>娘<rt>むすめ</rt></ruby>が<ruby>訪<rt>たず</rt></ruby>ねてきて「<ruby>決<rt>けっ</rt></ruby>して<ruby>機織<rt>はたお</rt></ruby>りの<ruby>部屋<rt>へや</rt></ruby>を<ruby>覗<rt>のぞ</rt></ruby>かないでください」と<ruby>約束<rt>やくそく</rt></ruby>して<ruby>美<rt>うつく</rt></ruby>しい<ruby>布<rt>ぬの</rt></ruby>を<ruby>織<rt>お</rt></ruby>りました。しかし、<ruby>心配<rt>しんぱい</rt></ruby>になったおじいさんが<ruby>部屋<rt>へや</rt></ruby>を<ruby>覗<rt>のぞ</rt></ruby>くと、そこには<ruby>自分<rt>じぶん</rt></ruby>の<ruby>羽<rt>はね</rt></ruby>を<ruby>抜<rt>ぬ</rt></ruby>いて<ruby>布<rt>ぬの</rt></ruby>を<ruby>織<rt>お</rt></ruby>る<ruby>鶴<rt>つる</rt></ruby>の<ruby>姿<rt>すがた</rt></ruby>がありました。",
+      "en": "After an old man saved a trapped crane, a young woman wove exquisite cloth on the condition he never peek inside—until worry got the better of him."
+    }
+  ],
+  "vocab": [
+    { "word": "恩返し（おんがえし）", "meaning": "Returning a favor" },
+    { "word": "覗く（のぞく）", "meaning": "To peek" }
+  ],
+  "discussionRuby": [
+    "もしあなたがおじいさんの<ruby>立場<rt>たちば</rt></ruby>だったら、<ruby>部屋<rt>へや</rt></ruby>を<ruby>覗<rt>のぞ</rt></ruby>かずに<ruby>我慢<rt>がまん</rt></ruby>できましたか？"
+  ],
+  "discussionEn": [
+    "If you were the old man, could you have resisted peeking into the room?"
+  ],
+  "teacherGuideJa": "日本の折り紙（折り鶴）の文化についても紹介すると喜ばれます。",
+  "teacherGuideEn": "Introduce Japanese origami paper cranes as well."
+}
