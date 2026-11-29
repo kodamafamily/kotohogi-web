@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>KOTOHOGI 〜日本語教育に経験を。人生にやりがいを。〜</title>
+  <title>KOTOHOGI | 生徒用ホーム画面</title>
   <style>
     :root {
       --primary: #f59e0b;
@@ -406,37 +406,20 @@
     .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
     .footer-links a { color: #fcd34d; margin-right: 1.2rem; text-decoration: none; display: inline-block; margin-bottom: 0.3rem; }
 
-    /* =========================================
-       スマートフォン（SP）専用レスポンシブ最適化
-       ========================================= */
     @media (max-width: 640px) {
-      header {
-        padding: 0.65rem 0.9rem;
-        flex-direction: column;
-        align-items: stretch;
-      }
+      header { padding: 0.65rem 0.9rem; flex-direction: column; align-items: stretch; }
       .brand-link { justify-content: flex-start; }
       .logo-svg { width: 44px; height: 28px; }
       .logo-text { font-size: 1.25rem; }
       .logo-text span { font-size: 0.68rem; }
-      .header-nav {
-        justify-content: space-between;
-        border-top: 1px solid #f5f5f4;
-        padding-top: 0.5rem;
-        width: 100%;
-      }
+      .header-nav { justify-content: space-between; border-top: 1px solid #f5f5f4; padding-top: 0.5rem; width: 100%; }
       .search-hero-area { padding: 1rem 0.75rem 1.4rem; }
       .search-title-bar h1 { font-size: 1.12rem; }
       .search-box { padding: 0.85rem 0.9rem; }
-      .filter-row {
-        flex-direction: column;
-        gap: 0.35rem;
-        padding: 0.6rem 0;
-      }
+      .filter-row { flex-direction: column; gap: 0.35rem; padding: 0.6rem 0; }
       .filter-label { width: 100%; padding-top: 0; font-size: 0.84rem; }
       .filter-label br { display: none; }
       .chip { padding: 0.35rem 0.68rem; font-size: 0.8rem; }
-
       .container { padding: 0 0.75rem; margin: 1.2rem auto; }
       .results-header h2 { font-size: 1.05rem; }
       .teacher-grid { grid-template-columns: 1fr; gap: 1.1rem; }
@@ -446,11 +429,9 @@
       .avatar-circle { width: 66px; height: 66px; font-size: 1.9rem; }
       .teacher-name-row h3 { font-size: 1.1rem; }
       .level-section { flex-direction: column; gap: 0.3rem; }
-
       .schedule-month, .day-label { width: 50px; font-size: 0.68rem; }
       .grid-lines-overlay { left: 50px; }
       .schedule-header { font-size: 0.6rem; }
-
       .payment-options-grid { grid-template-columns: 1fr; }
       .modal { padding: 1.2rem; }
     }
@@ -460,23 +441,17 @@
 
   <header>
     <a href="student.html" class="brand-link">
-      <!-- アップロードされた公式握手ロゴマーク（忠実SVG） -->
       <svg class="logo-svg" viewBox="0 0 260 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- 左側（オレンジ）：袖口・手首・手の甲・右手4本指 -->
         <path d="M48 16L68 34L32 76L12 58" stroke="#f97316" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter"/>
         <path d="M58 44C76 54 98 54 114 46" stroke="#f97316" stroke-width="11" stroke-linecap="round"/>
         <path d="M24 68L42 86" stroke="#f97316" stroke-width="11" stroke-linecap="round"/>
-        <!-- 右手4本指（オレンジ） -->
         <path d="M138 66L182 104C189 110 189 120 182 126C176 132 166 132 160 126L134 103" stroke="#f97316" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M164 128C171 134 171 144 164 150C158 156 148 156 142 150L114 125" stroke="#f97316" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M144 148C138 154 128 154 122 148L104 132" stroke="#f97316" stroke-width="10" stroke-linecap="round"/>
         <path d="M124 84L168 122" stroke="#f97316" stroke-width="10" stroke-linecap="round"/>
-
-        <!-- 右側（イエロー）：袖口・手首・親指・左手4本指の丸い指先 -->
         <path d="M212 16L192 34L228 76L248 58" stroke="#f59e0b" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter"/>
         <path d="M202 44C184 46 170 42 156 38C144 35 132 37 122 44L90 66C83 71 82 81 88 87C94 93 104 92 111 86L128 72L138 66" stroke="#f59e0b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M236 68L216 86C206 94 194 96 184 94" stroke="#f59e0b" stroke-width="11" stroke-linecap="round"/>
-        <!-- 左手4本指の丸み（イエロー） -->
         <rect x="46" y="84" width="22" height="36" rx="11" transform="rotate(42 46 84)" stroke="#f59e0b" stroke-width="9.5" fill="#fff"/>
         <rect x="62" y="98" width="22" height="38" rx="11" transform="rotate(42 62 98)" stroke="#f59e0b" stroke-width="9.5" fill="#fff"/>
         <rect x="78" y="112" width="22" height="38" rx="11" transform="rotate(42 78 112)" stroke="#f59e0b" stroke-width="9.5" fill="#fff"/>
@@ -493,7 +468,6 @@
     </div>
   </header>
 
-  <!-- 検索フィルターエリア -->
   <section class="search-hero-area">
     <div class="search-inner">
       <div class="search-title-bar">
@@ -541,7 +515,6 @@
     </div>
   </section>
 
-  <!-- 検索結果一覧 -->
   <div class="container">
     <div class="results-header">
       <h2><span id="txt-results-prefix">検索結果</span>（<span id="teacher-count">0</span><span id="txt-results-suffix">名の先生</span>）</h2>
@@ -551,7 +524,6 @@
     <div class="teacher-grid" id="teacher-grid"></div>
   </div>
 
-  <!-- 予約・決済・回数券モーダル -->
   <div class="modal-overlay" id="booking-modal">
     <div class="modal">
       <button class="modal-close-x" onclick="closeModal()">✕</button>
@@ -580,7 +552,6 @@
     </div>
   </div>
 
-  <!-- 予約完了ポップアップ -->
   <div class="modal-overlay" id="complete-modal">
     <div class="modal">
       <button class="modal-close-x" onclick="closeCompleteModal()">✕</button>
@@ -672,7 +643,6 @@
       { user: "@Shunshunさん", date: "2025/2/22", timestamp: 20250222, stars: 5, text: "わからなかった宿題を一緒に見てもらいました。またお願いしたいです。" }
     ];
 
-    // 学歴（educationEn）・職歴（careerEn）も英語対応
     const baseTeachers = [
       {
         id: 1, name: "児玉 峻 (66)", nameEn: "Shun Kodama (66)", icon: "👨🏻", rating: 4.6, rank: "プレミアム先生", price: 3000,
