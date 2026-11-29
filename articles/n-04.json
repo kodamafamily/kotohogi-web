@@ -1,0 +1,30 @@
+{
+  "id": "n-04",
+  "category": "news",
+  "level": "初級",
+  "levelEn": "Beginner",
+  "date": "2026/11/08 号",
+  "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Cdefs%3E%3ClinearGradient id='sak' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23bae6fd'/%3E%3Cstop offset='100%25' stop-color='%23fdf2f8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='450' fill='url(%23sak)'/%3E%3Cpath d='M350 450 L376 235 L436 235 L460 450 Z' fill='%23451a03'/%3E%3Ccircle cx='290' cy='188' r='118' fill='%23fbcfe8'/%3E%3Ccircle cx='410' cy='148' r='138' fill='%23f9a8d4'/%3E%3Ccircle cx='536' cy='200' r='105' fill='%23fbcfe8'/%3E%3Cpath d='M0 388 Q400 358 800 388 L800 450 L0 450 Z' fill='%234ade80'/%3E%3C/svg%3E",
+  "titleRuby": "<ruby>日本<rt>にほん</rt></ruby>の<ruby>四季<rt>しき</rt></ruby>を<ruby>楽<rt>たの</rt></ruby>しむ「お<ruby>花見<rt>はなみ</rt></ruby>」と「<ruby>紅葉狩<rt>もみじが</rt></ruby>り」",
+  "titleEn": "Enjoying Japan's Four Seasons: Cherry Blossoms & Autumn Leaves",
+  "sections": [
+    {
+      "headingJa": "ニュース本文",
+      "headingEn": "News Text",
+      "ruby": "<ruby>日本<rt>にほん</rt></ruby>には<ruby>春<rt>はる</rt></ruby>・<ruby>夏<rt>なつ</rt></ruby>・<ruby>秋<rt>あき</rt></ruby>・<ruby>冬<rt>ふゆ</rt></ruby>の<ruby>美<rt>うつく</rt></ruby>しい<ruby>四季<rt>しき</rt></ruby>があり、<ruby>春<rt>はる</rt></ruby>の<ruby>桜<rt>さくら</rt></ruby>を<ruby>愛<rt>め</rt></ruby>でる「お<ruby>花見<rt>はなみ</rt></ruby>」や、<ruby>秋<rt>あき</rt></ruby>の<ruby>紅葉<rt>こうよう</rt></ruby>を<ruby>楽<rt>たの</rt></ruby>しむ「<ruby>紅葉狩<rt>もみじが</rt></ruby>り」は<ruby>日本<rt>にほん</rt></ruby>の<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>文化<rt>ぶんか</rt></ruby>です。",
+      "en": "Spring Ohanami and autumn Momijigari celebrate Japan's four seasons alongside seasonal Wagashi sweets."
+    }
+  ],
+  "vocab": [
+    { "word": "四季（しき）", "meaning": "Four seasons" },
+    { "word": "和菓子（わがし）", "meaning": "Traditional Japanese sweets" }
+  ],
+  "discussionRuby": [
+    "<ruby>日本<rt>にほん</rt></ruby>の4つの<ruby>季節<rt>きせつ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で、どの<ruby>季節<rt>きせつ</rt></ruby>が<ruby>一番<rt>いちばん</rt></ruby><ruby>好<rt>す</rt></ruby>きですか？"
+  ],
+  "discussionEn": [
+    "Which of Japan's four seasons do you like best?"
+  ],
+  "teacherGuideJa": "先生のお気に入りの花見スポットや季節の行事を話しましょう。",
+  "teacherGuideEn": "Recommend your favorite cherry blossom or autumn foliage spots."
+}
