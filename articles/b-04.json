@@ -1,0 +1,30 @@
+{
+  "id": "b-04",
+  "category": "business",
+  "level": "初級",
+  "levelEn": "Beginner",
+  "date": "Business 04",
+  "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Crect width='800' height='450' fill='%23fffbeb'/%3E%3Ccircle cx='400' cy='215' r='112' fill='%23facc15'/%3E%3Crect y='338' width='800' height='112' fill='%23f59e0b'/%3E%3C/svg%3E",
+  "titleRuby": "<ruby>日本<rt>にほん</rt></ruby>の<ruby>職場<rt>しょくば</rt></ruby>の<ruby>基本挨拶<rt>きほんあいさつ</rt></ruby>「お<ruby>疲<rt>つか</rt></ruby>れ<ruby>様<rt>さま</rt></ruby>です・お<ruby>先<rt>さき</rt></ruby>に<ruby>失礼<rt>しつれい</rt></ruby>します」",
+  "titleEn": "Essential Japanese Workplace Greetings",
+  "sections": [
+    {
+      "headingJa": "職場の挨拶ルール",
+      "headingEn": "Workplace Greetings",
+      "ruby": "<ruby>朝<rt>あさ</rt></ruby>：おはようございます ／ <ruby>日中<rt>にっちゅう</rt></ruby>・<ruby>退社時<rt>たいしゃじ</rt></ruby>：お<ruby>疲<rt>つか</rt></ruby>れ<ruby>様<rt>さま</rt></ruby>です\n<ruby>自分<rt>じぶん</rt></ruby>が<ruby>先<rt>さき</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>るとき：お<ruby>先<rt>さき</rt></ruby>に<ruby>失礼<rt>しつれい</rt></ruby>いたします。",
+      "en": "Morning: Ohayou gozaimasu / Daytime: Otsukaresama desu / Leaving: Osaki ni shitsurei itashimasu."
+    }
+  ],
+  "vocab": [
+    { "word": "お疲れ様です", "meaning": "Thank you for your hard work" },
+    { "word": "お先に失礼します", "meaning": "Excuse me for leaving ahead of you" }
+  ],
+  "discussionRuby": [
+    "<ruby>日本<rt>にほん</rt></ruby>のオフィスでの1<ruby>日<rt>にち</rt></ruby>の<ruby>流<rt>なが</rt></ruby>れに<ruby>沿<rt>そ</rt></ruby>って<ruby>挨拶<rt>あいさつ</rt></ruby>を<ruby>声<rt>こえ</rt></ruby>に<ruby>出<rt>だ</rt></ruby>して<ruby>練習<rt>れんしゅう</rt></ruby>しましょう！"
+  ],
+  "discussionEn": [
+    "Practice workplace greetings throughout a typical workday!"
+  ],
+  "teacherGuideJa": "「ご苦労様です」は目上の人には使わない点も教えてあげると親切です。",
+  "teacherGuideEn": "Note that 'Gokurousama' is not used toward superiors."
+}
