@@ -774,6 +774,54 @@
     let bookingSelectedDay = null;
     let bookingSelectedStart = null;
 
+    // ① リフレッシュ時保持 & ② ブラウザの戻る/進むボタン対応
+    function syncUrlHistory(push = true) {
+      const url = new URL(window.location.href);
+      if (uiLang === 'en') {
+        url.searchParams.set('lang', 'en');
+      } else {
+        url.searchParams.delete('lang');
+      }
+      if (currentTeacher) {
+        url.searchParams.set('book', currentTeacher.id);
+      } else {
+        url.searchParams.delete('book');
+      }
+      const stateObj = { lang: uiLang, book: currentTeacher ? currentTeacher.id : null };
+      if (push) {
+        window.history.pushState(stateObj, '', url.toString());
+      } else {
+        window.history.replaceState(stateObj, '', url.toString());
+      }
+    }
+
+    function applyUrlState(push = false) {
+      const p = new URLSearchParams(window.location.search);
+      const targetLang = p.get('lang') === 'en' ? 'en' : 'ja';
+      const bookId = p.get('book');
+
+      uiLang = targetLang;
+      applyLanguageTexts();
+
+      if (bookId) {
+        const found = teachers.find(t => t.id === Number(bookId));
+        if (found) {
+          renderModalContent(found);
+          document.getElementById('booking-modal').style.display = 'flex';
+        }
+      } else {
+        currentTeacher = null;
+        document.getElementById('booking-modal').style.display = 'none';
+      }
+      if (!push) {
+        syncUrlHistory(false);
+      }
+    }
+
+    window.addEventListener('popstate', () => {
+      applyUrlState(true);
+    });
+
     function formatHour(val) {
       const h = Math.floor(val);
       const m = (val % 1) === 0.5 ? "30" : "00";
@@ -841,11 +889,11 @@
       renderTeachers();
     }
 
-    function toggleUILang() {
-      uiLang = uiLang === 'ja' ? 'en' : 'ja';
+    // ③ 英語キャッチコピー：Life Experience for Learning. New Purpose for Living.
+    function applyLanguageTexts() {
       document.getElementById('txt-tagline').textContent = uiLang === 'ja'
         ? "〜日本語教育に経験を。人生にやりがいを。〜"
-        : "~ Experience for Japanese Education. Purpose for Life. ~";
+        : "Life Experience for Learning. New Purpose for Living.";
       document.getElementById('btn-ui-lang').textContent = uiLang === 'ja' ? "🌐 English" : "🌐 日本語";
       document.getElementById('txt-search-title').textContent = uiLang === 'ja' ? "🔍 あなたにぴったりの先生を探す" : "🔍 Find Your Ideal Japanese Teacher";
       document.getElementById('txt-btn-myfilter').textContent = uiLang === 'ja' ? "⭐ マイフィルター適用" : "⭐ My Filter";
@@ -868,9 +916,16 @@
       renderTeachers();
     }
 
+    function toggleUILang() {
+      uiLang = uiLang === 'ja' ? 'en' : 'ja';
+      applyLanguageTexts();
+      syncUrlHistory(true);
+    }
+
     function renderAuthHeader() {
       studentState = loadState();
       const area = document.getElementById('auth-nav-area');
+      const langQuery = uiLang === 'en' ? '?lang=en' : '';
       if (studentState.isLoggedIn) {
         const ticketText = uiLang === 'ja'
           ? `🎟 残り: ${studentState.tickets.toFixed(1)}回分`
@@ -879,7 +934,7 @@
         const logoutText = uiLang === 'ja' ? "ログアウト" : "Log Out";
         area.innerHTML = `
           <div class="ticket-badge-header">${ticketText}</div>
-          <a href="mypage.html" class="btn-mypage">${mypageText}</a>
+          <a href="mypage.html${langQuery}" class="btn-mypage">${mypageText}</a>
           <button onclick="logoutDemo()" style="background:none; border:none; color:#78716c; font-size:0.74rem; cursor:pointer; text-decoration:underline;">${logoutText}</button>
         `;
       } else {
@@ -887,7 +942,7 @@
         const regText = uiLang === 'ja' ? "✨ 新規登録" : "✨ Sign Up";
         area.innerHTML = `
           <button class="btn-auth-login" onclick="loginDemo()">${loginText}</button>
-          <a href="student.register.html" class="btn-auth-register">${regText}</a>
+          <a href="student.register.html${langQuery}" class="btn-auth-register">${regText}</a>
         `;
       }
     }
@@ -1214,9 +1269,9 @@
       }
     }
 
-    function openModal(id) {
+    function renderModalContent(teacher) {
       studentState = loadState();
-      currentTeacher = teachers.find(t => t.id === id);
+      currentTeacher = teacher;
       bookingSelectedDay = null;
       bookingSelectedStart = null;
 
@@ -1275,12 +1330,25 @@
           <button class="btn-book" style="margin-top:0.4rem;" onclick="confirmBooking('credit')">💳 ${uiLang === 'ja' ? 'クレジットカード決済へ進む' : 'Pay by Credit Card'}（¥${currentTeacher.price.toLocaleString()}）</button>
         `;
       }
-
-      document.getElementById('booking-modal').style.display = 'flex';
     }
 
-    function closeModal() { document.getElementById('booking-modal').style.display = 'none'; }
-    function closeCompleteModal() { document.getElementById('complete-modal').style.display = 'none'; }
+    function openModal(id) {
+      const found = teachers.find(t => t.id === id);
+      if (!found) return;
+      renderModalContent(found);
+      document.getElementById('booking-modal').style.display = 'flex';
+      syncUrlHistory(true);
+    }
+
+    function closeModal() {
+      currentTeacher = null;
+      document.getElementById('booking-modal').style.display = 'none';
+      syncUrlHistory(true);
+    }
+
+    function closeCompleteModal() {
+      document.getElementById('complete-modal').style.display = 'none';
+    }
 
     function confirmBooking(method) {
       if (!bookingSelectedDay || bookingSelectedStart === null) return;
@@ -1314,21 +1382,29 @@
       });
       saveState(studentState);
       renderAuthHeader();
-      closeModal();
+
+      const bookedTeacherName = currentTeacher.name;
+      const bookedTeacherRank = currentTeacher.rank;
+
+      currentTeacher = null;
+      document.getElementById('booking-modal').style.display = 'none';
+      syncUrlHistory(true);
 
       const targetEmail = "shun.sk.kodama@gmail.com";
+      const langQuery = uiLang === 'en' ? '?lang=en' : '';
+      document.getElementById('complete-mypage-btn').href = `mypage.html${langQuery}`;
       document.getElementById('complete-title').textContent = uiLang === 'ja' ? "授業の予約が完了しました！" : "Lesson Booking Confirmed!";
       document.getElementById('complete-details-box').innerHTML = `
-        <div><strong>${uiLang === 'ja' ? '担当講師：' : 'Teacher: '}</strong>${currentTeacher.name}</div>
+        <div><strong>${uiLang === 'ja' ? '担当講師：' : 'Teacher: '}</strong>${bookedTeacherName}</div>
         <div><strong>${uiLang === 'ja' ? '予約日時：' : 'Date & Time: '}</strong>${chosenSlot}</div>
         <div><strong>${uiLang === 'ja' ? 'お支払い：' : 'Payment: '}</strong>${paymentLabel}</div>
         <div><strong>Zoom URL：</strong><a href="${zoomMeetingUrl}" target="_blank" style="color:#0284c7;">${zoomMeetingUrl}</a></div>
       `;
 
-      const mailSubject = encodeURIComponent(`【KOTOHOGI】授業予約完了のお知らせ（${chosenSlot} / ${currentTeacher.name}）`);
+      const mailSubject = encodeURIComponent(`【KOTOHOGI】授業予約完了のお知らせ（${chosenSlot} / ${bookedTeacherName}）`);
       const mailBody = encodeURIComponent(
         `${studentState.user.name} 様\n\nKOTOHOGIでの授業予約が完了いたしました。\n\n` +
-        `■ 担当講師：${currentTeacher.name}（${currentTeacher.rank}）\n` +
+        `■ 担当講師：${bookedTeacherName}（${bookedTeacherRank}）\n` +
         `■ 予約日時：${chosenSlot}\n` +
         `■ 決済内容：${paymentLabel}\n` +
         `■ オンライン授業Zoom URL：${zoomMeetingUrl}\n\n` +
@@ -1347,12 +1423,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      renderAuthHeader();
-      renderAllFilterChips();
-      renderTeachers();
-      const params = new URLSearchParams(window.location.search);
-      const bookId = params.get('book');
-      if (bookId) openModal(Number(bookId));
+      applyUrlState(false);
     });
   </script>
 </body>
