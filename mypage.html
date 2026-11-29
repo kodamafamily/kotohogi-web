@@ -84,7 +84,7 @@
 
     .mf-row { display: flex; align-items: flex-start; padding: 0.65rem 0; border-bottom: 1px solid var(--border-color); gap: 0.9rem; }
     .mf-row:last-of-type { border-bottom: none; }
-    .mf-label { width: 120px; font-weight: bold; font-size: 0.86rem; padding-top: 0.3rem; flex-shrink: 0; }
+    .mf-label { width: 135px; font-weight: bold; font-size: 0.86rem; padding-top: 0.3rem; flex-shrink: 0; }
     .mf-options { display: flex; flex-wrap: wrap; gap: 0.42rem; }
     .chip {
       display: inline-flex; align-items: center; gap: 0.38rem; padding: 0.3rem 0.72rem;
@@ -132,7 +132,7 @@
 <body>
 
   <header>
-    <a href="student.html" class="brand-link">
+    <a href="student.html" class="brand-link" id="mp-logo-link">
       <svg class="logo-svg" viewBox="0 0 260 160" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M48 16L68 34L32 76L12 58" stroke="#f97316" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter"/>
         <path d="M58 44C76 54 98 54 114 46" stroke="#f97316" stroke-width="11" stroke-linecap="round"/>
@@ -163,6 +163,7 @@
   <div class="container">
     <h1 class="page-title" id="mp-title">👤 生徒マイページ</h1>
 
+    <!-- 1. 予約済みの授業・オンラインミーティング入室 -->
     <div class="card-section">
       <h2 id="mp-sec-upcoming">🎥 予約済みの授業・オンライン入室（Zoom）</h2>
       <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.8rem;" id="mp-upcoming-desc">
@@ -171,101 +172,106 @@
       <div id="upcoming-lessons-area"></div>
     </div>
 
+    <!-- 2. 回数券ステータス -->
     <div class="card-section">
       <h2 id="mp-sec-tickets">🎟 回数券（チケット）残高・購入</h2>
       <div id="ticket-status-area"></div>
     </div>
 
+    <!-- 3. マイフィルター設定 -->
     <div class="card-section">
       <h2 id="mp-sec-filter">⭐ マイフィルター設定（お気に入り検索条件の保存）</h2>
       <div class="mf-row">
-        <div class="mf-label">可能言語</div>
+        <div class="mf-label" id="lbl-mf-lang">可能言語</div>
         <div class="mf-options" id="mf-lang-group">
-          <button class="chip lang" data-val="JP"><span class="chip-flag"><svg width="22" height="15" viewBox="0 0 32 22"><rect width="32" height="22" fill="#fff"/><circle cx="16" cy="11" r="6" fill="#bc002d"/></svg></span>日本語</button>
-          <button class="chip lang" data-val="US"><span class="chip-flag"><svg width="22" height="15" viewBox="0 0 32 22"><rect width="32" height="22" fill="#b22234"/><path d="M0 3.4h32M0 6.8h32M0 10.2h32M0 13.6h32M0 17h32M0 20.4h32" stroke="#fff" stroke-width="1.7"/><rect width="14" height="12" fill="#3c3b6e"/></svg></span>英語(米)</button>
-          <button class="chip lang" data-val="UK"><span class="chip-flag"><svg width="22" height="15" viewBox="0 0 32 22"><rect width="32" height="22" fill="#012169"/><path d="M0 0l32 22M32 0L0 22" stroke="#fff" stroke-width="4"/><path d="M0 0l32 22M32 0L0 22" stroke="#c8102e" stroke-width="2"/><path d="M16 0v22M0 11h32" stroke="#fff" stroke-width="6"/><path d="M16 0v22M0 11h32" stroke="#c8102e" stroke-width="3.5"/></svg></span>英語(英)</button>
-          <button class="chip lang" data-val="CN"><span class="chip-flag"><svg width="22" height="15" viewBox="0 0 32 22"><rect width="32" height="22" fill="#de2910"/><polygon points="6,3 7.2,6.5 3.8,4.3 8.2,4.3 4.8,6.5" fill="#ffde00"/></svg></span>中国語</button>
-          <button class="chip lang" data-val="KR"><span class="chip-flag"><svg width="22" height="15" viewBox="0 0 32 22"><rect width="32" height="22" fill="#fff"/><circle cx="16" cy="11" r="5" fill="#cd2e3a"/><path d="M11 11a5 5 0 0 0 10 0" fill="#0047a0"/></svg></span>韓国語</button>
-          <button class="chip lang" data-val="FR"><span class="chip-flag"><svg width="22" height="15" viewBox="0 0 32 22"><rect width="10.6" height="22" fill="#002395"/><rect x="10.6" width="10.8" height="22" fill="#fff"/><rect x="21.4" width="10.6" height="22" fill="#ed2939"/></svg></span>フランス語</button>
-          <button class="chip lang" data-val="ES"><span class="chip-flag"><svg width="22" height="15" viewBox="0 0 32 22"><rect width="32" height="5.5" fill="#aa151b"/><rect y="5.5" width="32" height="11" fill="#f1bf00"/><rect y="16.5" width="32" height="5.5" fill="#aa151b"/></svg></span>スペイン語</button>
-          <button class="chip lang" data-val="AE"><span class="chip-flag"><svg width="22" height="15" viewBox="0 0 32 22"><rect x="8" y="0" width="24" height="7.33" fill="#00732f"/><rect x="8" y="7.33" width="24" height="7.33" fill="#fff"/><rect x="8" y="14.66" width="24" height="7.34" fill="#000"/><rect x="0" y="0" width="8" height="22" fill="#ff0000"/></svg></span>アラビア語</button>
+          <button class="chip lang" data-val="JP"><span class="chip-flag"><svg width="22" height="15" viewBox="0 0 32 22"><rect width="32" height="22" fill="#fff"/><circle cx="16" cy="11" r="6" fill="#bc002d"/></svg></span><span class="chip-txt" data-ja="日本語" data-en="Japanese">日本語</span></button>
+          <button class="chip lang" data-val="US"><span class="chip-flag"><svg width="22" height="15" viewBox="0 0 32 22"><rect width="32" height="22" fill="#b22234"/><path d="M0 3.4h32M0 6.8h32M0 10.2h32M0 13.6h32M0 17h32M0 20.4h32" stroke="#fff" stroke-width="1.7"/><rect width="14" height="12" fill="#3c3b6e"/></svg></span><span class="chip-txt" data-ja="英語(米)" data-en="English (US)">英語(米)</span></button>
+          <button class="chip lang" data-val="UK"><span class="chip-flag"><svg width="22" height="15" viewBox="0 0 32 22"><rect width="32" height="22" fill="#012169"/><path d="M0 0l32 22M32 0L0 22" stroke="#fff" stroke-width="4"/><path d="M0 0l32 22M32 0L0 22" stroke="#c8102e" stroke-width="2"/><path d="M16 0v22M0 11h32" stroke="#fff" stroke-width="6"/><path d="M16 0v22M0 11h32" stroke="#c8102e" stroke-width="3.5"/></svg></span><span class="chip-txt" data-ja="英語(英)" data-en="English (UK)">英語(英)</span></button>
+          <button class="chip lang" data-val="CN"><span class="chip-flag"><svg width="22" height="15" viewBox="0 0 32 22"><rect width="32" height="22" fill="#de2910"/><polygon points="6,3 7.2,6.5 3.8,4.3 8.2,4.3 4.8,6.5" fill="#ffde00"/></svg></span><span class="chip-txt" data-ja="中国語" data-en="Chinese">中国語</span></button>
+          <button class="chip lang" data-val="KR"><span class="chip-flag"><svg width="22" height="15" viewBox="0 0 32 22"><rect width="32" height="22" fill="#fff"/><circle cx="16" cy="11" r="5" fill="#cd2e3a"/><path d="M11 11a5 5 0 0 0 10 0" fill="#0047a0"/></svg></span><span class="chip-txt" data-ja="韓国語" data-en="Korean">韓国語</span></button>
+          <button class="chip lang" data-val="FR"><span class="chip-flag"><svg width="22" height="15" viewBox="0 0 32 22"><rect width="10.6" height="22" fill="#002395"/><rect x="10.6" width="10.8" height="22" fill="#fff"/><rect x="21.4" width="10.6" height="22" fill="#ed2939"/></svg></span><span class="chip-txt" data-ja="フランス語" data-en="French">フランス語</span></button>
+          <button class="chip lang" data-val="ES"><span class="chip-flag"><svg width="22" height="15" viewBox="0 0 32 22"><rect width="32" height="5.5" fill="#aa151b"/><rect y="5.5" width="32" height="11" fill="#f1bf00"/><rect y="16.5" width="32" height="5.5" fill="#aa151b"/></svg></span><span class="chip-txt" data-ja="スペイン語" data-en="Spanish">スペイン語</span></button>
+          <button class="chip lang" data-val="AE"><span class="chip-flag"><svg width="22" height="15" viewBox="0 0 32 22"><rect x="8" y="0" width="24" height="7.33" fill="#00732f"/><rect x="8" y="7.33" width="24" height="7.33" fill="#fff"/><rect x="8" y="14.66" width="24" height="7.34" fill="#000"/><rect x="0" y="0" width="8" height="22" fill="#ff0000"/></svg></span><span class="chip-txt" data-ja="アラビア語" data-en="Arabic">アラビア語</span></button>
         </div>
       </div>
 
       <div class="mf-row">
-        <div class="mf-label">授業レベル</div>
+        <div class="mf-label" id="lbl-mf-level">授業レベル</div>
         <div class="mf-options">
-          <button class="chip level" data-val="基礎会話">基礎会話</button>
-          <button class="chip level" data-val="日常会話">日常会話</button>
-          <button class="chip level" data-val="ビジネス">ビジネス</button>
-          <button class="chip level" data-val="読み">読み</button>
-          <button class="chip level" data-val="書き">書き</button>
+          <button class="chip level" data-val="基礎会話"><span class="chip-txt" data-ja="基礎会話" data-en="Beginner">基礎会話</span></button>
+          <button class="chip level" data-val="日常会話"><span class="chip-txt" data-ja="日常会話" data-en="Daily Conv.">日常会話</span></button>
+          <button class="chip level" data-val="ビジネス"><span class="chip-txt" data-ja="ビジネス" data-en="Business">ビジネス</span></button>
+          <button class="chip level" data-val="読み"><span class="chip-txt" data-ja="読み" data-en="Reading">読み</span></button>
+          <button class="chip level" data-val="書き"><span class="chip-txt" data-ja="書き" data-en="Writing">書き</span></button>
         </div>
       </div>
 
       <div class="mf-row">
-        <div class="mf-label">趣味・関心</div>
+        <div class="mf-label" id="lbl-mf-hobby">趣味・関心</div>
         <div class="mf-options">
-          <button class="chip hobby" data-val="アニメ・漫画">アニメ・漫画</button>
-          <button class="chip hobby" data-val="ビジネス・経済">ビジネス・経済</button>
-          <button class="chip hobby" data-val="日本文化・茶道">日本文化・茶道</button>
-          <button class="chip hobby" data-val="旅行・温泉">旅行・温泉</button>
-          <button class="chip hobby" data-val="料理・和食">料理・和食</button>
-          <button class="chip hobby" data-val="映画・ドラマ">映画・ドラマ</button>
-          <button class="chip hobby" data-val="J-POP・音楽">J-POP・音楽</button>
-          <button class="chip hobby" data-val="歴史・城">歴史・城</button>
-          <button class="chip hobby" data-val="スポーツ">スポーツ</button>
-          <button class="chip hobby" data-val="相撲">相撲</button>
-          <button class="chip hobby" data-val="建築">建築</button>
-          <button class="chip hobby" data-val="IT・テクノロジー">IT・テクノロジー</button>
+          <button class="chip hobby" data-val="アニメ・漫画"><span class="chip-txt" data-ja="アニメ・漫画" data-en="Anime & Manga">アニメ・漫画</span></button>
+          <button class="chip hobby" data-val="ビジネス・経済"><span class="chip-txt" data-ja="ビジネス・経済" data-en="Business & Economy">ビジネス・経済</span></button>
+          <button class="chip hobby" data-val="日本文化・茶道"><span class="chip-txt" data-ja="日本文化・茶道" data-en="Culture & Tea">日本文化・茶道</span></button>
+          <button class="chip hobby" data-val="旅行・温泉"><span class="chip-txt" data-ja="旅行・温泉" data-en="Travel & Onsen">旅行・温泉</span></button>
+          <button class="chip hobby" data-val="料理・和食"><span class="chip-txt" data-ja="料理・和食" data-en="Japanese Cuisine">料理・和食</span></button>
+          <button class="chip hobby" data-val="映画・ドラマ"><span class="chip-txt" data-ja="映画・ドラマ" data-en="Movies & Drama">映画・ドラマ</span></button>
+          <button class="chip hobby" data-val="J-POP・音楽"><span class="chip-txt" data-ja="J-POP・音楽" data-en="J-POP & Music">J-POP・音楽</span></button>
+          <button class="chip hobby" data-val="歴史・城"><span class="chip-txt" data-ja="歴史・城" data-en="History & Castles">歴史・城</span></button>
+          <button class="chip hobby" data-val="スポーツ"><span class="chip-txt" data-ja="スポーツ" data-en="Sports">スポーツ</span></button>
+          <button class="chip hobby" data-val="相撲"><span class="chip-txt" data-ja="相撲" data-en="Sumo">相撲</span></button>
+          <button class="chip hobby" data-val="建築"><span class="chip-txt" data-ja="建築" data-en="Architecture">建築</span></button>
+          <button class="chip hobby" data-val="IT・テクノロジー"><span class="chip-txt" data-ja="IT・テクノロジー" data-en="IT & Tech">IT・テクノロジー</span></button>
         </div>
       </div>
 
       <div style="margin-top: 1rem; display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap;">
-        <button class="btn-action btn-blue" onclick="saveMyFilter()">この条件をマイフィルターに保存する</button>
+        <button class="btn-action btn-blue" id="btn-save-mf" onclick="saveMyFilter()">この条件をマイフィルターに保存する</button>
         <span id="saved-filter-text" style="font-size:0.84rem; font-weight:bold; color:#0284c7;"></span>
       </div>
     </div>
 
+    <!-- 4. これまでの授業履歴 -->
     <div class="card-section">
-      <h2>📚 これまでの授業履歴（総受講回数：<span id="total-lessons">0</span>回）</h2>
+      <h2 id="mp-sec-history">📚 これまでの授業履歴（総受講回数：<span id="total-lessons">0</span>回）</h2>
       <div class="history-list" id="history-list"></div>
     </div>
 
+    <!-- 5. デジタル教材ライブラリ（予習・復習・テーマ選択） -->
     <div class="card-section">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem; flex-wrap:wrap; gap:0.5rem;">
-        <h2 style="margin-bottom:0;">📖 デジタル教材ライブラリ（予習・復習）</h2>
-        <a href="material.html?role=student" class="btn-action" style="text-decoration:none; background:#16a34a;">📚 すべての教材テーマから選ぶ ＞</a>
+        <h2 style="margin-bottom:0;" id="mp-sec-materials">📖 デジタル教材ライブラリ（予習・復習）</h2>
+        <a href="material.html?role=student" class="btn-action" id="btn-all-materials" style="text-decoration:none; background:#16a34a;">📚 すべての教材テーマから選ぶ ＞</a>
       </div>
       <div class="material-grid">
         <div class="material-card">
           <div>
-            <span class="material-tag">📰 日本のニュース記事</span>
-            <h3 style="font-size:0.98rem; margin-bottom:0.3rem;">日本のキャッシュレス決済が急拡大</h3>
-            <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.6rem;">対象：中級〜上級 ／ ふりがな・英訳切替対応</p>
+            <span class="material-tag" id="mcard1-tag">📰 日本のニュース記事</span>
+            <h3 style="font-size:0.98rem; margin-bottom:0.3rem;" id="mcard1-title">日本のキャッシュレス決済が急拡大</h3>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.6rem;" id="mcard1-sub">対象：中級 ／ ふりがな・英訳切替対応</p>
           </div>
-          <a href="material.html?role=student&id=news-2026-11" class="btn-action" style="display:inline-block; text-align:center; text-decoration:none; padding:0.45rem 0.8rem; font-size:0.8rem;">この教材を開く</a>
+          <a href="material.html?role=student&id=n-01" class="btn-action mcard-btn" style="display:inline-block; text-align:center; text-decoration:none; padding:0.45rem 0.8rem; font-size:0.8rem;">この教材を開く</a>
         </div>
         <div class="material-card">
           <div>
-            <span class="material-tag">📖 日本の昔話・物語</span>
-            <h3 style="font-size:0.98rem; margin-bottom:0.3rem;">かさこじぞう（見返りを求めない思いやり）</h3>
-            <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.6rem;">対象：初級後半〜中級 ／ 音読・文化交流用</p>
+            <span class="material-tag" id="mcard2-tag">📖 日本の昔話・物語</span>
+            <h3 style="font-size:0.98rem; margin-bottom:0.3rem;" id="mcard2-title">かさこじぞう（見返りを求めない思いやり）</h3>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.6rem;" id="mcard2-sub">対象：初級 ／ 音読・文化交流用</p>
           </div>
-          <a href="material.html?role=student&id=story-kasakojizo" class="btn-action" style="display:inline-block; text-align:center; text-decoration:none; padding:0.45rem 0.8rem; font-size:0.8rem;">この教材を開く</a>
+          <a href="material.html?role=student&id=s-01" class="btn-action mcard-btn" style="display:inline-block; text-align:center; text-decoration:none; padding:0.45rem 0.8rem; font-size:0.8rem;">この教材を開く</a>
         </div>
         <div class="material-card">
           <div>
-            <span class="material-tag">📘 基礎・日常文法テキスト</span>
-            <h3 style="font-size:0.98rem; margin-bottom:0.3rem;">「〜たことがあります」で経験や趣味を話そう</h3>
-            <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.6rem;">対象：初級 ／ ロールプレイ会話練習付き</p>
+            <span class="material-tag" id="mcard3-tag">📘 基礎・日常文法テキスト</span>
+            <h3 style="font-size:0.98rem; margin-bottom:0.3rem;" id="mcard3-title">「〜は 〜です」を使って自己紹介をしよう</h3>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.6rem;" id="mcard3-sub">対象：初級 ／ 基本会話練習付き</p>
           </div>
-          <a href="material.html?role=student&id=grammar-experience" class="btn-action" style="display:inline-block; text-align:center; text-decoration:none; padding:0.45rem 0.8rem; font-size:0.8rem;">この教材を開く</a>
+          <a href="material.html?role=student&id=g-01" class="btn-action mcard-btn" style="display:inline-block; text-align:center; text-decoration:none; padding:0.45rem 0.8rem; font-size:0.8rem;">この教材を開く</a>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- 先生詳細ポップアップ -->
   <div class="modal-overlay" id="teacher-popup">
     <div class="modal">
       <button class="modal-close-x" onclick="closePopup()">✕</button>
@@ -276,9 +282,9 @@
   <script>
     const STORAGE_KEY = "kotohogi_demo_state_v4";
     const teacherMaster = {
-      1: { id: 1, name: "児玉 峻 (66)", icon: "👨🏻", rating: 4.6, rank: "プレミアム先生", price: 3000, langs: "🇯🇵 🇺🇸", levels: ["基礎会話", "日常会話", "ビジネス", "読み", "書き"], hobbies: ["建築", "スポーツ", "相撲"], career: "東京大学 建築学科卒業 / 不動産デベロッパー勤務経験あり", message: "スポーツや建築が好きな生徒さん、是非一緒にお話ししましょう！" },
-      2: { id: 2, name: "石原 美緒子 (72)", icon: "👩🏻‍🦳", rating: 4.6, rank: "プレミアム先生", price: 3000, langs: "🇯🇵 🇬🇧 🇦🇪", levels: ["基礎会話", "日常会話", "読み"], hobbies: ["スポーツ", "J-POP・音楽", "映画・ドラマ", "旅行・温泉"], career: "一橋大学 法学部卒業 / 航空会社勤務経験あり", message: "楽しい授業を心がけています！みなさんに日本語学習を継続していただけるようサポートいたします！" },
-      5: { id: 5, name: "鈴木 誠 (65)", icon: "👨🏻‍🦳", rating: 4.5, rank: "ノーマル先生", price: 2000, langs: "🇯🇵 🇺🇸", levels: ["基礎会話", "日常会話", "ビジネス"], hobbies: ["アニメ・漫画", "スポーツ", "旅行・温泉"], career: "早稲田大学 商学部卒業 / 大手化学メーカー 勤務経験あり", message: "アニメや漫画のセリフを題材に、自然な日常会話を練習しましょう！" }
+      1: { id: 1, name: "児玉 峻 (66)", nameEn: "Shun Kodama (66)", icon: "👨🏻", rating: 4.6, rank: "プレミアム先生", rankEn: "Premium Teacher", price: 3000, langs: "🇯🇵 🇺🇸", levels: ["基礎会話", "日常会話", "ビジネス", "読み", "書き"], hobbies: ["建築", "スポーツ", "相撲"], career: "東京大学 建築学科卒業 / 不動産デベロッパー勤務経験あり", careerEn: "B.Eng. in Architecture, The University of Tokyo / Former Real Estate Developer", message: "スポーツや建築が好きな生徒さん、是非一緒にお話ししましょう！", messageEn: "If you love sports or architecture, let's chat together in Japanese!" },
+      2: { id: 2, name: "石原 美緒子 (72)", nameEn: "Mioko Ishihara (72)", icon: "👩🏻‍🦳", rating: 4.6, rank: "プレミアム先生", rankEn: "Premium Teacher", price: 3000, langs: "🇯🇵 🇬🇧 🇦🇪", levels: ["基礎会話", "日常会話", "読み"], hobbies: ["スポーツ", "J-POP・音楽", "映画・ドラマ", "旅行・温泉"], career: "一橋大学 法学部卒業 / 航空会社勤務経験あり", careerEn: "LL.B., Hitotsubashi University / Former Airline Staff", message: "楽しい授業を心がけています！みなさんに日本語学習を継続していただけるようサポートいたします！", messageEn: "I strive to make every lesson fun! I will support you so you can keep enjoying your Japanese studies." },
+      5: { id: 5, name: "鈴木 誠 (65)", nameEn: "Makoto Suzuki (65)", icon: "👨🏻‍🦳", rating: 4.5, rank: "ノーマル先生", rankEn: "Normal Teacher", price: 2000, langs: "🇯🇵 🇺🇸", levels: ["基礎会話", "日常会話", "ビジネス"], hobbies: ["アニメ・漫画", "スポーツ", "旅行・温泉"], career: "早稲田大学 商学部卒業 / 大手化学メーカー 勤務経験あり", careerEn: "B.Com., Waseda University / Former Chemical Manufacturer Employee", message: "アニメや漫画のセリフを題材に、自然な日常会話を練習しましょう！", messageEn: "Let's practice natural daily conversation using famous lines from anime and manga!" }
     };
 
     function getState() {
@@ -299,16 +305,124 @@
     let state = getState();
     let draftFilter = { ...state.myFilter };
     let langMode = 'ja';
+    let activePopupTeacherId = null;
+
+    // ① リフレッシュ時の状態保持 & ② ブラウザの戻る/進むボタン対応
+    function syncUrlHistory(push = true) {
+      const url = new URL(window.location.href);
+      if (langMode === 'en') {
+        url.searchParams.set('lang', 'en');
+      } else {
+        url.searchParams.delete('lang');
+      }
+      if (activePopupTeacherId) {
+        url.searchParams.set('teacher', activePopupTeacherId);
+      } else {
+        url.searchParams.delete('teacher');
+      }
+      const stateObj = { lang: langMode, teacher: activePopupTeacherId };
+      if (push) {
+        window.history.pushState(stateObj, '', url.toString());
+      } else {
+        window.history.replaceState(stateObj, '', url.toString());
+      }
+    }
+
+    function applyUrlState(push = false) {
+      const p = new URLSearchParams(window.location.search);
+      langMode = p.get('lang') === 'en' ? 'en' : 'ja';
+      const tId = p.get('teacher');
+      activePopupTeacherId = tId ? Number(tId) : null;
+
+      applyLanguageTexts();
+      renderPage();
+
+      if (activePopupTeacherId) {
+        renderPopupContent(activePopupTeacherId);
+        document.getElementById('teacher-popup').style.display = 'flex';
+      } else {
+        document.getElementById('teacher-popup').style.display = 'none';
+      }
+
+      if (!push) {
+        syncUrlHistory(false);
+      }
+    }
+
+    window.addEventListener('popstate', () => {
+      applyUrlState(true);
+    });
+
+    // ③ 英語キャッチコピー：Life Experience for Learning. New Purpose for Living.
+    function applyLanguageTexts() {
+      const isJa = langMode === 'ja';
+      const langQuery = isJa ? '' : '?lang=en';
+
+      document.documentElement.lang = isJa ? 'ja' : 'en';
+      document.getElementById('mp-logo-link').href = `student.html${langQuery}`;
+      document.getElementById('mp-back-btn').href = `student.html${langQuery}`;
+      document.getElementById('mp-lang-btn').textContent = isJa ? '🌐 English' : '🌐 日本語';
+      document.getElementById('mp-tagline').textContent = isJa
+        ? '〜日本語教育に経験を。人生にやりがいを。〜'
+        : 'Life Experience for Learning. New Purpose for Living.';
+      document.getElementById('mp-back-btn').textContent = isJa ? '← 先生を探す画面に戻る' : '← Find Teachers';
+
+      document.getElementById('mp-sec-upcoming').textContent = isJa
+        ? '🎥 予約済みの授業・オンライン入室（Zoom）'
+        : '🎥 Upcoming Lessons & Join Online Room (Zoom)';
+      document.getElementById('mp-upcoming-desc').textContent = isJa
+        ? '授業開始5分前になりましたら「オンライン授業に入室する」ボタンを押してください（Zoomが自動で起動します）。'
+        : 'Please click "Join Online Lesson (Zoom)" 5 minutes before your lesson starts.';
+      document.getElementById('mp-sec-tickets').textContent = isJa
+        ? '🎟 回数券（チケット）残高・購入'
+        : '🎟 Lesson Tickets Balance & Purchase';
+      document.getElementById('mp-sec-filter').textContent = isJa
+        ? '⭐ マイフィルター設定（お気に入り検索条件の保存）'
+        : '⭐ My Filter Settings';
+
+      document.getElementById('lbl-mf-lang').textContent = isJa ? '可能言語' : 'Languages';
+      document.getElementById('lbl-mf-level').textContent = isJa ? '授業レベル' : 'Lesson Level';
+      document.getElementById('lbl-mf-hobby').textContent = isJa ? '趣味・関心' : 'Hobbies';
+      document.getElementById('btn-save-mf').textContent = isJa
+        ? 'この条件をマイフィルターに保存する'
+        : 'Save My Filter Settings';
+
+      document.querySelectorAll('.chip-txt').forEach(el => {
+        el.textContent = isJa ? el.dataset.ja : el.dataset.en;
+      });
+
+      document.getElementById('mp-sec-materials').textContent = isJa
+        ? '📖 デジタル教材ライブラリ（予習・復習）'
+        : '📖 Digital Material Library (Prep & Review)';
+      document.getElementById('btn-all-materials').textContent = isJa
+        ? '📚 すべての教材テーマから選ぶ ＞'
+        : '📚 Browse All Material Topics ＞';
+
+      document.getElementById('mcard1-tag').textContent = isJa ? '📰 日本のニュース記事' : '📰 News Articles';
+      document.getElementById('mcard1-title').textContent = isJa ? '日本のキャッシュレス決済が急拡大' : 'Cashless Payments Surge in Japan';
+      document.getElementById('mcard1-sub').textContent = isJa ? '対象：中級 ／ ふりがな・英訳切替対応' : 'Intermediate / Furigana & English Toggle';
+
+      document.getElementById('mcard2-tag').textContent = isJa ? '📖 日本の昔話・物語' : '📖 Japanese Folktales';
+      document.getElementById('mcard2-title').textContent = isJa ? 'かさこじぞう（見返りを求めない思いやり）' : 'Kasako Jizo (Selfless Kindness)';
+      document.getElementById('mcard2-sub').textContent = isJa ? '対象：初級 ／ 音読・文化交流用' : 'Beginner / Reading & Cultural Exchange';
+
+      document.getElementById('mcard3-tag').textContent = isJa ? '📘 基礎・日常文法テキスト' : '📘 Grammar Textbook';
+      document.getElementById('mcard3-title').textContent = isJa ? '「〜は 〜です」を使って自己紹介をしよう' : "Self-Introduction Using '~ wa ~ desu'";
+      document.getElementById('mcard3-sub').textContent = isJa ? '対象：初級 ／ 基本会話練習付き' : 'Beginner / With Basic Dialogue Practice';
+
+      document.querySelectorAll('.mcard-btn').forEach(btn => {
+        btn.textContent = isJa ? 'この教材を開く' : 'Open Material';
+      });
+    }
 
     function toggleLang() {
       langMode = langMode === 'ja' ? 'en' : 'ja';
-      document.getElementById('mp-lang-btn').textContent = langMode === 'ja' ? '🌐 English' : '🌐 日本語';
-      document.getElementById('mp-tagline').textContent = langMode === 'ja' ? '〜日本語教育に経験を。人生にやりがいを。〜' : '~ Experience for Japanese Education. Purpose for Life. ~';
-      document.getElementById('mp-back-btn').textContent = langMode === 'ja' ? '← 先生を探す画面に戻る' : '← Find Teachers';
-      document.getElementById('mp-sec-upcoming').textContent = langMode === 'ja' ? '🎥 予約済みの授業・オンライン入室（Zoom）' : '🎥 Upcoming Lessons & Join Online Room (Zoom)';
-      document.getElementById('mp-sec-tickets').textContent = langMode === 'ja' ? '🎟 回数券（チケット）残高・購入' : '🎟 Lesson Tickets Balance & Purchase';
-      document.getElementById('mp-sec-filter').textContent = langMode === 'ja' ? '⭐ マイフィルター設定（お気に入り検索条件の保存）' : '⭐ My Filter Settings';
+      applyLanguageTexts();
       renderPage();
+      if (activePopupTeacherId) {
+        renderPopupContent(activePopupTeacherId);
+      }
+      syncUrlHistory(true);
     }
 
     document.querySelectorAll('.chip').forEach(btn => {
@@ -329,35 +443,41 @@
     });
 
     function enterZoomRoom(teacherName, dateStr, url) {
-      alert(`【Zoom会議室を起動します】\n\n講師：${teacherName}\n日時：${dateStr}\n会議URL：${url}`);
+      alert(langMode === 'ja'
+        ? `【Zoom会議室を起動します】\n\n講師：${teacherName}\n日時：${dateStr}\n会議URL：${url}`
+        : `[Launching Zoom Room]\n\nTeacher: ${teacherName}\nDate & Time: ${dateStr}\nURL: ${url}`);
     }
 
     function renderPage() {
       state = getState();
       draftFilter = { ...state.myFilter };
+      const isJa = langMode === 'ja';
       const uName = state.user ? state.user.name : "Jocelyn";
-      document.getElementById('mp-title').textContent = langMode === 'ja' ? `👤 生徒マイページ（${uName} さん）` : `👤 Student My Page (${uName})`;
+      document.getElementById('mp-title').textContent = isJa
+        ? `👤 生徒マイページ（${uName} さん）`
+        : `👤 Student My Page (${uName})`;
 
       const upcomingArea = document.getElementById('upcoming-lessons-area');
       const upcomings = state.history.filter(h => h.status === 'upcoming');
       if (upcomings.length > 0) {
         upcomingArea.innerHTML = upcomings.map(u => {
           const t = teacherMaster[u.teacherId] || teacherMaster[1];
+          const tName = isJa ? t.name : (t.nameEn || t.name);
           return `
             <div class="upcoming-card">
               <div>
-                <div style="font-size:0.8rem; color:#15803d; font-weight:bold;">● ${langMode === 'ja' ? '受講予定（予約確定済み）' : 'Confirmed Upcoming Lesson'}</div>
+                <div style="font-size:0.8rem; color:#15803d; font-weight:bold;">● ${isJa ? '受講予定（予約確定済み）' : 'Confirmed Upcoming Lesson'}</div>
                 <div style="font-size:1.05rem; font-weight:bold; margin:0.2rem 0;">${u.date}</div>
-                <div style="font-size:0.88rem;">${langMode === 'ja' ? '担当講師：' : 'Teacher: '}<strong>${t.icon} ${t.name}</strong>（${u.payment}）</div>
+                <div style="font-size:0.88rem;">${isJa ? '担当講師：' : 'Teacher: '}<strong>${t.icon} ${tName}</strong>（${u.payment}）</div>
               </div>
-              <button class="btn-zoom-enter" onclick="enterZoomRoom('${t.name}', '${u.date}', '${u.zoomUrl || 'https://zoom.us/j/123456789'}')">
-                🎥 ${langMode === 'ja' ? 'オンライン授業に入室する' : 'Join Online Lesson (Zoom)'}
+              <button class="btn-zoom-enter" onclick="enterZoomRoom('${tName}', '${u.date}', '${u.zoomUrl || 'https://zoom.us/j/123456789'}')">
+                🎥 ${isJa ? 'オンライン授業に入室する' : 'Join Online Lesson (Zoom)'}
               </button>
             </div>
           `;
         }).join('');
       } else {
-        upcomingArea.innerHTML = `<p style="font-size:0.9rem; color:var(--text-muted);">現在予約中の授業はありません。</p>`;
+        upcomingArea.innerHTML = `<p style="font-size:0.9rem; color:var(--text-muted);">${isJa ? '現在予約中の授業はありません。' : 'No upcoming lessons booked.'}</p>`;
       }
 
       const ticketArea = document.getElementById('ticket-status-area');
@@ -365,21 +485,21 @@
         ticketArea.innerHTML = `
           <div class="ticket-box">
             <div>
-              <div style="font-size:0.82rem; color:var(--text-muted);">${langMode === 'ja' ? '現在の回数券残高（有効期限：2026/8/31）' : 'Current Balance (Valid until: 2026/8/31)'}</div>
-              <div style="font-size:1.5rem; font-weight:bold; color:var(--primary-dark);">${langMode === 'ja' ? `残り ${state.tickets.toFixed(1)} 回分` : `${state.tickets.toFixed(1)} Tickets Left`}</div>
-              <div style="font-size:0.78rem; color:var(--text-muted);">${langMode === 'ja' ? '※ノーマル先生は1.0回分、プレミアム先生は1.5回分を消費します。' : '*Normal: 1.0 ticket / Premium: 1.5 tickets per lesson.'}</div>
+              <div style="font-size:0.82rem; color:var(--text-muted);">${isJa ? '現在の回数券残高（有効期限：2026/8/31）' : 'Current Balance (Valid until: 2026/8/31)'}</div>
+              <div style="font-size:1.5rem; font-weight:bold; color:var(--primary-dark);">${isJa ? `残り ${state.tickets.toFixed(1)} 回分` : `${state.tickets.toFixed(1)} Tickets Left`}</div>
+              <div style="font-size:0.78rem; color:var(--text-muted);">${isJa ? '※ノーマル先生は1.0回分、プレミアム先生は1.5回分を消費します。' : '*Normal: 1.0 ticket / Premium: 1.5 tickets per lesson.'}</div>
             </div>
-            <button class="btn-action" onclick="buyTickets()">＋ ${langMode === 'ja' ? '11回分を追加購入（¥20,000）' : 'Buy 11-Ticket Pack (¥20,000)'}</button>
+            <button class="btn-action" onclick="buyTickets()">＋ ${isJa ? '11回分を追加購入（¥20,000）' : 'Buy 11-Ticket Pack (¥20,000)'}</button>
           </div>
         `;
       } else {
         ticketArea.innerHTML = `
           <div class="ticket-box">
             <div>
-              <div style="font-weight:bold; color:#92400e;">現在、回数券をお持ちではありません</div>
-              <div style="font-size:0.85rem;">10回分の料金（¥20,000）で<strong>11回分</strong>受講できるお得な回数券がおすすめです！</div>
+              <div style="font-weight:bold; color:#92400e;">${isJa ? '現在、回数券をお持ちではありません' : 'You currently have no tickets'}</div>
+              <div style="font-size:0.85rem;">${isJa ? '10回分の料金（¥20,000）で<strong>11回分</strong>受講できるお得な回数券がおすすめです！' : 'Get <strong>11 lessons</strong> for the price of 10 (¥20,000)!'}</div>
             </div>
-            <button class="btn-action" onclick="buyTickets()">🎟 11回分回数券を購入する（¥20,000）</button>
+            <button class="btn-action" onclick="buyTickets()">🎟 ${isJa ? '11回分回数券を購入する（¥20,000）' : 'Buy 11-Ticket Pack (¥20,000)'}</button>
           </div>
         `;
       }
@@ -390,20 +510,25 @@
       if (draftFilter.hobby) { const el = document.querySelector(`.chip.hobby[data-val="${draftFilter.hobby}"]`); if (el) el.classList.add('active'); }
 
       const activeList = [state.myFilter.lang, state.myFilter.level, state.myFilter.hobby].filter(Boolean);
-      document.getElementById('saved-filter-text').textContent =
-        activeList.length > 0 ? `現在保存中：【 ${activeList.join(' / ')} 】` : "現在マイフィルターは未設定です。";
+      document.getElementById('saved-filter-text').textContent = activeList.length > 0
+        ? (isJa ? `現在保存中：【 ${activeList.join(' / ')} 】` : `Saved Filter: [ ${activeList.join(' / ')} ]`)
+        : (isJa ? "現在マイフィルターは未設定です。" : "No filter saved yet.");
 
-      document.getElementById('total-lessons').textContent = state.history.length;
+      document.getElementById('mp-sec-history').innerHTML = isJa
+        ? `📚 これまでの授業履歴（総受講回数：<span id="total-lessons">${state.history.length}</span>回）`
+        : `📚 Lesson History (Total Lessons: <span id="total-lessons">${state.history.length}</span>)`;
+
       const hList = document.getElementById('history-list');
       hList.innerHTML = state.history.map(h => {
         const t = teacherMaster[h.teacherId] || teacherMaster[1];
+        const tName = isJa ? t.name : (t.nameEn || t.name);
         return `
           <div class="history-item" onclick="openTeacherPopup(${t.id})">
             <div>
               <div style="font-size:0.78rem; color:var(--text-muted);">${h.date} ｜ ${h.payment}</div>
-              <div style="font-weight:bold; font-size:0.95rem;">${t.icon} ${t.name} <span style="font-size:0.82rem; font-weight:normal; color:var(--text-muted);">（${h.topic}）</span></div>
+              <div style="font-weight:bold; font-size:0.95rem;">${t.icon} ${tName} <span style="font-size:0.82rem; font-weight:normal; color:var(--text-muted);">（${h.topic}）</span></div>
             </div>
-            <span style="color:#0284c7; font-weight:bold; font-size:0.84rem;">先生の詳細・予約へ ＞</span>
+            <span style="color:#0284c7; font-weight:bold; font-size:0.84rem;">${isJa ? '先生の詳細・予約へ ＞' : 'Teacher Details & Book ＞'}</span>
           </div>
         `;
       }).join('');
@@ -411,43 +536,4 @@
 
     function buyTickets() {
       state.tickets = Math.round((state.tickets + 11.0) * 10) / 10;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      renderPage();
-      alert("11回分回数券（¥20,000）を購入しました！");
-    }
-
-    function saveMyFilter() {
-      state.myFilter = { ...draftFilter };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      renderPage();
-      alert("マイフィルターを保存しました！");
-    }
-
-    function openTeacherPopup(id) {
-      const t = teacherMaster[id] || teacherMaster[1];
-      document.getElementById('popup-body').innerHTML = `
-        <div style="display:flex; gap:1rem; align-items:center; margin-bottom:1rem;">
-          <div style="font-size:2.6rem; background:#f5f5f4; width:72px; height:72px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0;">${t.icon}</div>
-          <div>
-            <h3 style="font-size:1.2rem;">${t.name} <span style="color:#eab308;">★ ${t.rating}</span></h3>
-            <div style="font-size:0.84rem; color:var(--primary-dark); font-weight:bold;">${t.rank}（¥${t.price.toLocaleString()} / 1h）</div>
-            <div style="margin-top:0.2rem; font-size:0.88rem;">対応言語：${t.langs}</div>
-          </div>
-        </div>
-        <div style="background:#fafaf9; padding:0.9rem; border-radius:8px; font-size:0.86rem; margin-bottom:1rem;">
-          <p><strong>経歴：</strong>${t.career}</p>
-          <p style="margin-top:0.35rem;"><strong>対応レベル：</strong>${t.levels.join('・')}</p>
-          <p style="margin-top:0.35rem;"><strong>趣味：</strong>${t.hobbies.join('・')}</p>
-          <p style="margin-top:0.35rem;"><strong>生徒に一言：</strong>${t.message}</p>
-        </div>
-        <a href="student.html?book=${t.id}" class="btn-action" style="display:block; text-align:center; text-decoration:none; padding:0.85rem;">この先生の予約へすすむ</a>
-      `;
-      document.getElementById('teacher-popup').style.display = 'flex';
-    }
-
-    function closePopup() { document.getElementById('teacher-popup').style.display = 'none'; }
-
-    renderPage();
-  </script>
-</body>
-</html>
+      localStorage.setItem(STORAGE_
