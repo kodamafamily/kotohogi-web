@@ -190,6 +190,8 @@
 
   <script>
     const STORAGE_KEY = "kotohogi_demo_state_v4";
+    const ADMIN_SESSION_KEY = "kotohogi_admin_ui_state_v2";
+
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
     const users = (saved && saved.registeredUsers) ? saved.registeredUsers : [
       { id: "USR-1001", name: "Jocelyn さん", email: "shun.sk.kodama@gmail.com", country: "アメリカ / 英語", cardToken: "tok_stripe_99a8b7", tickets: 3.5, joinedAt: "2026/1/15" }
@@ -226,8 +228,28 @@
       `).join('');
     }
 
+    function captureSnapshot() {
+      return {
+        q: searchQuery,
+        modal: isExportModalOpen
+      };
+    }
+
+    function applySnapshot(snap) {
+      if (!snap) return;
+      searchQuery = snap.q || '';
+      isExportModalOpen = Boolean(snap.modal);
+
+      document.getElementById('admin-search-input').value = searchQuery;
+      renderUsersTable();
+      document.getElementById('export-modal').style.display = isExportModalOpen ? 'flex' : 'none';
+    }
+
     // ① リフレッシュ時の状態保持 & ② ブラウザの戻る/進むボタン対応
     function syncUrlHistory(push = true) {
+      const snap = captureSnapshot();
+      sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(snap));
+
       const url = new URL(window.location.href);
       if (searchQuery.trim()) {
         url.searchParams.set('q', searchQuery.trim());
@@ -239,30 +261,39 @@
       } else {
         url.searchParams.delete('modal');
       }
-      const stateObj = { q: searchQuery, modal: isExportModalOpen };
+
       if (push) {
-        window.history.pushState(stateObj, '', url.toString());
+        window.history.pushState(snap, '', url.toString());
       } else {
-        window.history.replaceState(stateObj, '', url.toString());
+        window.history.replaceState(snap, '', url.toString());
       }
     }
 
-    function applyUrlState(push = false) {
+    function initFromUrlAndSession() {
       const p = new URLSearchParams(window.location.search);
-      searchQuery = p.get('q') || '';
-      isExportModalOpen = p.get('modal') === 'export';
+      const savedRaw = sessionStorage.getItem(ADMIN_SESSION_KEY);
+      let snap = savedRaw ? JSON.parse(savedRaw) : { q: '', modal: false };
 
-      document.getElementById('admin-search-input').value = searchQuery;
-      renderUsersTable();
-      document.getElementById('export-modal').style.display = isExportModalOpen ? 'flex' : 'none';
-
-      if (!push) {
-        syncUrlHistory(false);
+      if (p.has('q')) {
+        snap.q = p.get('q') || '';
       }
+      if (p.has('modal')) {
+        snap.modal = p.get('modal') === 'export';
+      } else if (savedRaw && !p.has('modal')) {
+        snap.modal = false;
+      }
+
+      applySnapshot(snap);
+      syncUrlHistory(false);
     }
 
-    window.addEventListener('popstate', () => {
-      applyUrlState(true);
+    window.addEventListener('popstate', (e) => {
+      if (e.state) {
+        applySnapshot(e.state);
+        sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(e.state));
+      } else {
+        initFromUrlAndSession();
+      }
     });
 
     function handleSearchInput() {
@@ -284,7 +315,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      applyUrlState(false);
+      initFromUrlAndSession();
     });
   </script>
 </body>
