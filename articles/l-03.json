@@ -1,0 +1,30 @@
+{
+  "id": "l-03",
+  "category": "life",
+  "level": "初級",
+  "levelEn": "Beginner",
+  "date": "Life 03",
+  "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Crect width='800' height='450' fill='%23fff1f2'/%3E%3Crect x='310' y='78' width='180' height='285' rx='76' fill='%23ef4444' stroke='%23991b1b' stroke-width='6'/%3E%3Cline x1='310' y1='164' x2='490' y2='164' stroke='%23991b1b' stroke-width='5'/%3E%3Cline x1='310' y1='270' x2='490' y2='270' stroke='%23991b1b' stroke-width='5'/%3E%3C/svg%3E",
+  "titleRuby": "<ruby>日本<rt>にほん</rt></ruby>のレストラン・<ruby>居酒屋<rt>いざかや</rt></ruby>での<ruby>注文<rt>ちゅうもん</rt></ruby>とお<ruby>会計<rt>かいけい</rt></ruby>のスマートな<ruby>表現<rt>ひょうげん</rt></ruby>",
+  "titleEn": "Ordering & Paying Smartly at Japanese Restaurants & Izakaya",
+  "sections": [
+    {
+      "headingJa": "飲食店で使えるフレーズ",
+      "headingEn": "Dining Phrases",
+      "ruby": "「すみません、<ruby>注文<rt>ちゅうもん</rt></ruby>お<ruby>願<rt>ねが</rt></ruby>いします。」「おすすめは<ruby>何<rt>なん</rt></ruby>ですか？」「お<ruby>会計<rt>かいけい</rt></ruby>お<ruby>願<rt>ねが</rt></ruby>いします。<ruby>別々<rt>べつべつ</rt></ruby>で<ruby>払<rt>はら</rt></ruby>えますか？」",
+      "en": "'Excuse me, I'd like to order.' / 'Check please. Can we pay separately?'"
+    }
+  ],
+  "vocab": [
+    { "word": "お会計（おかいけい）", "meaning": "The bill / check" },
+    { "word": "割り勘（わりかん）", "meaning": "Splitting the bill" }
+  ],
+  "discussionRuby": [
+    "<ruby>日本<rt>にほん</rt></ruby>の<ruby>居酒屋<rt>いざかや</rt></ruby>やラーメン<ruby>屋<rt>や</rt></ruby>で<ruby>食<rt>た</rt></ruby>べてみたいメニューは<ruby>何<rt>なん</rt></ruby>ですか？"
+  ],
+  "discussionEn": [
+    "What dishes would you love to try at a Japanese izakaya or ramen shop?"
+  ],
+  "teacherGuideJa": "日本の飲食店ではチップが不要であることも大切な文化情報として伝えましょう。",
+  "teacherGuideEn": "Remind learners that tipping is not practiced in Japanese restaurants."
+}
