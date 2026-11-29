@@ -4,7 +4,7 @@
   "level": "中級",
   "levelEn": "Intermediate",
   "date": "Business 01",
-  "image": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=80",
+  "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Crect width='800' height='450' fill='%23eff6ff'/%3E%3Crect y='320' width='800' height='130' fill='%23cbd5e1'/%3E%3Ccircle cx='250' cy='155' r='52' fill='%231e293b'/%3E%3Cpath d='M165 340 L335 340 L305 225 L195 225 Z' fill='%231e3a8a'/%3E%3Cpolygon points='250,225 236,295 250,318 264,295' fill='%23dc2626'/%3E%3Ccircle cx='550' cy='165' r='50' fill='%2394a3b8'/%3E%3Cpath d='M470 340 L630 340 L602 232 L498 232 Z' fill='%23334155'/%3E%3Crect x='355' y='285' width='90' height='35' rx='4' fill='%23fff' stroke='%232563eb' stroke-width='3'/%3E%3C/svg%3E",
   "titleRuby": "<ruby>就職面接<rt>しゅうしょくめんせつ</rt></ruby>で<ruby>好印象<rt>こういんしょう</rt></ruby>を<ruby>与<rt>あた</rt></ruby>える「<ruby>自己<rt>じこ</rt></ruby>PR」と「<ruby>志望動機<rt>しぼうどうき</rt></ruby>」",
   "titleEn": "Job Interview Mastery: Self-PR & Motivation",
   "sections": [
