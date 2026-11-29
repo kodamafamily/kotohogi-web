@@ -1,0 +1,30 @@
+{
+  "id": "s-02",
+  "category": "story",
+  "level": "初級",
+  "levelEn": "Beginner",
+  "date": "昔話 02",
+  "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Cdefs%3E%3ClinearGradient id='river' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%230284c7'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='450' fill='%23bae6fd'/%3E%3Cpolygon points='180,275 320,110 460,275' fill='%2315803d' opacity='0.65'/%3E%3Cpolygon points='420,275 580,95 740,275' fill='%23166534' opacity='0.8'/%3E%3Cpath d='M0 275 Q400 245 800 275 L800 450 L0 450 Z' fill='url(%23river)'/%3E%3Cpath d='M400 125 C304 125 264 238 400 335 C536 238 496 125 400 125 Z' fill='%23fda4af' stroke='%23e11d48' stroke-width='6'/%3E%3Cpath d='M400 125 Q368 228 400 335' stroke='%23e11d48' stroke-width='5' fill='none'/%3E%3C/svg%3E",
+  "titleRuby": "<ruby>桃太郎<rt>ももたろう</rt></ruby>（<ruby>仲間<rt>なかま</rt></ruby>と<ruby>協力<rt>きょうりょく</rt></ruby>して<ruby>困難<rt>こんなん</rt></ruby>に<ruby>立<rt>た</rt></ruby>ち<ruby>向<rt>む</rt></ruby>かう<ruby>物語<rt>ものがたり</rt></ruby>）",
+  "titleEn": "Momotaro (Teamwork and Courage)",
+  "sections": [
+    {
+      "headingJa": "あらすじ・本文",
+      "headingEn": "Story Text",
+      "ruby": "<ruby>川<rt>かわ</rt></ruby>から<ruby>流<rt>なが</rt></ruby>れてきた<ruby>大<rt>おお</rt></ruby>きな<ruby>桃<rt>もも</rt></ruby>から<ruby>生<rt>う</rt></ruby>まれた<ruby>桃太郎<rt>ももたろう</rt></ruby>は、おじいさんとおばあさんに<ruby>大切<rt>たいせつ</rt></ruby>に<ruby>育<rt>そだ</rt></ruby>てられました。<ruby>成長<rt>せいちょう</rt></ruby>した<ruby>桃太郎<rt>ももたろう</rt></ruby>は、きびだんごを<ruby>分<rt>わ</rt></ruby>け<ruby>与<rt>あた</rt></ruby>えてイヌ・サル・キジを<ruby>仲間<rt>なかま</rt></ruby>にし、<ruby>力<rt>ちから</rt></ruby>を<ruby>合<rt>あ</rt></ruby>わせて<ruby>村人<rt>むらびと</rt></ruby>を<ruby>困<rt>こま</rt></ruby>らせる<ruby>鬼<rt>おに</rt></ruby>を<ruby>退治<rt>たいじ</rt></ruby>しました。",
+      "en": "Born from a giant peach, Momotaro shared millet dumplings with a dog, monkey, and pheasant, and together they defeated the ogres troubling the villagers."
+    }
+  ],
+  "vocab": [
+    { "word": "力を合わせる（ちからをあわせる）", "meaning": "To cooperate" },
+    { "word": "退治する（たいじする）", "meaning": "To defeat" }
+  ],
+  "discussionRuby": [
+    "<ruby>違<rt>ちが</rt></ruby>う<ruby>強<rt>つよ</rt></ruby>みを<ruby>持<rt>も</rt></ruby>つ<ruby>仲間<rt>なかま</rt></ruby>と<ruby>協力<rt>きょうりょく</rt></ruby>することの<ruby>大切<rt>たいせつ</rt></ruby>さについて<ruby>話<rt>はな</rt></ruby>し<ruby>合<rt>あ</rt></ruby>いましょう！"
+  ],
+  "discussionEn": [
+    "Discuss the importance of teamwork among companions with different strengths!"
+  ],
+  "teacherGuideJa": "岡山県の名産・きびだんごや桃太郎伝説についても話題を広げられます。",
+  "teacherGuideEn": "Mention Okayama Prefecture's famous kibi-dango dumplings."
+}
