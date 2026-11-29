@@ -34,7 +34,11 @@
     .logo-svg { width: 52px; height: 32px; flex-shrink: 0; }
     .logo-text { font-size: 1.45rem; font-weight: 800; color: var(--primary-dark); letter-spacing: 0.04em; line-height: 1.15; }
     .logo-text span { display: block; font-size: 0.72rem; color: var(--text-muted); font-weight: normal; margin-top: 2px; }
-    .header-actions { display: flex; gap: 0.5rem; align-items: center; }
+    .header-actions { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+    .lang-toggle-btn {
+      background: #f5f5f4; border: 1px solid #a8a29e; color: var(--text-main);
+      padding: 0.42rem 0.8rem; border-radius: 8px; font-size: 0.82rem; font-weight: bold; cursor: pointer;
+    }
     .btn-outline {
       border: 1.5px solid var(--primary); color: var(--primary-dark); background: #fff;
       padding: 0.42rem 0.9rem; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 0.84rem;
@@ -129,12 +133,12 @@
       </svg>
       <div class="logo-text">
         KOTOHOGI
-        <span>〜日本語教育に経験を。人生にやりがいを。〜</span>
+        <span id="reg-header-tagline">〜日本語教育に経験を。人生にやりがいを。〜</span>
       </div>
     </a>
     <div class="header-actions">
-      <a href="teacher.register.html" class="btn-outline" style="border-color:#78716c; color:#57534e;">講師登録</a>
-      <a href="student.html" class="btn-outline">先生一覧</a>
+      <button class="lang-toggle-btn" id="reg-lang-btn" onclick="toggleRegLang()">🌐 English</button>
+      <a href="student.html" class="btn-outline" id="reg-back-btn">先生一覧</a>
     </div>
   </header>
 
@@ -158,24 +162,24 @@
           <rect x="94" y="126" width="22" height="34" rx="11" transform="rotate(42 94 126)" stroke="#f59e0b" stroke-width="9.5" fill="#fff"/>
         </svg>
         <div class="hero-brand-title">KOTOHOGI</div>
-        <div class="hero-brand-sub">〜日本語教育に経験を。人生にやりがいを。〜</div>
+        <div class="hero-brand-sub" id="reg-hero-sub">〜日本語教育に経験を。人生にやりがいを。〜</div>
       </div>
 
-      <h1>教科書にはない「生きた日本語」と<br>日本の文化・ビジネスの知恵を学ぼう</h1>
-      <p>KOTOHOGI（ことほぎ）は、元教員・元商社マン・元エンジニアなど豊かな人生経験を持つ日本のシニア講師と、1対1で楽しく実践的な日本語を学べるオンライン学習サービスです。</p>
+      <h1 id="reg-hero-h1">教科書にはない「生きた日本語」と<br>日本の文化・ビジネスの知恵を学ぼう</h1>
+      <p id="reg-hero-p">KOTOHOGI（ことほぎ）は、元教員・元商社マン・元エンジニアなど豊かな人生経験を持つ日本のシニア講師と、1対1で楽しく実践的な日本語を学べるオンライン学習サービスです。</p>
 
       <div class="merit-grid">
         <div class="merit-card">
-          <h3>🎓 人生経験豊富なシニア講師陣</h3>
-          <p>元国語教師やビジネス経験者から、自然な会話・敬語・日本の商習慣まで深く学べます。</p>
+          <h3 id="m1-title">🎓 人生経験豊富なシニア講師陣</h3>
+          <p id="m1-desc">元国語教師やビジネス経験者から、自然な会話・敬語・日本の商習慣まで深く学べます。</p>
         </div>
         <div class="merit-card">
-          <h3>🤝 趣味・経歴でぴったりの先生と出会う</h3>
-          <p>アニメ、相撲、建築、料理など共通の趣味で検索できるため、初対面でも会話が弾みます。</p>
+          <h3 id="m2-title">🤝 趣味・経歴でぴったりの先生と出会う</h3>
+          <p id="m2-desc">アニメ、相撲、建築、料理など共通の趣味で検索できるため、初対面でも会話が弾みます。</p>
         </div>
         <div class="merit-card">
-          <h3>💴 1時間 2,000円〜の安心価格</h3>
-          <p>さらに10回分の料金（¥20,000）で11回受講できるお得な回数券制度もご用意しています。</p>
+          <h3 id="m3-title">💴 1時間 2,000円〜の安心価格</h3>
+          <p id="m3-desc">さらに10回分の料金（¥20,000）で11回受講できるお得な回数券制度もご用意しています。</p>
         </div>
       </div>
     </div>
@@ -183,66 +187,140 @@
 
   <div class="form-container">
     <div class="form-card">
-      <h2>✨ 生徒アカウント新規登録（無料）</h2>
-      <p class="form-sub">登録後すぐに先生のスケジュール確認・授業予約が可能になります。</p>
+      <h2 id="form-title">✨ 生徒アカウント新規登録（無料）</h2>
+      <p class="form-sub" id="form-sub">登録後すぐに先生のスケジュール確認・授業予約が可能になります。</p>
 
       <form onsubmit="handleRegister(event)">
         <div class="form-group">
-          <label>お名前（ニックネーム可）<span class="req-badge">必須</span></label>
+          <label id="lbl-name">お名前（ニックネーム可）<span class="req-badge">必須</span></label>
           <input type="text" id="reg-name" class="form-control" placeholder="例：Jocelyn（ジョスリン）" required>
         </div>
 
         <div class="form-group">
-          <label>メールアドレス（予約確定通知・Zoomリンク送付先）<span class="req-badge">必須</span></label>
+          <label id="lbl-email">メールアドレス（予約確定通知・Zoomリンク送付先）<span class="req-badge">必須</span></label>
           <input type="email" id="reg-email" class="form-control" value="shun.sk.kodama@gmail.com" required>
         </div>
 
         <div class="form-group">
-          <label>パスワード<span class="req-badge">必須</span></label>
+          <label id="lbl-pass">パスワード<span class="req-badge">必須</span></label>
           <input type="password" id="reg-pass" class="form-control" placeholder="8文字以上の英数字" value="password123" required>
         </div>
 
         <div class="form-group">
-          <label>出身国・地域 / 母語<span class="req-badge">必須</span></label>
+          <label id="lbl-country">出身国・地域 / 母語<span class="req-badge">必須</span></label>
           <select id="reg-country" class="form-control">
-            <option value="アメリカ / 英語">アメリカ / 英語</option>
-            <option value="中国 / 中国語">中国 / 中国語</option>
-            <option value="ベトナム / ベトナム語">ベトナム / ベトナム語</option>
-            <option value="韓国 / 韓国語">韓国 / 韓国語</option>
-            <option value="フランス / フランス語">フランス / フランス語</option>
-            <option value="その他">その他</option>
+            <option value="アメリカ / 英語">アメリカ / 英語 (USA / English)</option>
+            <option value="中国 / 中国語">中国 / 中国語 (China / Chinese)</option>
+            <option value="ベトナム / ベトナム語">ベトナム / ベトナム語 (Vietnam / Vietnamese)</option>
+            <option value="韓国 / 韓国語">韓国 / 韓国語 (Korea / Korean)</option>
+            <option value="フランス / フランス語">フランス / フランス語 (France / French)</option>
+            <option value="その他">その他 (Other)</option>
           </select>
         </div>
 
         <div class="card-security-box">
           <div class="security-header">
-            <strong style="font-size:0.88rem;">💳 クレジットカード登録 <span class="opt-badge">任意</span></strong>
-            <span class="pci-badge">🔒 PCI DSS準拠（カード非保持化）</span>
+            <strong style="font-size:0.88rem;" id="lbl-card">💳 クレジットカード登録 <span class="opt-badge">任意</span></strong>
+            <span class="pci-badge" id="lbl-pci">🔒 PCI DSS準拠（カード非保持化）</span>
           </div>
-          <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:0.6rem;">
+          <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:0.6rem;" id="lbl-card-desc">
             ※カード番号はKOTOHOGIのサーバーには一切保存されず、Stripeへ直接暗号化送信されます。
           </p>
           <input type="text" id="reg-card-num" class="form-control" placeholder="カード番号（例：4242 •••• •••• 4242）">
           <div class="card-row-2">
-            <input type="text" class="form-control" placeholder="有効期限（MM / YY）">
-            <input type="text" class="form-control" placeholder="CVC">
+            <input type="text" id="reg-card-exp" class="form-control" placeholder="有効期限（MM / YY）">
+            <input type="text" id="reg-card-cvc" class="form-control" placeholder="CVC">
           </div>
         </div>
 
         <div style="margin-top: 1.1rem; font-size: 0.82rem;">
           <label style="display:flex; align-items:center; gap:0.5rem;">
             <input type="checkbox" required checked>
-            <span><strong>利用規約</strong> および <strong>プライバシーポリシー</strong> に同意する</span>
+            <span id="lbl-agree"><strong>利用規約</strong> および <strong>プライバシーポリシー</strong> に同意する</span>
           </label>
         </div>
 
-        <button type="submit" class="btn-submit">登録して先生を探す（無料） ＞</button>
+        <button type="submit" class="btn-submit" id="btn-submit">登録して先生を探す（無料） ＞</button>
       </form>
     </div>
   </div>
 
   <script>
     const STORAGE_KEY = "kotohogi_demo_state_v4";
+    let regLang = 'ja';
+
+    function toggleRegLang() {
+      regLang = regLang === 'ja' ? 'en' : 'ja';
+      const isJa = regLang === 'ja';
+
+      document.getElementById('reg-lang-btn').textContent = isJa ? "🌐 English" : "🌐 日本語";
+      document.getElementById('reg-header-tagline').textContent = isJa
+        ? "〜日本語教育に経験を。人生にやりがいを。〜"
+        : "~ Experience for Japanese Education. Purpose for Life. ~";
+      document.getElementById('reg-hero-sub').textContent = isJa
+        ? "〜日本語教育に経験を。人生にやりがいを。〜"
+        : "~ Experience for Japanese Education. Purpose for Life. ~";
+      document.getElementById('reg-back-btn').textContent = isJa ? "先生一覧" : "Find Teachers";
+
+      document.getElementById('reg-hero-h1').innerHTML = isJa
+        ? `教科書にはない「生きた日本語」と<br>日本の文化・ビジネスの知恵を学ぼう`
+        : `Learn "Living Japanese" Beyond Textbooks<br>& Real Japanese Culture and Business Wisdom`;
+      document.getElementById('reg-hero-p').textContent = isJa
+        ? `KOTOHOGI（ことほぎ）は、元教員・元商社マン・元エンジニアなど豊かな人生経験を持つ日本のシニア講師と、1対1で楽しく実践的な日本語を学べるオンライン学習サービスです。`
+        : `KOTOHOGI is an online 1-on-1 Japanese learning platform connecting learners worldwide with experienced Japanese seniors—former teachers, executives, and engineers.`;
+
+      document.getElementById('m1-title').textContent = isJa ? "🎓 人生経験豊富なシニア講師陣" : "🎓 Experienced Japanese Senior Teachers";
+      document.getElementById('m1-desc').textContent = isJa
+        ? "元国語教師やビジネス経験者から、自然な会話・敬語・日本の商習慣まで深く学べます。"
+        : "Learn natural conversation, business keigo, and cultural nuances from former educators and professionals.";
+      document.getElementById('m2-title').textContent = isJa ? "🤝 趣味・経歴でぴったりの先生と出会う" : "🤝 Match by Hobbies & Career";
+      document.getElementById('m2-desc').textContent = isJa
+        ? "アニメ、相撲、建築、料理など共通の趣味で検索できるため、初対面でも会話が弾みます。"
+        : "Search by shared interests like anime, sumo, architecture, or cooking so conversations flow naturally.";
+      document.getElementById('m3-title').textContent = isJa ? "💴 1時間 2,000円〜の安心価格" : "💴 Affordable Rates from ¥2,000/hr";
+      document.getElementById('m3-desc').textContent = isJa
+        ? "さらに10回分の料金（¥20,000）で11回受講できるお得な回数券制度もご用意しています。"
+        : "Get 11 lessons for the price of 10 (¥20,000) with our special Lesson Ticket Pack.";
+
+      document.getElementById('form-title').textContent = isJa ? "✨ 生徒アカウント新規登録（無料）" : "✨ Create Your Free Student Account";
+      document.getElementById('form-sub').textContent = isJa
+        ? "登録後すぐに先生のスケジュール確認・授業予約が可能になります。"
+        : "Start checking teacher schedules and booking lessons immediately after registration.";
+
+      document.getElementById('lbl-name').innerHTML = isJa
+        ? `お名前（ニックネーム可）<span class="req-badge">必須</span>`
+        : `Your Name (Nickname OK)<span class="req-badge">Required</span>`;
+      document.getElementById('reg-name').placeholder = isJa ? "例：Jocelyn（ジョスリン）" : "e.g., Jocelyn";
+
+      document.getElementById('lbl-email').innerHTML = isJa
+        ? `メールアドレス（予約確定通知・Zoomリンク送付先）<span class="req-badge">必須</span>`
+        : `Email Address (For Booking Confirmations & Zoom Links)<span class="req-badge">Required</span>`;
+      document.getElementById('lbl-pass').innerHTML = isJa
+        ? `パスワード<span class="req-badge">必須</span>`
+        : `Password<span class="req-badge">Required</span>`;
+      document.getElementById('lbl-country').innerHTML = isJa
+        ? `出身国・地域 / 母語<span class="req-badge">必須</span>`
+        : `Country / Native Language<span class="req-badge">Required</span>`;
+
+      document.getElementById('lbl-card').innerHTML = isJa
+        ? `💳 クレジットカード登録 <span class="opt-badge">任意</span>`
+        : `💳 Credit Card Registration <span class="opt-badge">Optional</span>`;
+      document.getElementById('lbl-pci').textContent = isJa
+        ? "🔒 PCI DSS準拠（カード非保持化）"
+        : "🔒 PCI DSS Compliant (Zero Card Storage)";
+      document.getElementById('lbl-card-desc').textContent = isJa
+        ? "※カード番号はKOTOHOGIのサーバーには一切保存されず、Stripeへ直接暗号化送信されます。"
+        : "*Your card number is never stored on KOTOHOGI servers and is encrypted directly via Stripe.";
+      document.getElementById('reg-card-num').placeholder = isJa ? "カード番号（例：4242 •••• •••• 4242）" : "Card Number (e.g., 4242 •••• •••• 4242)";
+      document.getElementById('reg-card-exp').placeholder = isJa ? "有効期限（MM / YY）" : "Exp (MM / YY)";
+
+      document.getElementById('lbl-agree').innerHTML = isJa
+        ? `<strong>利用規約</strong> および <strong>プライバシーポリシー</strong> に同意する`
+        : `I agree to the <strong>Terms of Service</strong> and <strong>Privacy Policy</strong>`;
+      document.getElementById('btn-submit').textContent = isJa
+        ? "登録して先生を探す（無料） ＞"
+        : "Sign Up & Find Teachers (Free) ＞";
+    }
 
     function handleRegister(e) {
       e.preventDefault();
@@ -283,7 +361,9 @@
       });
 
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      alert(`ようこそ、${name} さん！会員登録が完了しました。`);
+      alert(regLang === 'ja'
+        ? `ようこそ、${name} さん！会員登録が完了しました。`
+        : `Welcome, ${name}! Your registration is complete.`);
       window.location.href = "student.html";
     }
   </script>
