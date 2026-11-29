@@ -1,0 +1,30 @@
+{
+  "id": "b-05",
+  "category": "business",
+  "level": "中級",
+  "levelEn": "Intermediate",
+  "date": "Business 05",
+  "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Crect width='800' height='450' fill='%23f8fafc'/%3E%3Crect x='140' y='105' width='250' height='155' rx='12' fill='%23fff' stroke='%23334155' stroke-width='5'/%3E%3Crect x='176' y='142' width='100' height='16' fill='%230284c7'/%3E%3Crect x='410' y='188' width='250' height='155' rx='12' fill='%23fef3c7' stroke='%23d97706' stroke-width='5'/%3E%3C/svg%3E",
+  "titleRuby": "<ruby>日本式<rt>にほんしき</rt></ruby>「<ruby>名刺交換<rt>めいしこうかん</rt></ruby>」と<ruby>席次<rt>せきじ</rt></ruby>（<ruby>上座<rt>かみざ</rt></ruby>・<ruby>下座<rt>しもざ</rt></ruby>）のマナー",
+  "titleEn": "Japanese Business Card Exchange & Seating Etiquette",
+  "sections": [
+    {
+      "headingJa": "名刺交換と上座のルール",
+      "headingEn": "Business Cards & Kamiza",
+      "ruby": "<ruby>名刺<rt>めいし</rt></ruby>は<ruby>相手<rt>あいて</rt></ruby>のロゴや<ruby>文字<rt>もじ</rt></ruby>に<ruby>指<rt>ゆび</rt></ruby>がかからないよう<ruby>両手<rt>りょうて</rt></ruby>で<ruby>持<rt>も</rt></ruby>ち、「<ruby>頂戴<rt>ちょうだい</rt></ruby>いたします」と<ruby>言<rt>い</rt></ruby>って<ruby>受<rt>う</rt></ruby>け<ruby>取<rt>と</rt></ruby>ります。<ruby>会議室<rt>かいぎしつ</rt></ruby>では<ruby>入<rt>い</rt></ruby>り<ruby>口<rt>ぐち</rt></ruby>から<ruby>一番<rt>いちばん</rt></ruby><ruby>遠<rt>とお</rt></ruby>い<ruby>席<rt>せき</rt></ruby>が「<ruby>上座<rt>かみざ</rt></ruby>」です。",
+      "en": "Hold business cards with both hands and say 'Choudai itashimasu'. The seat furthest from the door is Kamiza."
+    }
+  ],
+  "vocab": [
+    { "word": "頂戴いたします", "meaning": "I humbly receive this" },
+    { "word": "上座・下座（かみざ・しもざ）", "meaning": "Seat of honor / lower seat" }
+  ],
+  "discussionRuby": [
+    "オンライン<ruby>画面越<rt>がめんご</rt></ruby>しに<ruby>名刺交換<rt>めいしこうかん</rt></ruby>のセリフを<ruby>練習<rt>れんしゅう</rt></ruby>してみましょう！"
+  ],
+  "discussionEn": [
+    "Practice the business card exchange dialogue over video!"
+  ],
+  "teacherGuideJa": "日本企業特有のビジネスマナーとして海外の方に非常に喜ばれるテーマです。",
+  "teacherGuideEn": "A very popular cultural topic for international business learners."
+}
