@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>デジタル教材ライブラリ | KOTOHOGI</title>
+  <style>
+    :root {
+      --primary: #f59e0b;
+      --primary-dark: #d97706;
+      --bg-color: #fafaf9;
+      --text-main: #292524;
+      --text-muted: #57534e;
+      --border-color: #e7e5e4;
+      --base-font-size: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.8;
+      font-size: var(--base-font-size);
+    }
+
+    /* ヘッダー */
+    header {
+      background: #fff;
+      border-bottom: 3px solid var(--primary);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .brand-link { display: inline-flex; align-items: center; gap: 0.65rem; text-decoration: none; }
+    .logo-svg { width: 52px; height: 32px; flex-shrink: 0; }
+    .logo-text { font-size: 1.45rem; font-weight: 800; color: var(--primary-dark); letter-spacing: 0.04em; line-height: 1.15; }
+    .logo-text span { display: block; font-size: 0.72rem; color: var(--text-muted); font-weight: normal; margin-top: 2px; }
+    .header-actions { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+    .btn-back {
+      background: #fff; border: 2px solid var(--primary); color: var(--primary-dark);
+      text-decoration: none; padding: 0.42rem 0.95rem; border-radius: 8px; font-weight: bold; font-size: 0.85rem;
+    }
+
+    /* ツールバー（ふりがな・英訳・文字サイズ切替） */
+    .control-bar {
+      background: #fffbeb;
+      border-bottom: 1px solid #fde68a;
+      padding: 0.85rem 1rem;
+    }
+    .control-inner {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+    .cat-tabs { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .cat-btn {
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      border: 1.5px solid #d6d3d1;
+      background: #fff;
+      font-weight: bold;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .cat-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary-dark);
+    }
+
+    .display-toggles { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; }
+    .toggle-pill {
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      border: 1.5px solid #0284c7;
+      background: #fff;
+      color: #0284c7;
+      font-weight: bold;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .toggle-pill.on {
+      background: #0284c7;
+      color: #fff;
+    }
+
+    /* メインコンテナ */
+    .container { max-width: 1050px; margin: 1.6rem auto; padding: 0 1rem; }
+
+    /* 教材選択カード一覧 */
+    .material-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+    .selector-card {
+      background: #fff;
+      border: 2px solid #e7e5e4;
+      border-radius: 12px;
+      padding: 1.1rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .selector-card:hover { border-color: var(--primary); }
+    .selector-card.selected {
+      border-color: var(--primary-dark);
+      background: #fffbeb;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.15);
+    }
+    .m-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: bold;
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      background: #f5f5f4;
+      color: #44403c;
+      margin-bottom: 0.4rem;
+    }
+
+    /* 教材本文シート（Zoom画面共有＆注釈書き込みしやすいワイドシート） */
+    .lesson-sheet {
+      background: #fff;
+      border: 2px solid #d6d3d1;
+      border-radius: 14px;
+      padding: 2rem 2.2rem;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    }
+    .sheet-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .sheet-title {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #1c1917;
+      line-height: 1.6;
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 0.6rem;
+      margin-bottom: 0.8rem;
+    }
+    .en-text {
+      color: #0369a1;
+      font-size: 0.92em;
+      margin-top: 0.35rem;
+      line-height: 1.5;
+    }
+    .hidden-en .en-text { display: none; }
+
+    /* 講師用指導ガイド（先生モード時のみ強調表示） */
+    .teacher-guide-box {
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.92rem;
+      color: #78350f;
+    }
+
+    .section-block {
+      margin-bottom: 1.8rem;
+      padding-bottom: 1.4rem;
+      border-bottom: 1px dashed #d6d3d1;
+    }
+    .section-block h3 {
+      font-size: 1.18rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.6rem;
+    }
+    .jp-paragraph {
+      font-size: 1.12em;
+      line-height: 2.1;
+      white-space: pre-line;
+      background: #fafaf9;
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      border-left: 4px solid #f59e0b;
+    }
+    ruby rt {
+      font-size: 0.58em;
+      color: #57534e;
+    }
+
+    /* 単語リスト */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.6rem;
+    }
+    .vocab-item {
+      background: #f5f5f4;
+      padding: 0.6rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    /* ディスカッション質問ボックス */
+    .discussion-box {
+      background: #eff6ff;
+      border: 2px solid #3b82f6;
+      border-radius: 12px;
+      padding: 1.3rem 1.5rem;
+      margin-top: 1.2rem;
+    }
+    .discussion-box h3 { color: #1e40af; margin-bottom: 0.7rem; font-size: 1.15rem; }
+    .discussion-list { padding-left: 1.3rem; }
+    .discussion-list li { margin-bottom: 0.7rem; font-weight: bold; }
+
+    @media (max-width: 640px) {
+      header { padding: 0.65rem 0.9rem; }
+      .logo-svg { width: 44px; height: 28px; }
+      .logo-text { font-size: 1.25rem; }
+      .lesson-sheet { padding: 1.2rem 1rem; }
+      .sheet-title { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="student.html" class="brand-link" id="logo-home-link">
+      <!-- 公式握手ロゴマーク -->
+      <svg class="logo-svg" viewBox="0 0 260 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M48 16L68 34L32 76L12 58" stroke="#f97316" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter"/>
+        <path d="M58 44C76 54 98 54 114 46" stroke="#f97316" stroke-width="11" stroke-linecap="round"/>
+        <path d="M24 68L42 86" stroke="#f97316" stroke-width="11" stroke-linecap="round"/>
+        <path d="M138 66L182 104C189 110 189 120 182 126C176 132 166 132 160 126L134 103" stroke="#f97316" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M164 128C171 134 171 144 164 150C158 156 148 156 142 150L114 125" stroke="#f97316" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M144 148C138 154 128 154 122 148L104 132" stroke="#f97316" stroke-width="10" stroke-linecap="round"/>
+        <path d="M124 84L168 122" stroke="#f97316" stroke-width="10" stroke-linecap="round"/>
+        <path d="M212 16L192 34L228 76L248 58" stroke="#f59e0b" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter"/>
+        <path d="M202 44C184 46 170 42 156 38C144 35 132 37 122 44L90 66C83 71 82 81 88 87C94 93 104 92 111 86L128 72L138 66" stroke="#f59e0b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M236 68L216 86C206 94 194 96 184 94" stroke="#f59e0b" stroke-width="11" stroke-linecap="round"/>
+        <rect x="46" y="84" width="22" height="36" rx="11" transform="rotate(42 46 84)" stroke="#f59e0b" stroke-width="9.5" fill="#fff"/>
+        <rect x="62" y="98" width="22" height="38" rx="11" transform="rotate(42 62 98)" stroke="#f59e0b" stroke-width="9.5" fill="#fff"/>
+        <rect x="78" y="112" width="22" height="38" rx="11" transform="rotate(42 78 112)" stroke="#f59e0b" stroke-width="9.5" fill="#fff"/>
+        <rect x="94" y="126" width="22" height="34" rx="11" transform="rotate(42 94 126)" stroke="#f59e0b" stroke-width="9.5" fill="#fff"/>
+      </svg>
+      <div class="logo-text">
+        KOTOHOGI
+        <span>〜日本語教育に経験を。人生にやりがいを。〜</span>
+      </div>
+    </a>
+    <div class="header-actions">
+      <a href="mypage.html" class="btn-back" id="back-nav-link">← マイページへ戻る</a>
+    </div>
+  </header>
+
+  <!-- 操作・表示切替バー -->
+  <div class="control-bar">
+    <div class="control-inner">
+      <div class="cat-tabs">
+        <button class="cat-btn active" onclick="filterCategory('all', this)">すべて表示</button>
+        <button class="cat-btn" onclick="filterCategory('grammar', this)">📘 文法テキスト</button>
+        <button class="cat-btn" onclick="filterCategory('story', this)">📖 日本の昔話</button>
+        <button class="cat-btn" onclick="filterCategory('news', this)">📰 ニュース記事</button>
+      </div>
+
+      <div class="display-toggles">
+        <button class="toggle-pill on" id="btn-ruby" onclick="toggleRuby()">あ ふりがな: ON</button>
+        <button class="toggle-pill on" id="btn-en" onclick="toggleEnglish()">🌐 英訳表示: ON</button>
+        <button class="toggle-pill" id="btn-font" onclick="toggleLargeFont()">🔍 文字サイズ: 標準</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- 教材テーマ選択カード -->
+    <div class="material-selector-grid" id="material-selector"></div>
+
+    <!-- 選択中の教材シート本体 -->
+    <div class="lesson-sheet" id="lesson-sheet-area"></div>
+  </div>
+
+  <!-- 外部データファイルを読み込み -->
+  <script src="materials-data.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const role = params.get('role') || 'student'; // 'teacher' または 'student'
+    const initialId = params.get('id');
+
+    // 役割に応じて戻り先リンクを自動調整
+    if (role === 'teacher') {
+      document.getElementById('back-nav-link').href = "teacher.html";
+      document.getElementById('back-nav-link').textContent = "← 講師マイページへ戻る";
+      document.getElementById('logo-home-link').href = "teacher.html";
+    } else {
+      document.getElementById('back-nav-link').href = "mypage.html";
+      document.getElementById('back-nav-link').textContent = "← 生徒マイページへ戻る";
+    }
+
+    let currentCategory = 'all';
+    let selectedMaterialId = initialId || KOTOHOGI_MATERIALS[0].id;
+    let showRuby = true;
+    let showEn = true;
+    let isLargeFont = false;
+
+    function filterCategory(cat, btnEl) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+
+      const filtered = KOTOHOGI_MATERIALS.filter(m => cat === 'all' || m.category === cat);
+      if (filtered.length > 0 && !filtered.some(m => m.id === selectedMaterialId)) {
+        selectedMaterialId = filtered[0].id;
+      }
+      renderSelector();
+      renderLessonSheet();
+    }
+
+    function selectMaterial(id) {
+      selectedMaterialId = id;
+      renderSelector();
+      renderLessonSheet();
+    }
+
+    function toggleRuby() {
+      showRuby = !showRuby;
+      const btn = document.getElementById('btn-ruby');
+      btn.classList.toggle('on', showRuby);
+      btn.textContent = showRuby ? "あ ふりがな: ON" : "あ ふりがな: OFF";
+      renderLessonSheet();
+    }
+
+    function toggleEnglish() {
+      showEn = !showEn;
+      const btn = document.getElementById('btn-en');
+      btn.classList.toggle('on', showEn);
+      btn.textContent = showEn ? "🌐 英訳表示: ON" : "🌐 英訳表示: OFF";
+      document.getElementById('lesson-sheet-area').classList.toggle('hidden-en', !showEn);
+    }
+
+    function toggleLargeFont() {
+      isLargeFont = !isLargeFont;
+      const btn = document.getElementById('btn-font');
+      btn.classList.toggle('on', isLargeFont);
+      btn.textContent = isLargeFont ? "🔍 文字サイズ: 大（シニア推奨）" : "🔍 文字サイズ: 標準";
+      document.documentElement.style.setProperty('--base-font-size', isLargeFont ? '19px' : '16px');
+    }
+
+    function renderSelector() {
+      const list = KOTOHOGI_MATERIALS.filter(m => currentCategory === 'all' || m.category === currentCategory);
+      const grid = document.getElementById('material-selector');
+      grid.innerHTML = list.map(m => `
+        <div class="selector-card ${m.id === selectedMaterialId ? 'selected' : ''}" onclick="selectMaterial('${m.id}')">
+          <div class="m-badge">${m.categoryLabel} ｜ ${m.date}</div>
+          <div style="font-weight:bold; font-size:1rem; margin-bottom:0.25rem;">${m.titleJa}</div>
+          <div style="font-size:0.78rem; color:#57534e;">対象レベル：${m.level}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderLessonSheet() {
+      const m = KOTOHOGI_MATERIALS.find(item => item.id === selectedMaterialId) || KOTOHOGI_MATERIALS[0];
+      const sheet = document.getElementById('lesson-sheet-area');
+      sheet.classList.toggle('hidden-en', !showEn);
+
+      const titleHtml = showRuby ? m.titleRuby : m.titleJa;
+      const guideHtml = role === 'teacher'
+        ? `<div class="teacher-guide-box"><strong>👩‍🏫 【講師用ガイド】</strong> ${m.teacherGuide}<br><span style="font-size:0.82rem;">※Zoomの「画面共有」でこのページを映し、「コメントを付ける（注釈）」機能を使うと生徒と一緒に画面へ線を引いたり文字を書き込んだりできます。</span></div>`
+        : `<div class="teacher-guide-box" style="background:#f0fdf4; border-color:#22c55e; color:#14532d;"><strong>🎓 【生徒用 予習・学習ガイド】</strong> 授業前にふりがなや英訳を確認しながら音読してみましょう。授業中は先生と一緒に「ディスカッション質問」について日本語でお話しします。</div>`;
+
+      const sectionsHtml = m.sections.map(sec => `
+        <div class="section-block">
+          <h3>${sec.headingJa} <span class="en-text" style="font-size:0.85rem; font-weight:normal;">(${sec.headingEn})</span></h3>
+          <div class="jp-paragraph">${showRuby ? sec.ruby : sec.ja}</div>
+          <div class="en-text"><strong>[English]</strong> ${sec.en}</div>
+        </div>
+      `).join('');
+
+      const vocabHtml = m.vocab.map(v => `
+        <div class="vocab-item">
+          <div style="font-weight:bold;">${v.word}</div>
+          <div class="en-text" style="margin-top:0.1rem;">${v.meaning}</div>
+        </div>
+      `).join('');
+
+      const discHtml = m.discussionJa.map((qJa, i) => `
+        <li>
+          <div>${qJa}</div>
+          <div class="en-text" style="font-weight:normal;">${m.discussionEn[i] || ''}</div>
+        </li>
+      `).join('');
+
+      sheet.innerHTML = `
+        <div class="sheet-meta">
+          <span><strong>${m.categoryLabel}</strong> ｜ ${m.level}</span>
+          <span>発行：${m.date}</span>
+        </div>
+        <h1 class="sheet-title">
+          ${titleHtml}
+          <div class="en-text" style="font-size:0.95rem; font-weight:normal;">${m.titleEn}</div>
+        </h1>
+
+        ${guideHtml}
+
+        ${sectionsHtml}
+
+        <div class="section-block">
+          <h3>📝 重要単語・表現（Vocabulary）</h3>
+          <div class="vocab-grid">${vocabHtml}</div>
+        </div>
+
+        <div class="discussion-box">
+          <h3>💬 先生と話すディスカッション質問（Let's Talk!）</h3>
+          <ol class="discussion-list">${discHtml}</ol>
+        </div>
+      `;
+    }
+
+    // 初期表示（先生モード時は初期から文字サイズを大きめに設定）
+    if (role === 'teacher') {
+      toggleLargeFont();
+    }
+    renderSelector();
+    renderLessonSheet();
+  </script>
+</body>
+</html>
