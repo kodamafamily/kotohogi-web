@@ -1,0 +1,30 @@
+{
+  "id": "s-04",
+  "category": "story",
+  "level": "中級",
+  "levelEn": "Intermediate",
+  "date": "昔話 04",
+  "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Crect width='800' height='450' fill='%23fefce8'/%3E%3Cpath d='M0 330 Q400 300 800 330 L800 450 L0 450 Z' fill='%23ca8a04'/%3E%3Cpath d='M180 380 Q250 195 330 90' stroke='%23eab308' stroke-width='14' fill='none' stroke-linecap='round'/%3E%3Cellipse cx='310' cy='116' rx='12' ry='26' transform='rotate(35 310 116)' fill='%23facc15'/%3E%3Cellipse cx='284' cy='152' rx='12' ry='26' transform='rotate(35 284 152)' fill='%23facc15'/%3E%3Ccircle cx='550' cy='255' r='68' fill='%23f97316'/%3E%3Cpath d='M550 187 Q580 150 616 172 Q580 200 550 187 Z' fill='%2316a34a'/%3E%3C/svg%3E",
+  "titleRuby": "わらしべ<ruby>長者<rt>ちょうじゃ</rt></ruby>（<ruby>小<rt>ちい</rt></ruby>さなご<ruby>縁<rt>えん</rt></ruby>と<ruby>助<rt>たす</rt></ruby>け<ruby>合<rt>あ</rt></ruby>い）",
+  "titleEn": "The Straw Millionaire (Small Connections & Mutual Help)",
+  "sections": [
+    {
+      "headingJa": "あらすじ・本文",
+      "headingEn": "Story Text",
+      "ruby": "<ruby>一本<rt>いっぽん</rt></ruby>の「わら」を<ruby>拾<rt>ひろ</rt></ruby>った<ruby>心優<rt>こころやさ</rt></ruby>しい<ruby>若者<rt>わかもの</rt></ruby>が、<ruby>泣<rt>な</rt></ruby>いている<ruby>子供<rt>こども</rt></ruby>にわらをあげてみかんをもらい、<ruby>喉<rt>のど</rt></ruby>が<ruby>渇<rt>かわ</rt></ruby>いた<ruby>旅人<rt>たびびと</rt></ruby>にみかんを<ruby>譲<rt>ゆず</rt></ruby>って<ruby>反物<rt>たんもの</rt></ruby>をもらい、<ruby>困<rt>こま</rt></ruby>っている<ruby>人<rt>ひと</rt></ruby>を<ruby>助<rt>たす</rt></ruby>けながら<ruby>交換<rt>こうかん</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けた<ruby>結果<rt>けっか</rt></ruby>、<ruby>最後<rt>さいご</rt></ruby>には<ruby>大<rt>おお</rt></ruby>きな<ruby>屋敷<rt>やしき</rt></ruby>の<ruby>持<rt>も</rt></ruby>ち<ruby>主<rt>ぬし</rt></ruby>になりました。",
+      "en": "Starting with a single piece of straw, a kind young man helped people through generous exchanges, eventually becoming the owner of a grand estate."
+    }
+  ],
+  "vocab": [
+    { "word": "ご縁（ごえん）", "meaning": "Meaningful connection" },
+    { "word": "譲る（ゆずる）", "meaning": "To hand over / offer" }
+  ],
+  "discussionRuby": [
+    "「<ruby>情<rt>なさ</rt></ruby>けは<ruby>人<rt>ひと</rt></ruby>の<ruby>為<rt>ため</rt></ruby>ならず」という<ruby>日本<rt>にほん</rt></ruby>のことわざについて<ruby>話<rt>はな</rt></ruby>し<ruby>合<rt>あ</rt></ruby>いましょう。"
+  ],
+  "discussionEn": [
+    "Discuss the Japanese proverb 'Kindness to others eventually comes back to you'."
+  ],
+  "teacherGuideJa": "人生や仕事における「人とのご縁の大切さ」を先生の経験も交えてお話しください。",
+  "teacherGuideEn": "Share your life perspective on human connections and generosity."
+}
