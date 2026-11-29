@@ -70,12 +70,13 @@
     .btn-green { background: #16a34a; }
     .btn-blue { background: #0284c7; }
     .btn-gray { background: #57534e; }
+    .btn-done { background: #15803d; }
     .support-box {
       margin-top: 2rem; background: #fffbeb; border: 1px solid #fcd34d;
       border-radius: 10px; padding: 1.1rem 1.4rem; font-size: 0.98rem; text-align: center;
     }
 
-    /* 確認ダイアログ用モーダル（履歴・リフレッシュ対応） */
+    /* 確認ダイアログ用モーダル */
     .modal-overlay {
       display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
       background: rgba(0,0,0,0.55); justify-content: center; align-items: center;
@@ -139,7 +140,7 @@
     <div class="status-banner">
       <div>
         <h1>現在のランク：プレミアム先生</h1>
-        <p style="font-size: 1rem; margin-top: 0.25rem;">累計授業時間：<strong>124時間</strong> ／ 生徒からの評価：<strong>★ 4.6</strong></p>
+        <p style="font-size: 1rem; margin-top: 0.25rem;">累計授業時間：<strong id="teacher-total-hours">124</strong>時間 ／ 生徒からの評価：<strong>★ 4.6</strong></p>
       </div>
       <div class="rank-pill">
         1授業（1時間）の受取報酬：2,000円
@@ -166,9 +167,9 @@
       <div class="senior-card">
         <div>
           <h2>📝 授業完了の報告</h2>
-          <p>授業が終わりましたら、下のボタンを押して完了報告を行ってください。</p>
+          <p id="report-card-desc">授業が終わりましたら、下のボタンを押して完了報告を行ってください。</p>
         </div>
-        <button class="senior-btn btn-blue" onclick="openActionModal('report')">授業報告をする</button>
+        <button class="senior-btn btn-blue" id="btn-report-action" onclick="openActionModal('report')">授業報告をする</button>
       </div>
 
       <div class="senior-card">
@@ -195,6 +196,8 @@
   </div>
 
   <script>
+    const TEACHER_SESSION_KEY = "kotohogi_teacher_mypage_state_v1";
+
     const MODAL_MESSAGES = {
       zoom: {
         title: "🎥 Zoom会議室をワンクリックで起動します",
@@ -211,46 +214,100 @@
     };
 
     let currentModalKey = null;
+    let isReportedToday = false;
+
+    function updateReportUI() {
+      const hoursEl = document.getElementById('teacher-total-hours');
+      const descEl = document.getElementById('report-card-desc');
+      const btnEl = document.getElementById('btn-report-action');
+
+      if (isReportedToday) {
+        hoursEl.textContent = "125";
+        descEl.innerHTML = `<strong style="color:#15803d;">✅ 本日の授業完了報告は送信済みです。</strong><br>お疲れ様でした！（報酬 2,000円 確定）`;
+        btnEl.textContent = "✔ 報告済み（内容を再確認）";
+        btnEl.classList.remove('btn-blue');
+        btnEl.classList.add('btn-done');
+      } else {
+        hoursEl.textContent = "124";
+        descEl.textContent = "授業が終わりましたら、下のボタンを押して完了報告を行ってください。";
+        btnEl.textContent = "授業報告をする";
+        btnEl.classList.remove('btn-done');
+        btnEl.classList.add('btn-blue');
+      }
+    }
+
+    function captureSnapshot() {
+      return {
+        modal: currentModalKey,
+        reported: isReportedToday
+      };
+    }
+
+    function applySnapshot(snap) {
+      if (!snap) return;
+      isReportedToday = Boolean(snap.reported);
+      currentModalKey = (snap.modal && MODAL_MESSAGES[snap.modal]) ? snap.modal : null;
+
+      updateReportUI();
+
+      if (currentModalKey) {
+        document.getElementById('modal-action-title').textContent = MODAL_MESSAGES[currentModalKey].title;
+        document.getElementById('modal-action-desc').innerHTML = MODAL_MESSAGES[currentModalKey].desc;
+        document.getElementById('teacher-action-modal').style.display = 'flex';
+      } else {
+        document.getElementById('teacher-action-modal').style.display = 'none';
+      }
+    }
 
     // ① リフレッシュ時の状態保持 & ② ブラウザの戻る/進むボタン対応
     function syncUrlHistory(push = true) {
+      const snap = captureSnapshot();
+      sessionStorage.setItem(TEACHER_SESSION_KEY, JSON.stringify(snap));
+
       const url = new URL(window.location.href);
       if (currentModalKey && MODAL_MESSAGES[currentModalKey]) {
         url.searchParams.set('modal', currentModalKey);
       } else {
         url.searchParams.delete('modal');
       }
-      const stateObj = { modal: currentModalKey };
+
       if (push) {
-        window.history.pushState(stateObj, '', url.toString());
+        window.history.pushState(snap, '', url.toString());
       } else {
-        window.history.replaceState(stateObj, '', url.toString());
+        window.history.replaceState(snap, '', url.toString());
       }
     }
 
-    function applyUrlState(push = false) {
+    function initFromUrlAndSession() {
       const p = new URLSearchParams(window.location.search);
-      const modalKey = p.get('modal');
-      if (modalKey && MODAL_MESSAGES[modalKey]) {
-        currentModalKey = modalKey;
-        document.getElementById('modal-action-title').textContent = MODAL_MESSAGES[modalKey].title;
-        document.getElementById('modal-action-desc').innerHTML = MODAL_MESSAGES[modalKey].desc;
-        document.getElementById('teacher-action-modal').style.display = 'flex';
-      } else {
-        currentModalKey = null;
-        document.getElementById('teacher-action-modal').style.display = 'none';
+      const savedRaw = sessionStorage.getItem(TEACHER_SESSION_KEY);
+      let snap = savedRaw ? JSON.parse(savedRaw) : { modal: null, reported: false };
+
+      if (p.has('modal')) {
+        snap.modal = p.get('modal');
+      } else if (savedRaw && !p.has('modal')) {
+        snap.modal = null;
       }
-      if (!push) {
-        syncUrlHistory(false);
-      }
+
+      applySnapshot(snap);
+      syncUrlHistory(false);
     }
 
-    window.addEventListener('popstate', () => {
-      applyUrlState(true);
+    window.addEventListener('popstate', (e) => {
+      if (e.state) {
+        applySnapshot(e.state);
+        sessionStorage.setItem(TEACHER_SESSION_KEY, JSON.stringify(e.state));
+      } else {
+        initFromUrlAndSession();
+      }
     });
 
     function openActionModal(key) {
       currentModalKey = key;
+      if (key === 'report') {
+        isReportedToday = true;
+        updateReportUI();
+      }
       document.getElementById('modal-action-title').textContent = MODAL_MESSAGES[key].title;
       document.getElementById('modal-action-desc').innerHTML = MODAL_MESSAGES[key].desc;
       document.getElementById('teacher-action-modal').style.display = 'flex';
@@ -264,7 +321,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      applyUrlState(false);
+      initFromUrlAndSession();
     });
   </script>
 
