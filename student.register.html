@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>生徒新規登録 | KOTOHOGI 〜日本語教育に経験を。人生にやりがいを。〜</title>
+  <title>KOTOHOGI | 生徒用新規登録</title>
   <style>
     :root {
       --primary: #f59e0b;
@@ -111,7 +111,6 @@
 
   <header>
     <a href="student.html" class="brand-link">
-      <!-- 公式握手ロゴマーク -->
       <svg class="logo-svg" viewBox="0 0 260 160" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M48 16L68 34L32 76L12 58" stroke="#f97316" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter"/>
         <path d="M58 44C76 54 98 54 114 46" stroke="#f97316" stroke-width="11" stroke-linecap="round"/>
@@ -280,7 +279,7 @@
         country: country,
         cardToken: cardInput.length > 0 ? "tok_stripe_" + Math.random().toString(36).substring(2, 8) : "未登録",
         tickets: state.tickets,
-        joinedAt: "2026/11/23"
+        joinedAt: "2026/11/29"
       });
 
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
