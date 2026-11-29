@@ -364,7 +364,7 @@
       </svg>
       <div class="logo-text">
         KOTOHOGI
-        <span>〜日本語教育に経験を。人生にやりがいを。〜 <span class="en-inline">/ Experience & Purpose</span></span>
+        <span>〜日本語教育に経験を。人生にやりがいを。〜 <span class="en-inline">/ Life Experience for Learning. New Purpose for Living.</span></span>
       </div>
     </a>
     <div class="header-actions">
@@ -446,7 +446,6 @@
     let selectedMaterialId = null;
     let showEn = true;
 
-    // 初期URLパラメータから表示状態を復元（リフレッシュ時も保持）
     if (initialId) {
       const found = KOTOHOGI_MATERIALS.find(m => m.id === initialId);
       if (found) {
@@ -459,7 +458,6 @@
       currentView = 'themes';
     }
 
-    // ブラウザのURLパラメータを同期更新（リフレッシュしても現在のページを維持するため）
     function syncUrlState() {
       const newUrl = new URL(window.location.href);
       newUrl.searchParams.set('role', role);
