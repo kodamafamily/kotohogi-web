@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>デジタル教材ライブラリ | KOTOHOGI</title>
+  <title>KOTOHOGI | 生徒用教材ライブラリ</title>
   <style>
     :root {
       --primary: #f59e0b;
@@ -24,7 +24,6 @@
       font-size: var(--base-font-size);
     }
 
-    /* ヘッダー */
     header {
       background: #fff;
       border-bottom: 3px solid var(--primary);
@@ -48,7 +47,6 @@
       text-decoration: none; padding: 0.42rem 0.95rem; border-radius: 8px; font-weight: bold; font-size: 0.85rem;
     }
 
-    /* ツールバー（ふりがな・英訳・文字サイズ切替） */
     .control-bar {
       background: #fffbeb;
       border-bottom: 1px solid #fde68a;
@@ -95,10 +93,8 @@
       color: #fff;
     }
 
-    /* メインコンテナ */
     .container { max-width: 1050px; margin: 1.6rem auto; padding: 0 1rem; }
 
-    /* 教材選択カード一覧 */
     .material-selector-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -130,7 +126,6 @@
       margin-bottom: 0.4rem;
     }
 
-    /* 教材本文シート（Zoom画面共有＆注釈書き込みしやすいワイドシート） */
     .lesson-sheet {
       background: #fff;
       border: 2px solid #d6d3d1;
@@ -165,7 +160,6 @@
     }
     .hidden-en .en-text { display: none; }
 
-    /* 講師用指導ガイド（先生モード時のみ強調表示） */
     .teacher-guide-box {
       background: #fef3c7;
       border: 2px solid #f59e0b;
@@ -200,7 +194,6 @@
       color: #57534e;
     }
 
-    /* 単語リスト */
     .vocab-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -214,7 +207,6 @@
       font-size: 0.92rem;
     }
 
-    /* ディスカッション質問ボックス */
     .discussion-box {
       background: #eff6ff;
       border: 2px solid #3b82f6;
@@ -239,7 +231,6 @@
 
   <header>
     <a href="student.html" class="brand-link" id="logo-home-link">
-      <!-- 公式握手ロゴマーク -->
       <svg class="logo-svg" viewBox="0 0 260 160" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M48 16L68 34L32 76L12 58" stroke="#f97316" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter"/>
         <path d="M58 44C76 54 98 54 114 46" stroke="#f97316" stroke-width="11" stroke-linecap="round"/>
@@ -266,7 +257,6 @@
     </div>
   </header>
 
-  <!-- 操作・表示切替バー -->
   <div class="control-bar">
     <div class="control-inner">
       <div class="cat-tabs">
@@ -285,26 +275,24 @@
   </div>
 
   <div class="container">
-    <!-- 教材テーマ選択カード -->
     <div class="material-selector-grid" id="material-selector"></div>
-
-    <!-- 選択中の教材シート本体 -->
     <div class="lesson-sheet" id="lesson-sheet-area"></div>
   </div>
 
-  <!-- 外部データファイルを読み込み -->
   <script src="materials-data.js"></script>
   <script>
     const params = new URLSearchParams(window.location.search);
-    const role = params.get('role') || 'student'; // 'teacher' または 'student'
+    const role = params.get('role') || 'student';
     const initialId = params.get('id');
 
-    // 役割に応じて戻り先リンクを自動調整
+    // タブのタイトルと戻り先リンクを役割に応じて統一
     if (role === 'teacher') {
+      document.title = "KOTOHOGI | 先生用教材ライブラリ";
       document.getElementById('back-nav-link').href = "teacher.html";
       document.getElementById('back-nav-link').textContent = "← 講師マイページへ戻る";
       document.getElementById('logo-home-link').href = "teacher.html";
     } else {
+      document.title = "KOTOHOGI | 生徒用教材ライブラリ";
       document.getElementById('back-nav-link').href = "mypage.html";
       document.getElementById('back-nav-link').textContent = "← 生徒マイページへ戻る";
     }
@@ -428,7 +416,6 @@
       `;
     }
 
-    // 初期表示（先生モード時は初期から文字サイズを大きめに設定）
     if (role === 'teacher') {
       toggleLargeFont();
     }
