@@ -308,7 +308,7 @@
 
   <script>
     const STORAGE_KEY = "kotohogi_demo_state_v4";
-    const DRAFT_KEY = "kotohogi_teacher_register_draft_v1";
+    const DRAFT_KEY = "kotohogi_teacher_register_draft_v2";
 
     // ① リフレッシュ時の入力・選択保持 & ② ブラウザの戻る/進むボタン対応
     function captureDraftState() {
@@ -331,16 +331,16 @@
 
     function applyDraftState(draft) {
       if (!draft) return;
-      document.getElementById('t-name').value = draft.name || '';
-      document.getElementById('t-age').value = draft.age || '';
-      document.getElementById('t-edu').value = draft.edu || '';
-      document.getElementById('t-career').value = draft.career || '';
-      document.getElementById('t-bio-ja').value = draft.bioJa || '';
-      document.getElementById('t-msg-ja').value = draft.msgJa || '';
-      document.getElementById('t-edu-en').value = draft.eduEn || '';
-      document.getElementById('t-career-en').value = draft.careerEn || '';
-      document.getElementById('t-bio-en').value = draft.bioEn || '';
-      document.getElementById('t-msg-en').value = draft.msgEn || '';
+      if (draft.name !== undefined) document.getElementById('t-name').value = draft.name;
+      if (draft.age !== undefined) document.getElementById('t-age').value = draft.age;
+      if (draft.edu !== undefined) document.getElementById('t-edu').value = draft.edu;
+      if (draft.career !== undefined) document.getElementById('t-career').value = draft.career;
+      if (draft.bioJa !== undefined) document.getElementById('t-bio-ja').value = draft.bioJa;
+      if (draft.msgJa !== undefined) document.getElementById('t-msg-ja').value = draft.msgJa;
+      if (draft.eduEn !== undefined) document.getElementById('t-edu-en').value = draft.eduEn;
+      if (draft.careerEn !== undefined) document.getElementById('t-career-en').value = draft.careerEn;
+      if (draft.bioEn !== undefined) document.getElementById('t-bio-en').value = draft.bioEn;
+      if (draft.msgEn !== undefined) document.getElementById('t-msg-en').value = draft.msgEn;
 
       if (Array.isArray(draft.langs)) {
         document.querySelectorAll('#t-lang-group .chip').forEach(btn => {
@@ -373,11 +373,15 @@
       if (e.state && e.state.draft) {
         applyDraftState(e.state.draft);
         sessionStorage.setItem(DRAFT_KEY, JSON.stringify(e.state.draft));
+      } else {
+        const savedDraft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "null");
+        if (savedDraft) applyDraftState(savedDraft);
       }
     });
 
     document.querySelectorAll('.draft-field').forEach(el => {
       el.addEventListener('input', () => syncDraftHistory(false));
+      el.addEventListener('change', () => syncDraftHistory(false));
     });
 
     document.querySelectorAll('.chip').forEach(btn => {
