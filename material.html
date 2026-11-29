@@ -24,6 +24,7 @@
       font-size: var(--base-font-size);
     }
 
+    /* ヘッダー */
     header {
       background: #fff;
       border-bottom: 3px solid var(--primary);
@@ -44,42 +45,27 @@
     .header-actions { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
     .btn-back {
       background: #fff; border: 2px solid var(--primary); color: var(--primary-dark);
-      text-decoration: none; padding: 0.42rem 0.95rem; border-radius: 8px; font-weight: bold; font-size: 0.85rem;
+      text-decoration: none; padding: 0.42rem 0.95rem; border-radius: 8px; font-weight: bold; font-size: 0.84rem;
+      line-height: 1.3; text-align: center;
     }
 
+    /* 表示コントロールバー */
     .control-bar {
       background: #fffbeb;
       border-bottom: 1px solid #fde68a;
-      padding: 0.85rem 1rem;
+      padding: 0.75rem 1rem;
     }
     .control-inner {
       max-width: 1050px;
       margin: 0 auto;
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.7rem;
+      gap: 0.5rem;
     }
-    .cat-tabs { display: flex; gap: 0.45rem; flex-wrap: wrap; }
-    .cat-btn {
-      padding: 0.45rem 0.9rem;
-      border-radius: 8px;
-      border: 1.5px solid #d6d3d1;
-      background: #fff;
-      font-weight: bold;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-    .cat-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary-dark);
-    }
-
-    .display-toggles { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; }
     .toggle-pill {
-      padding: 0.4rem 0.8rem;
+      padding: 0.42rem 0.85rem;
       border-radius: 20px;
       border: 1.5px solid #0284c7;
       background: #fff;
@@ -93,39 +79,110 @@
       color: #fff;
     }
 
-    .container { max-width: 1050px; margin: 1.6rem auto; padding: 0 1rem; }
-
-    .material-selector-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.8rem;
+    /* 英訳ON/OFF連動クラス */
+    .en-inline {
+      color: #0369a1;
+      font-size: 0.84em;
+      font-weight: normal;
+      margin-left: 0.35rem;
     }
-    .selector-card {
+    .en-block {
+      color: #0369a1;
+      font-size: 0.86em;
+      font-weight: normal;
+      line-height: 1.45;
+      margin-top: 0.25rem;
+    }
+    body.hide-en .en-inline,
+    body.hide-en .en-block {
+      display: none !important;
+    }
+
+    /* メインコンテナ */
+    .container { max-width: 1050px; margin: 1.5rem auto; padding: 0 1rem; }
+
+    /* 2段階選択ボックス */
+    .selection-panel {
       background: #fff;
+      border: 2px solid #f59e0b;
+      border-radius: 14px;
+      padding: 1.3rem 1.5rem;
+      margin-bottom: 1.8rem;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.08);
+    }
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 1rem;
+      font-weight: bold;
+      margin-bottom: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .step-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 12px;
+    }
+
+    /* STEP 1: 3大カテゴリーカード */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.9rem;
+      margin-bottom: 1.4rem;
+    }
+    .cat-card {
       border: 2px solid #e7e5e4;
       border-radius: 12px;
-      padding: 1.1rem;
+      padding: 1rem;
+      background: #fafaf9;
       cursor: pointer;
       transition: 0.15s;
+      text-align: center;
     }
-    .selector-card:hover { border-color: var(--primary); }
-    .selector-card.selected {
+    .cat-card:hover { border-color: var(--primary); background: #fffbeb; }
+    .cat-card.active {
       border-color: var(--primary-dark);
-      background: #fffbeb;
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.15);
+      background: #fef3c7;
+      box-shadow: 0 4px 10px rgba(245, 158, 11, 0.18);
     }
-    .m-badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: bold;
-      padding: 0.15rem 0.55rem;
-      border-radius: 6px;
-      background: #f5f5f4;
-      color: #44403c;
-      margin-bottom: 0.4rem;
+    .cat-icon { font-size: 1.9rem; margin-bottom: 0.25rem; }
+    .cat-title { font-size: 1.05rem; font-weight: bold; color: var(--text-main); }
+
+    /* STEP 2: テーマ選択カード（イラスト付き） */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+    .theme-card {
+      border: 2px solid #e7e5e4;
+      border-radius: 12px;
+      padding: 1rem;
+      background: #fff;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .theme-card:hover { border-color: var(--primary); }
+    .theme-card.selected {
+      border-color: #16a34a;
+      background: #f0fdf4;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.15);
+    }
+    .theme-illust {
+      margin-bottom: 0.7rem;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #e7e5e4;
     }
 
+    /* 教材本文シート */
     .lesson-sheet {
       background: #fff;
       border: 2px solid #d6d3d1;
@@ -144,21 +201,14 @@
       color: var(--text-muted);
     }
     .sheet-title {
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       font-weight: bold;
       color: #1c1917;
       line-height: 1.6;
       border-bottom: 3px solid var(--primary);
       padding-bottom: 0.6rem;
-      margin-bottom: 0.8rem;
+      margin-bottom: 1rem;
     }
-    .en-text {
-      color: #0369a1;
-      font-size: 0.92em;
-      margin-top: 0.35rem;
-      line-height: 1.5;
-    }
-    .hidden-en .en-text { display: none; }
 
     .teacher-guide-box {
       background: #fef3c7;
@@ -176,7 +226,7 @@
       border-bottom: 1px dashed #d6d3d1;
     }
     .section-block h3 {
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       color: var(--primary-dark);
       margin-bottom: 0.6rem;
     }
@@ -189,10 +239,7 @@
       border-radius: 8px;
       border-left: 4px solid #f59e0b;
     }
-    ruby rt {
-      font-size: 0.58em;
-      color: #57534e;
-    }
+    ruby rt { font-size: 0.58em; color: #57534e; }
 
     .vocab-grid {
       display: grid;
@@ -216,12 +263,14 @@
     }
     .discussion-box h3 { color: #1e40af; margin-bottom: 0.7rem; font-size: 1.15rem; }
     .discussion-list { padding-left: 1.3rem; }
-    .discussion-list li { margin-bottom: 0.7rem; font-weight: bold; }
+    .discussion-list li { margin-bottom: 0.75rem; font-weight: bold; }
 
     @media (max-width: 640px) {
       header { padding: 0.65rem 0.9rem; }
       .logo-svg { width: 44px; height: 28px; }
       .logo-text { font-size: 1.25rem; }
+      .category-grid { grid-template-columns: 1fr; gap: 0.6rem; }
+      .selection-panel { padding: 1rem; }
       .lesson-sheet { padding: 1.2rem 1rem; }
       .sheet-title { font-size: 1.25rem; }
     }
@@ -249,33 +298,60 @@
       </svg>
       <div class="logo-text">
         KOTOHOGI
-        <span>〜日本語教育に経験を。人生にやりがいを。〜</span>
+        <span>〜日本語教育に経験を。人生にやりがいを。〜 <span class="en-inline">/ Experience & Purpose</span></span>
       </div>
     </a>
     <div class="header-actions">
-      <a href="mypage.html" class="btn-back" id="back-nav-link">← マイページへ戻る</a>
+      <a href="mypage.html" class="btn-back" id="back-nav-link">
+        ← 生徒マイページへ戻る<span class="en-block" style="margin-top:0;">Back to My Page</span>
+      </a>
     </div>
   </header>
 
+  <!-- 表示切替バー -->
   <div class="control-bar">
     <div class="control-inner">
-      <div class="cat-tabs">
-        <button class="cat-btn active" onclick="filterCategory('all', this)">すべて表示</button>
-        <button class="cat-btn" onclick="filterCategory('grammar', this)">📘 文法テキスト</button>
-        <button class="cat-btn" onclick="filterCategory('story', this)">📖 日本の昔話</button>
-        <button class="cat-btn" onclick="filterCategory('news', this)">📰 ニュース記事</button>
-      </div>
-
-      <div class="display-toggles">
-        <button class="toggle-pill on" id="btn-ruby" onclick="toggleRuby()">あ ふりがな: ON</button>
-        <button class="toggle-pill on" id="btn-en" onclick="toggleEnglish()">🌐 英訳表示: ON</button>
-        <button class="toggle-pill" id="btn-font" onclick="toggleLargeFont()">🔍 文字サイズ: 標準</button>
-      </div>
+      <button class="toggle-pill on" id="btn-ruby" onclick="toggleRuby()">あ ふりがな: ON / Furigana: ON</button>
+      <button class="toggle-pill on" id="btn-en" onclick="toggleEnglish()">🌐 英訳表示: ON / English: ON</button>
+      <button class="toggle-pill" id="btn-font" onclick="toggleLargeFont()">🔍 文字サイズ: 標準 / Font: Normal</button>
     </div>
   </div>
 
   <div class="container">
-    <div class="material-selector-grid" id="material-selector"></div>
+    <!-- 2段階の教材選択パネル -->
+    <div class="selection-panel">
+      <!-- STEP 1: 大きく3カテゴリーを選択 -->
+      <div class="step-header">
+        <span class="step-badge">STEP 1</span>
+        <span>教材の種類を選んでください <span class="en-inline">/ Choose a Material Category</span></span>
+      </div>
+      <div class="category-grid" id="category-cards">
+        <div class="cat-card" data-cat="grammar" onclick="selectCategory('grammar')">
+          <div class="cat-icon">📘</div>
+          <div class="cat-title">文法テキスト</div>
+          <div class="en-block">Grammar Textbook</div>
+        </div>
+        <div class="cat-card" data-cat="story" onclick="selectCategory('story')">
+          <div class="cat-icon">📖</div>
+          <div class="cat-title">日本の昔話</div>
+          <div class="en-block">Japanese Folktales</div>
+        </div>
+        <div class="cat-card" data-cat="news" onclick="selectCategory('news')">
+          <div class="cat-icon">📰</div>
+          <div class="cat-title">ニュース記事</div>
+          <div class="en-block">News Articles</div>
+        </div>
+      </div>
+
+      <!-- STEP 2: 選んだカテゴリー内の細かいテーマを選択（昔話・ニュースはイラスト付き） -->
+      <div class="step-header">
+        <span class="step-badge" style="background:#16a34a;">STEP 2</span>
+        <span>学びたいテーマを選んでください <span class="en-inline">/ Select a Specific Topic</span></span>
+      </div>
+      <div class="theme-grid" id="theme-cards"></div>
+    </div>
+
+    <!-- 選択中の教材シート本体 -->
     <div class="lesson-sheet" id="lesson-sheet-area"></div>
   </div>
 
@@ -285,40 +361,36 @@
     const role = params.get('role') || 'student';
     const initialId = params.get('id');
 
-    // タブのタイトルと戻り先リンクを役割に応じて統一
     if (role === 'teacher') {
       document.title = "KOTOHOGI | 先生用教材ライブラリ";
       document.getElementById('back-nav-link').href = "teacher.html";
-      document.getElementById('back-nav-link').textContent = "← 講師マイページへ戻る";
+      document.getElementById('back-nav-link').innerHTML = `← 講師マイページへ戻る<span class="en-block" style="margin-top:0;">Back to Teacher Page</span>`;
       document.getElementById('logo-home-link').href = "teacher.html";
     } else {
       document.title = "KOTOHOGI | 生徒用教材ライブラリ";
-      document.getElementById('back-nav-link').href = "mypage.html";
-      document.getElementById('back-nav-link').textContent = "← 生徒マイページへ戻る";
     }
 
-    let currentCategory = 'all';
     let selectedMaterialId = initialId || KOTOHOGI_MATERIALS[0].id;
+    const initMat = KOTOHOGI_MATERIALS.find(m => m.id === selectedMaterialId) || KOTOHOGI_MATERIALS[0];
+    let currentCategory = initMat.category;
     let showRuby = true;
     let showEn = true;
     let isLargeFont = false;
 
-    function filterCategory(cat, btnEl) {
+    function selectCategory(cat) {
       currentCategory = cat;
-      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-      btnEl.classList.add('active');
-
-      const filtered = KOTOHOGI_MATERIALS.filter(m => cat === 'all' || m.category === cat);
-      if (filtered.length > 0 && !filtered.some(m => m.id === selectedMaterialId)) {
-        selectedMaterialId = filtered[0].id;
+      const list = KOTOHOGI_MATERIALS.filter(m => m.category === cat);
+      if (list.length > 0 && !list.some(m => m.id === selectedMaterialId)) {
+        selectedMaterialId = list[0].id;
       }
-      renderSelector();
+      renderCategoryCards();
+      renderThemeCards();
       renderLessonSheet();
     }
 
     function selectMaterial(id) {
       selectedMaterialId = id;
-      renderSelector();
+      renderThemeCards();
       renderLessonSheet();
     }
 
@@ -326,7 +398,7 @@
       showRuby = !showRuby;
       const btn = document.getElementById('btn-ruby');
       btn.classList.toggle('on', showRuby);
-      btn.textContent = showRuby ? "あ ふりがな: ON" : "あ ふりがな: OFF";
+      btn.textContent = showRuby ? "あ ふりがな: ON / Furigana: ON" : "あ ふりがな: OFF / Furigana: OFF";
       renderLessonSheet();
     }
 
@@ -334,26 +406,42 @@
       showEn = !showEn;
       const btn = document.getElementById('btn-en');
       btn.classList.toggle('on', showEn);
-      btn.textContent = showEn ? "🌐 英訳表示: ON" : "🌐 英訳表示: OFF";
-      document.getElementById('lesson-sheet-area').classList.toggle('hidden-en', !showEn);
+      btn.textContent = showEn ? "🌐 英訳表示: ON / English: ON" : "🌐 英訳表示: OFF / English: OFF";
+      document.body.classList.toggle('hide-en', !showEn);
     }
 
     function toggleLargeFont() {
       isLargeFont = !isLargeFont;
       const btn = document.getElementById('btn-font');
       btn.classList.toggle('on', isLargeFont);
-      btn.textContent = isLargeFont ? "🔍 文字サイズ: 大（シニア推奨）" : "🔍 文字サイズ: 標準";
+      btn.textContent = isLargeFont ? "🔍 文字サイズ: 大 / Font: Large" : "🔍 文字サイズ: 標準 / Font: Normal";
       document.documentElement.style.setProperty('--base-font-size', isLargeFont ? '19px' : '16px');
     }
 
-    function renderSelector() {
-      const list = KOTOHOGI_MATERIALS.filter(m => currentCategory === 'all' || m.category === currentCategory);
-      const grid = document.getElementById('material-selector');
+    function renderCategoryCards() {
+      document.querySelectorAll('.cat-card').forEach(card => {
+        card.classList.toggle('active', card.dataset.cat === currentCategory);
+      });
+    }
+
+    function renderThemeCards() {
+      const list = KOTOHOGI_MATERIALS.filter(m => m.category === currentCategory);
+      const grid = document.getElementById('theme-cards');
       grid.innerHTML = list.map(m => `
-        <div class="selector-card ${m.id === selectedMaterialId ? 'selected' : ''}" onclick="selectMaterial('${m.id}')">
-          <div class="m-badge">${m.categoryLabel} ｜ ${m.date}</div>
-          <div style="font-weight:bold; font-size:1rem; margin-bottom:0.25rem;">${m.titleJa}</div>
-          <div style="font-size:0.78rem; color:#57534e;">対象レベル：${m.level}</div>
+        <div class="theme-card ${m.id === selectedMaterialId ? 'selected' : ''}" onclick="selectMaterial('${m.id}')">
+          <div>
+            ${m.illustrationSvg ? `<div class="theme-illust">${m.illustrationSvg}</div>` : ''}
+            <div style="font-size:0.76rem; color:#57534e; font-weight:bold; margin-bottom:0.25rem;">
+              ${m.date} ｜ ${m.levelJa} <span class="en-inline">/ ${m.levelEn}</span>
+            </div>
+            <div style="font-weight:bold; font-size:1rem; line-height:1.45;">${m.titleJa}</div>
+            <div class="en-block">${m.titleEn}</div>
+          </div>
+          <div style="margin-top:0.65rem; font-size:0.8rem; font-weight:bold; color:${m.id === selectedMaterialId ? '#15803d' : '#d97706'};">
+            ${m.id === selectedMaterialId
+              ? '✅ 選択中（下に本文を表示中）<span class="en-inline">/ Selected</span>'
+              : '▶ このテーマを開く<span class="en-inline">/ Open Topic</span>'}
+          </div>
         </div>
       `).join('');
     }
@@ -361,43 +449,49 @@
     function renderLessonSheet() {
       const m = KOTOHOGI_MATERIALS.find(item => item.id === selectedMaterialId) || KOTOHOGI_MATERIALS[0];
       const sheet = document.getElementById('lesson-sheet-area');
-      sheet.classList.toggle('hidden-en', !showEn);
 
       const titleHtml = showRuby ? m.titleRuby : m.titleJa;
       const guideHtml = role === 'teacher'
-        ? `<div class="teacher-guide-box"><strong>👩‍🏫 【講師用ガイド】</strong> ${m.teacherGuide}<br><span style="font-size:0.82rem;">※Zoomの「画面共有」でこのページを映し、「コメントを付ける（注釈）」機能を使うと生徒と一緒に画面へ線を引いたり文字を書き込んだりできます。</span></div>`
-        : `<div class="teacher-guide-box" style="background:#f0fdf4; border-color:#22c55e; color:#14532d;"><strong>🎓 【生徒用 予習・学習ガイド】</strong> 授業前にふりがなや英訳を確認しながら音読してみましょう。授業中は先生と一緒に「ディスカッション質問」について日本語でお話しします。</div>`;
+        ? `<div class="teacher-guide-box">
+            <strong>👩‍🏫 【講師用ガイド】</strong> ${m.teacherGuideJa}
+            <div class="en-block"><strong>[Teacher's Guide]</strong> ${m.teacherGuideEn}</div>
+            <div style="font-size:0.82rem; margin-top:0.35rem;">※Zoomの「画面共有」でこのページを映し、「コメントを付ける（注釈）」機能を使うと生徒と一緒に画面へ線を引いたり文字を書き込んだりできます。</div>
+          </div>`
+        : `<div class="teacher-guide-box" style="background:#f0fdf4; border-color:#22c55e; color:#14532d;">
+            <strong>🎓 【生徒用 予習・学習ガイド】</strong> 授業前にふりがなや英訳を確認しながら音読してみましょう。授業中は先生と一緒に「ディスカッション質問」について日本語でお話しします。
+            <div class="en-block" style="color:#166534;"><strong>[Study Guide]</strong> Read aloud while checking furigana and English translations before class. During the lesson, enjoy discussing the questions below with your teacher!</div>
+          </div>`;
 
       const sectionsHtml = m.sections.map(sec => `
         <div class="section-block">
-          <h3>${sec.headingJa} <span class="en-text" style="font-size:0.85rem; font-weight:normal;">(${sec.headingEn})</span></h3>
+          <h3>${sec.headingJa} <span class="en-inline">(${sec.headingEn})</span></h3>
           <div class="jp-paragraph">${showRuby ? sec.ruby : sec.ja}</div>
-          <div class="en-text"><strong>[English]</strong> ${sec.en}</div>
+          <div class="en-block" style="margin-top:0.5rem;"><strong>[English]</strong> ${sec.en}</div>
         </div>
       `).join('');
 
       const vocabHtml = m.vocab.map(v => `
         <div class="vocab-item">
           <div style="font-weight:bold;">${v.word}</div>
-          <div class="en-text" style="margin-top:0.1rem;">${v.meaning}</div>
+          <div class="en-block">${v.meaning}</div>
         </div>
       `).join('');
 
       const discHtml = m.discussionJa.map((qJa, i) => `
         <li>
           <div>${qJa}</div>
-          <div class="en-text" style="font-weight:normal;">${m.discussionEn[i] || ''}</div>
+          <div class="en-block">${m.discussionEn[i] || ''}</div>
         </li>
       `).join('');
 
       sheet.innerHTML = `
         <div class="sheet-meta">
-          <span><strong>${m.categoryLabel}</strong> ｜ ${m.level}</span>
-          <span>発行：${m.date}</span>
+          <span><strong>${m.categoryLabelJa} <span class="en-inline">(${m.categoryLabelEn})</span></strong> ｜ ${m.levelJa} <span class="en-inline">/ ${m.levelEn}</span></span>
+          <span>${m.date}</span>
         </div>
         <h1 class="sheet-title">
           ${titleHtml}
-          <div class="en-text" style="font-size:0.95rem; font-weight:normal;">${m.titleEn}</div>
+          <div class="en-block" style="font-size:0.95rem;">${m.titleEn}</div>
         </h1>
 
         ${guideHtml}
@@ -405,12 +499,12 @@
         ${sectionsHtml}
 
         <div class="section-block">
-          <h3>📝 重要単語・表現（Vocabulary）</h3>
+          <h3>📝 重要単語・表現 <span class="en-inline">(Key Vocabulary)</span></h3>
           <div class="vocab-grid">${vocabHtml}</div>
         </div>
 
         <div class="discussion-box">
-          <h3>💬 先生と話すディスカッション質問（Let's Talk!）</h3>
+          <h3>💬 先生と話すディスカッション質問 <span class="en-inline">(Discussion Questions)</span></h3>
           <ol class="discussion-list">${discHtml}</ol>
         </div>
       `;
@@ -419,7 +513,8 @@
     if (role === 'teacher') {
       toggleLargeFont();
     }
-    renderSelector();
+    renderCategoryCards();
+    renderThemeCards();
     renderLessonSheet();
   </script>
 </body>
