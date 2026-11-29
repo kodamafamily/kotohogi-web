@@ -13,15 +13,14 @@
       --text-main: #292524;
       --text-muted: #57534e;
       --border-color: #e7e5e4;
-      --base-font-size: 16px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
       background-color: var(--bg-color);
       color: var(--text-main);
-      line-height: 1.8;
-      font-size: var(--base-font-size);
+      line-height: 1.85;
+      font-size: 16px;
     }
 
     /* ヘッダー */
@@ -49,11 +48,11 @@
       line-height: 1.3; text-align: center;
     }
 
-    /* 表示切替コントロールバー */
+    /* 英訳表示コントロールバー */
     .control-bar {
       background: #fffbeb;
       border-bottom: 1px solid #fde68a;
-      padding: 0.75rem 1rem;
+      padding: 0.7rem 1rem;
     }
     .control-inner {
       max-width: 1050px;
@@ -61,17 +60,15 @@
       display: flex;
       justify-content: flex-end;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
     }
     .toggle-pill {
-      padding: 0.42rem 0.85rem;
+      padding: 0.45rem 1rem;
       border-radius: 20px;
       border: 1.5px solid #0284c7;
       background: #fff;
       color: #0284c7;
       font-weight: bold;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       cursor: pointer;
     }
     .toggle-pill.on { background: #0284c7; color: #fff; }
@@ -93,6 +90,17 @@
     body.hide-en .en-inline,
     body.hide-en .en-block {
       display: none !important;
+    }
+
+    /* ふりがな（ruby）常時見やすく表示 */
+    ruby {
+      ruby-align: center;
+    }
+    ruby rt {
+      font-size: 0.62em;
+      color: #44403c;
+      font-weight: normal;
+      letter-spacing: 0.02em;
     }
 
     /* メインコンテナ */
@@ -200,7 +208,7 @@
     }
     .theme-row-visual {
       width: 240px;
-      min-height: 145px;
+      min-height: 150px;
       flex-shrink: 0;
       background: #f1f5f9;
       border-right: 1px solid #e7e5e4;
@@ -216,14 +224,14 @@
       display: flex;
       align-items: center;
       gap: 0.65rem;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.45rem;
       flex-wrap: wrap;
     }
     .theme-row-title {
       font-size: 1.15rem;
       font-weight: bold;
       color: var(--text-main);
-      line-height: 1.4;
+      line-height: 1.75;
     }
     .theme-row-summary {
       font-size: 0.88rem;
@@ -236,16 +244,16 @@
       padding: 0 1.3rem;
       font-weight: bold;
       color: var(--primary-dark);
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       flex-shrink: 0;
     }
 
-    /* 難易度バッジ（各テーマブロック内にわかりやすく表示） */
+    /* 難易度バッジ */
     .diff-badge {
       display: inline-block;
       font-size: 0.8rem;
       font-weight: bold;
-      padding: 0.2rem 0.7rem;
+      padding: 0.18rem 0.7rem;
       border-radius: 6px;
     }
     .diff-初級 { background: #dcfce7; color: #166534; border: 1.5px solid #22c55e; }
@@ -259,6 +267,14 @@
       border-radius: 14px;
       padding: 2rem 2.2rem;
       box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    }
+    .sheet-visual-hero {
+      width: 100%;
+      height: 190px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 1.1rem;
+      border: 1px solid #e7e5e4;
     }
     .sheet-meta {
       display: flex;
@@ -274,7 +290,7 @@
       font-size: 1.55rem;
       font-weight: bold;
       color: #1c1917;
-      line-height: 1.6;
+      line-height: 1.9;
       border-bottom: 3px solid var(--primary);
       padding-bottom: 0.6rem;
       margin-bottom: 1rem;
@@ -301,15 +317,14 @@
       margin-bottom: 0.6rem;
     }
     .jp-paragraph {
-      font-size: 1.12em;
-      line-height: 2.1;
+      font-size: 1.12rem;
+      line-height: 2.35;
       white-space: pre-line;
       background: #fafaf9;
-      padding: 1rem 1.2rem;
+      padding: 1.1rem 1.3rem;
       border-radius: 8px;
       border-left: 4px solid #f59e0b;
     }
-    ruby rt { font-size: 0.58em; color: #57534e; }
 
     .vocab-grid {
       display: grid;
@@ -333,7 +348,7 @@
     }
     .discussion-box h3 { color: #1e40af; margin-bottom: 0.7rem; font-size: 1.15rem; }
     .discussion-list { padding-left: 1.3rem; }
-    .discussion-list li { margin-bottom: 0.75rem; font-weight: bold; }
+    .discussion-list li { margin-bottom: 0.85rem; font-weight: bold; line-height: 2.1; }
 
     @media (max-width: 700px) {
       header { padding: 0.65rem 0.9rem; }
@@ -341,7 +356,7 @@
       .logo-text { font-size: 1.25rem; }
       .big-category-grid { grid-template-columns: 1fr; }
       .theme-row-card { flex-direction: column; }
-      .theme-row-visual { width: 100%; height: 140px; border-right: none; border-bottom: 1px solid #e7e5e4; }
+      .theme-row-visual { width: 100%; height: 145px; border-right: none; border-bottom: 1px solid #e7e5e4; }
       .theme-row-arrow { display: none; }
       .lesson-sheet { padding: 1.2rem 1rem; }
       .sheet-title { font-size: 1.25rem; }
@@ -380,12 +395,10 @@
     </div>
   </header>
 
-  <!-- 表示切替バー -->
+  <!-- 表示切替バー（英訳表示のみ） -->
   <div class="control-bar">
     <div class="control-inner">
-      <button class="toggle-pill on" id="btn-ruby" onclick="toggleRuby()">あ ふりがな: ON / Furigana: ON</button>
       <button class="toggle-pill on" id="btn-en" onclick="toggleEnglish()">🌐 英訳表示: ON / English: ON</button>
-      <button class="toggle-pill" id="btn-font" onclick="toggleLargeFont()">🔍 文字サイズ: 標準 / Font: Normal</button>
     </div>
   </div>
 
@@ -453,9 +466,7 @@
     let currentView = 'categories';
     let selectedCategory = null;
     let selectedMaterialId = null;
-    let showRuby = true;
     let showEn = true;
-    let isLargeFont = false;
 
     if (initialId) {
       const found = KOTOHOGI_MATERIALS.find(m => m.id === initialId);
@@ -493,14 +504,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function toggleRuby() {
-      showRuby = !showRuby;
-      const btn = document.getElementById('btn-ruby');
-      btn.classList.toggle('on', showRuby);
-      btn.textContent = showRuby ? "あ ふりがな: ON / Furigana: ON" : "あ ふりがな: OFF / Furigana: OFF";
-      if (currentView === 'detail') render();
-    }
-
     function toggleEnglish() {
       showEn = !showEn;
       const btn = document.getElementById('btn-en');
@@ -509,20 +512,10 @@
       document.body.classList.toggle('hide-en', !showEn);
     }
 
-    function toggleLargeFont() {
-      isLargeFont = !isLargeFont;
-      const btn = document.getElementById('btn-font');
-      btn.classList.toggle('on', isLargeFont);
-      btn.textContent = isLargeFont ? "🔍 文字サイズ: 大 / Font: Large" : "🔍 文字サイズ: 標準 / Font: Normal";
-      document.documentElement.style.setProperty('--base-font-size', isLargeFont ? '19px' : '16px');
-    }
-
     function render() {
       const container = document.getElementById('main-view-container');
 
-      // ========================================================
-      // 1. 最初の画面：大カテゴリーだけを選ぶ表示
-      // ========================================================
+      // 1. 最初の画面：大カテゴリー選択
       if (currentView === 'categories') {
         const cardsHtml = CATEGORIES.map(cat => {
           const count = KOTOHOGI_MATERIALS.filter(m => m.category === cat.key).length;
@@ -550,9 +543,7 @@
         return;
       }
 
-      // ========================================================
-      // 2. カテゴリー選択後：左上に戻るボタン ＋ 横1列の横長ブロックで縦に羅列
-      // ========================================================
+      // 2. カテゴリー選択後：左上に戻るボタン ＋ 横1列の横長ブロック（テーマ専用イラスト＆ふりがな付き）
       if (currentView === 'themes') {
         const catInfo = CATEGORIES.find(c => c.key === selectedCategory);
         const list = KOTOHOGI_MATERIALS.filter(m => m.category === selectedCategory);
@@ -565,7 +556,7 @@
                 <span class="diff-badge diff-${m.level}">難易度：${m.level} <span class="en-inline" style="color:inherit;">/ ${m.levelEn}</span></span>
                 <span style="font-size:0.8rem; color:#78716c; font-weight:bold;">${m.date}</span>
               </div>
-              <div class="theme-row-title">${m.titleJa}</div>
+              <div class="theme-row-title">${m.titleRuby}</div>
               <div class="en-block" style="font-weight:bold;">${m.titleEn}</div>
               <div class="theme-row-summary">${m.summaryJa}</div>
               <div class="en-block">${m.summaryEn}</div>
@@ -591,13 +582,10 @@
         return;
       }
 
-      // ========================================================
-      // 3. テーマ選択後：教材本文ビューア（左上にも戻るボタンを配置）
-      // ========================================================
+      // 3. テーマ選択後：教材本文ビューア（常時ふりがな表示＋専用イラスト付き）
       if (currentView === 'detail') {
         const m = KOTOHOGI_MATERIALS.find(item => item.id === selectedMaterialId) || KOTOHOGI_MATERIALS[0];
         const catInfo = CATEGORIES.find(c => c.key === m.category);
-        const titleHtml = showRuby ? m.titleRuby : m.titleJa;
 
         const guideHtml = role === 'teacher'
           ? `<div class="teacher-guide-box">
@@ -606,14 +594,14 @@
               <div style="font-size:0.82rem; margin-top:0.35rem;">※Zoomの「画面共有」でこのページを映し、「コメントを付ける（注釈）」機能を使うと生徒と一緒に画面へ線を引いたり文字を書き込んだりできます。</div>
             </div>`
           : `<div class="teacher-guide-box" style="background:#f0fdf4; border-color:#22c55e; color:#14532d;">
-              <strong>🎓 【生徒用 予習・学習ガイド】</strong> 授業前にふりがなや英訳を確認しながら音読してみましょう。授業中は先生と一緒に「ディスカッション質問」について日本語でお話しします。
+              <strong>🎓 【生徒用 予習・学習ガイド】</strong> ふりがなや英訳を確認しながら声に出して読んでみましょう。授業中は先生と一緒に「ディスカッション質問」について日本語でお話しします。
               <div class="en-block" style="color:#166534;"><strong>[Study Guide]</strong> Read aloud while checking furigana and English translations before class. During the lesson, enjoy discussing the questions below with your teacher!</div>
             </div>`;
 
         const sectionsHtml = m.sections.map(sec => `
           <div class="section-block">
             <h3>${sec.headingJa} <span class="en-inline">(${sec.headingEn})</span></h3>
-            <div class="jp-paragraph">${showRuby ? sec.ruby : sec.ja}</div>
+            <div class="jp-paragraph">${sec.ruby}</div>
             <div class="en-block" style="margin-top:0.5rem;"><strong>[English]</strong> ${sec.en}</div>
           </div>
         `).join('');
@@ -625,9 +613,9 @@
           </div>
         `).join('');
 
-        const discHtml = m.discussionJa.map((qJa, i) => `
+        const discHtml = m.discussionRuby.map((qRuby, i) => `
           <li>
-            <div>${qJa}</div>
+            <div>${qRuby}</div>
             <div class="en-block">${m.discussionEn[i] || ''}</div>
           </li>
         `).join('');
@@ -640,12 +628,13 @@
           </div>
 
           <div class="lesson-sheet">
+            <div class="sheet-visual-hero">${m.illustrationSvg}</div>
             <div class="sheet-meta">
               <span><strong>${catInfo.icon} ${catInfo.titleJa} <span class="en-inline">(${catInfo.titleEn})</span></strong> ｜ <span class="diff-badge diff-${m.level}">難易度：${m.level} <span class="en-inline" style="color:inherit;">/ ${m.levelEn}</span></span></span>
               <span>${m.date}</span>
             </div>
             <h1 class="sheet-title">
-              ${titleHtml}
+              ${m.titleRuby}
               <div class="en-block" style="font-size:0.95rem;">${m.titleEn}</div>
             </h1>
 
@@ -667,9 +656,6 @@
       }
     }
 
-    if (role === 'teacher') {
-      toggleLargeFont();
-    }
     render();
   </script>
 </body>
