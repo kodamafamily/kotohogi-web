@@ -193,22 +193,22 @@
       <form onsubmit="handleRegister(event)">
         <div class="form-group">
           <label id="lbl-name">お名前（ニックネーム可）<span class="req-badge">必須</span></label>
-          <input type="text" id="reg-name" class="form-control" placeholder="例：Jocelyn（ジョスリン）" required>
+          <input type="text" id="reg-name" class="form-control draft-input" placeholder="例：Jocelyn（ジョスリン）" required>
         </div>
 
         <div class="form-group">
           <label id="lbl-email">メールアドレス（予約確定通知・Zoomリンク送付先）<span class="req-badge">必須</span></label>
-          <input type="email" id="reg-email" class="form-control" value="shun.sk.kodama@gmail.com" required>
+          <input type="email" id="reg-email" class="form-control draft-input" value="shun.sk.kodama@gmail.com" required>
         </div>
 
         <div class="form-group">
           <label id="lbl-pass">パスワード<span class="req-badge">必須</span></label>
-          <input type="password" id="reg-pass" class="form-control" placeholder="8文字以上の英数字" value="password123" required>
+          <input type="password" id="reg-pass" class="form-control draft-input" placeholder="8文字以上の英数字" value="password123" required>
         </div>
 
         <div class="form-group">
           <label id="lbl-country">出身国・地域 / 母語<span class="req-badge">必須</span></label>
-          <select id="reg-country" class="form-control">
+          <select id="reg-country" class="form-control draft-input">
             <option value="アメリカ / 英語">アメリカ / 英語 (USA / English)</option>
             <option value="中国 / 中国語">中国 / 中国語 (China / Chinese)</option>
             <option value="ベトナム / ベトナム語">ベトナム / ベトナム語 (Vietnam / Vietnamese)</option>
@@ -226,16 +226,16 @@
           <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:0.6rem;" id="lbl-card-desc">
             ※カード番号はKOTOHOGIのサーバーには一切保存されず、Stripeへ直接暗号化送信されます。
           </p>
-          <input type="text" id="reg-card-num" class="form-control" placeholder="カード番号（例：4242 •••• •••• 4242）">
+          <input type="text" id="reg-card-num" class="form-control draft-input" placeholder="カード番号（例：4242 •••• •••• 4242）">
           <div class="card-row-2">
-            <input type="text" id="reg-card-exp" class="form-control" placeholder="有効期限（MM / YY）">
-            <input type="text" id="reg-card-cvc" class="form-control" placeholder="CVC">
+            <input type="text" id="reg-card-exp" class="form-control draft-input" placeholder="有効期限（MM / YY）">
+            <input type="text" id="reg-card-cvc" class="form-control draft-input" placeholder="CVC">
           </div>
         </div>
 
         <div style="margin-top: 1.1rem; font-size: 0.82rem;">
           <label style="display:flex; align-items:center; gap:0.5rem;">
-            <input type="checkbox" required checked>
+            <input type="checkbox" id="reg-agree" class="draft-input" required checked>
             <span id="lbl-agree"><strong>利用規約</strong> および <strong>プライバシーポリシー</strong> に同意する</span>
           </label>
         </div>
@@ -247,7 +247,45 @@
 
   <script>
     const STORAGE_KEY = "kotohogi_demo_state_v4";
+    const DRAFT_KEY = "kotohogi_student_register_draft_v1";
     let regLang = 'ja';
+
+    // フォームの入力値を下書き保存・復元する関数
+    function saveFormDraft() {
+      const draft = {
+        name: document.getElementById('reg-name').value,
+        email: document.getElementById('reg-email').value,
+        pass: document.getElementById('reg-pass').value,
+        country: document.getElementById('reg-country').value,
+        cardNum: document.getElementById('reg-card-num').value,
+        cardExp: document.getElementById('reg-card-exp').value,
+        cardCvc: document.getElementById('reg-card-cvc').value,
+        agree: document.getElementById('reg-agree').checked
+      };
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    }
+
+    function restoreFormDraft() {
+      const raw = sessionStorage.getItem(DRAFT_KEY);
+      if (!raw) return;
+      try {
+        const draft = JSON.parse(raw);
+        if (draft.name !== undefined) document.getElementById('reg-name').value = draft.name;
+        if (draft.email !== undefined) document.getElementById('reg-email').value = draft.email;
+        if (draft.pass !== undefined) document.getElementById('reg-pass').value = draft.pass;
+        if (draft.country !== undefined) document.getElementById('reg-country').value = draft.country;
+        if (draft.cardNum !== undefined) document.getElementById('reg-card-num').value = draft.cardNum;
+        if (draft.cardExp !== undefined) document.getElementById('reg-card-exp').value = draft.cardExp;
+        if (draft.cardCvc !== undefined) document.getElementById('reg-card-cvc').value = draft.cardCvc;
+        if (draft.agree !== undefined) document.getElementById('reg-agree').checked = draft.agree;
+      } catch (e) {}
+    }
+
+    // 入力イベントを監視して即座に下書き保存
+    document.querySelectorAll('.draft-input').forEach(el => {
+      el.addEventListener('input', saveFormDraft);
+      el.addEventListener('change', saveFormDraft);
+    });
 
     // ① リフレッシュ時の状態保持 & ② ブラウザの戻る/進むボタン対応
     function syncUrlHistory(push = true) {
@@ -278,7 +316,6 @@
       applyUrlState(true);
     });
 
-    // ③ 英語キャッチコピー：Life Experience for Learning. New Purpose for Living.
     function applyRegTexts() {
       const isJa = regLang === 'ja';
       const langQuery = isJa ? '' : '?lang=en';
@@ -401,6 +438,7 @@
       });
 
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      sessionStorage.removeItem(DRAFT_KEY);
       alert(regLang === 'ja'
         ? `ようこそ、${name} さん！会員登録が完了しました。`
         : `Welcome, ${name}! Your registration is complete.`);
@@ -409,6 +447,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      restoreFormDraft();
       applyUrlState(false);
     });
   </script>
