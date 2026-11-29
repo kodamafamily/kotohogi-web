@@ -1,0 +1,30 @@
+{
+  "id": "n-05",
+  "category": "news",
+  "level": "中級",
+  "levelEn": "Intermediate",
+  "date": "2026/11/01 号",
+  "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Crect width='800' height='450' fill='%231e293b'/%3E%3Crect x='140' y='98' width='520' height='290' rx='12' fill='%23ffffff'/%3E%3Crect x='140' y='98' width='520' height='62' fill='%23f97316'/%3E%3Crect x='140' y='160' width='520' height='20' fill='%2316a34a'/%3E%3Crect x='330' y='230' width='140' height='158' fill='%23bae6fd'/%3E%3Crect x='184' y='230' width='110' height='106' fill='%23fef08a' opacity='0.85'/%3E%3Crect x='506' y='230' width='110' height='106' fill='%23fef08a' opacity='0.85'/%3E%3Crect y='388' width='800' height='62' fill='%230f172a'/%3E%3C/svg%3E",
+  "titleRuby": "<ruby>日本<rt>にほん</rt></ruby>のコンビニが<ruby>進化<rt>しんか</rt></ruby>、<ruby>行政<rt>ぎょうせい</rt></ruby>サービスから<ruby>焼<rt>や</rt></ruby>きたてパンまで",
+  "titleEn": "Japanese Convenience Stores Evolve Beyond Shopping",
+  "sections": [
+    {
+      "headingJa": "ニュース本文",
+      "headingEn": "News Text",
+      "ruby": "<ruby>日本<rt>にほん</rt></ruby>のコンビニは24<ruby>時間営業<rt>じかんえいぎょう</rt></ruby>でお<ruby>弁当<rt>べんとう</rt></ruby>やスイーツが<ruby>買<rt>か</rt></ruby>えるだけでなく、<ruby>住民票<rt>じゅうみんひょう</rt></ruby>の<ruby>発行<rt>はっこう</rt></ruby>、<ruby>宅配便<rt>たくはいびん</rt></ruby>の<ruby>発送<rt>はっそう</rt></ruby>、<ruby>公共料金<rt>こうきょうりょうきん</rt></ruby>の<ruby>支払<rt>しはら</rt></ruby>いなど、<ruby>地域<rt>ちいき</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby>インフラとして<ruby>欠<rt>か</rt></ruby>かせない<ruby>存在<rt>そんざい</rt></ruby>になっています。",
+      "en": "Japanese convenience stores offer bentos, official certificates, parcel shipping, and bill payments."
+    }
+  ],
+  "vocab": [
+    { "word": "欠かせない（かかせない）", "meaning": "Indispensable" },
+    { "word": "宅配便（たくはいびん）", "meaning": "Parcel delivery" }
+  ],
+  "discussionRuby": [
+    "<ruby>日本<rt>にほん</rt></ruby>のコンビニで<ruby>一番<rt>いちばん</rt></ruby>よく<ruby>買<rt>か</rt></ruby>う<ruby>商品<rt>しょうひん</rt></ruby>や<ruby>便利<rt>べんり</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>ったサービスは<ruby>何<rt>なん</rt></ruby>ですか？"
+  ],
+  "discussionEn": [
+    "What is your favorite item or service at Japanese convenience stores?"
+  ],
+  "teacherGuideJa": "コンビニのスイーツやコーヒーのクオリティの高さについて盛り上がりましょう。",
+  "teacherGuideEn": "Chat about popular konbini sweets and freshly brewed coffee."
+}
