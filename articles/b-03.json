@@ -1,0 +1,30 @@
+{
+  "id": "b-03",
+  "category": "business",
+  "level": "中級",
+  "levelEn": "Intermediate",
+  "date": "Business 03",
+  "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Crect width='800' height='450' fill='%23e0f2fe'/%3E%3Crect x='180' y='105' width='440' height='245' rx='16' fill='%23fff' stroke='%230284c7' stroke-width='7'/%3E%3Cpath d='M180 118 L400 255 L620 118' stroke='%230284c7' stroke-width='7' fill='none'/%3E%3C/svg%3E",
+  "titleRuby": "<ruby>日本<rt>にほん</rt></ruby>の<ruby>職場<rt>しょくば</rt></ruby>で<ruby>信頼<rt>しんらい</rt></ruby>される「ビジネスメールとクッション<ruby>言葉<rt>ことば</rt></ruby>」",
+  "titleEn": "Business Email Etiquette & Softening Phrases",
+  "sections": [
+    {
+      "headingJa": "クッション言葉の例",
+      "headingEn": "Cushion Phrases",
+      "ruby": "「お<ruby>手数<rt>てすう</rt></ruby>をおかけしますが、〜」「<ruby>恐<rt>おそ</rt></ruby>れ<ruby>入<rt>い</rt></ruby>りますが、〜」「<ruby>差<rt>さ</rt></ruby>し<ruby>支<rt>つか</rt></ruby>えなければ、〜」\nこれらを<ruby>文頭<rt>ぶんとう</rt></ruby>につけるだけで、<ruby>依頼<rt>いらい</rt></ruby>や<ruby>断<rt>ことわ</rt></ruby>りの<ruby>印象<rt>いんしょう</rt></ruby>がぐっと<ruby>柔<rt>やわ</rt></ruby>らかくなります。",
+      "en": "'Otesuu o okake shimasu ga...' / 'Osoreirimasu ga...'"
+    }
+  ],
+  "vocab": [
+    { "word": "お手数をおかけしますが", "meaning": "Sorry to trouble you, but..." },
+    { "word": "恐れ入りますが", "meaning": "Excuse me, but..." }
+  ],
+  "discussionRuby": [
+    "<ruby>上司<rt>じょうし</rt></ruby>や<ruby>取引先<rt>とりひきさき</rt></ruby>に<ruby>日程変更<rt>にっていへんこう</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いするメール<ruby>文面<rt>ぶんめん</rt></ruby>を<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>作<rt>つく</rt></ruby>ってみましょう！"
+  ],
+  "discussionEn": [
+    "Draft an email asking a client to reschedule using cushion phrases!"
+  ],
+  "teacherGuideJa": "「お疲れ様です」「よろしくお願いいたします」の自然な使い方も教えてあげてください。",
+  "teacherGuideEn": "Review standard greetings like 'Otsukaresama desu'."
+}
