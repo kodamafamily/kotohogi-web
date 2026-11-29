@@ -1,0 +1,30 @@
+{
+  "id": "g-02",
+  "category": "grammar",
+  "level": "初級",
+  "levelEn": "Beginner",
+  "date": "Unit 02",
+  "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Crect width='800' height='450' fill='%23fef3c7'/%3E%3Crect y='280' width='800' height='170' fill='%2378350f'/%3E%3Cellipse cx='260' cy='325' rx='95' ry='22' fill='%23451a03' opacity='0.4'/%3E%3Cpath d='M205 215 Q260 200 315 215 L305 320 Q260 335 215 320 Z' fill='%2315803d'/%3E%3Cellipse cx='260' cy='215' rx='55' ry='14' fill='%2322c55e'/%3E%3Cpath d='M235 185 Q245 145 235 105 M275 185 Q285 145 275 105' stroke='%23fff' stroke-width='5' fill='none' opacity='0.75'/%3E%3Cellipse cx='540' cy='330' rx='115' ry='22' fill='%23451a03' opacity='0.45'/%3E%3Crect x='440' y='195' width='200' height='120' rx='14' fill='%231e293b'/%3E%3Crect x='480' y='170' width='65' height='25' rx='6' fill='%23334155'/%3E%3Ccircle cx='540' cy='255' r='44' fill='%230f172a' stroke='%2394a3b8' stroke-width='6'/%3E%3Ccircle cx='540' cy='255' r='28' fill='%230284c7' opacity='0.7'/%3E%3Ccircle cx='528' cy='243' r='8' fill='%23fff' opacity='0.85'/%3E%3C/svg%3E",
+  "titleRuby": "「これ・それ・あれ」で<ruby>身<rt>み</rt></ruby>の<ruby>回<rt>まわ</rt></ruby>りの<ruby>物<rt>もの</rt></ruby>を<ruby>指<rt>ゆび</rt></ruby>さそう",
+  "titleEn": "Pointing at Objects Using 'Kore, Sore, Are'",
+  "sections": [
+    {
+      "headingJa": "1. 重要文法ポイント",
+      "headingEn": "1. Key Grammar",
+      "ruby": "これ（<ruby>自分<rt>じぶん</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>く）／ それ（<ruby>相手<rt>あいて</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>く）／ あれ（<ruby>遠<rt>とお</rt></ruby>く）\n<ruby>例<rt>れい</rt></ruby>1：これは<ruby>日本<rt>にほん</rt></ruby>の<ruby>緑茶<rt>りょくちゃ</rt></ruby>です。\n<ruby>例<rt>れい</rt></ruby>2：それは<ruby>何<rt>なん</rt></ruby>ですか？ ― これは<ruby>私<rt>わたし</rt></ruby>のカメラです。",
+      "en": "Kore (near me) / Sore (near you) / Are (far away)\nEx 1: This is Japanese green tea.\nEx 2: What is that? — This is my camera."
+    }
+  ],
+  "vocab": [
+    { "word": "緑茶（りょくちゃ）", "meaning": "Green tea" },
+    { "word": "時計（とけい）", "meaning": "Watch / clock" }
+  ],
+  "discussionRuby": [
+    "カメラの<ruby>前<rt>まえ</rt></ruby>に<ruby>自分<rt>じぶん</rt></ruby>の<ruby>好<rt>す</rt></ruby>きな<ruby>物<rt>もの</rt></ruby>を<ruby>映<rt>うつ</rt></ruby>して「これは〜です」と<ruby>紹介<rt>しょうかい</rt></ruby>しましょう！"
+  ],
+  "discussionEn": [
+    "Show your favorite item on camera and say 'Kore wa ~ desu'!"
+  ],
+  "teacherGuideJa": "先生の机の上にある湯呑みや眼鏡などをカメラに見せながらクイズ形式で進めると盛り上がります。",
+  "teacherGuideEn": "Show items on your desk to the camera and play a 'What is this?' quiz."
+}
