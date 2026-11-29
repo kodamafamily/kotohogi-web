@@ -4,7 +4,7 @@
   "level": "初級",
   "levelEn": "Beginner",
   "date": "Unit 01",
-  "image": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80",
+  "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23e0f2fe'/%3E%3Cstop offset='100%25' stop-color='%23f8fafc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='450' fill='url(%23bg)'/%3E%3Crect y='300' width='800' height='150' fill='%2392400e'/%3E%3Crect y='290' width='800' height='15' fill='%23b45309'/%3E%3Ccircle cx='280' cy='180' r='55' fill='%23fed7aa'/%3E%3Cpath d='M225 170 Q280 110 335 170' fill='%23475569'/%3E%3Cpath d='M190 300 Q280 235 370 300 Z' fill='%231e3a8a'/%3E%3Ccircle cx='520' cy='190' r='50' fill='%23fde68a'/%3E%3Cpath d='M470 180 Q520 125 570 180' fill='%231e293b'/%3E%3Cpath d='M440 300 Q520 240 600 300 Z' fill='%230284c7'/%3E%3Crect x='340' y='65' width='120' height='55' rx='16' fill='%23fff' stroke='%230284c7' stroke-width='4'/%3E%3Ctext x='400' y='100' font-size='22' font-weight='bold' fill='%230369a1' text-anchor='middle' font-family='sans-serif'%3Eはじめまして%3C/text%3E%3C/svg%3E",
   "titleRuby": "「〜は 〜です」を<ruby>使<rt>つか</rt></ruby>って<ruby>自己紹介<rt>じこしょうかい</rt></ruby>をしよう",
   "titleEn": "Self-Introduction Using '~ wa ~ desu'",
   "sections": [
