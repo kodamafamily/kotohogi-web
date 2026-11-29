@@ -1,0 +1,32 @@
+{
+  "id": "n-01",
+  "category": "news",
+  "level": "中級",
+  "levelEn": "Intermediate",
+  "date": "2026/11/29 号",
+  "image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80",
+  "titleRuby": "<ruby>日本<rt>にほん</rt></ruby>のキャッシュレス<ruby>決済<rt>けっさい</rt></ruby>が<ruby>急拡大<rt>きゅうかくだい</rt></ruby>、<ruby>現金派<rt>げんきんは</rt></ruby>のシニア<ruby>世代<rt>せだい</rt></ruby>も<ruby>変化<rt>へんか</rt></ruby>",
+  "titleEn": "Cashless Payments Surge in Japan, Even Among Seniors",
+  "sections": [
+    {
+      "headingJa": "ニュース本文",
+      "headingEn": "News Text",
+      "ruby": "<ruby>日本<rt>にほん</rt></ruby>のスーパーやコンビニでは、スマートフォンをかざして<ruby>支払<rt>しはら</rt></ruby>うキャッシュレス<ruby>決済<rt>けっさい</rt></ruby>が<ruby>当<rt>あ</rt></ruby>たり<ruby>前<rt>まえ</rt></ruby>になりました。60<ruby>代<rt>だい</rt></ruby>・70<ruby>代<rt>だい</rt></ruby>のシニア<ruby>世代<rt>せだい</rt></ruby>もポイント<ruby>還元<rt>かんげん</rt></ruby>を<ruby>楽<rt>たの</rt></ruby>しんで<ruby>利用<rt>りよう</rt></ruby>する<ruby>人<rt>ひと</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えています。<ruby>一方<rt>いっぽう</rt></ruby>で、<ruby>災害時<rt>さいがいじ</rt></ruby>の<ruby>停電<rt>ていでん</rt></ruby>に<ruby>備<rt>そな</rt></ruby>えて<ruby>少額<rt>しょうがく</rt></ruby>の<ruby>現金<rt>げんきん</rt></ruby>を<ruby>持<rt>も</rt></ruby>ち<ruby>歩<rt>ある</rt></ruby>く<ruby>知恵<rt>ちえ</rt></ruby>も<ruby>大切<rt>たいせつ</rt></ruby>にされています。",
+      "en": "Cashless payments have become commonplace in Japan, even among seniors, though carrying small cash for power outages remains valued."
+    }
+  ],
+  "vocab": [
+    { "word": "急拡大（きゅうかくだい）", "meaning": "Rapid surge" },
+    { "word": "停電に備える（ていでんにそなえる）", "meaning": "Prepare for power outages" }
+  ],
+  "discussionRuby": [
+    "あなたの<ruby>国<rt>くに</rt></ruby>では<ruby>現金<rt>げんきん</rt></ruby>とキャッシュレスのどちらが<ruby>主流<rt>しゅりゅう</rt></ruby>ですか？",
+    "<ruby>先生<rt>せんせい</rt></ruby>は<ruby>普段<rt>ふだん</rt></ruby>どの<ruby>支払<rt>しはら</rt></ruby>い<ruby>方法<rt>ほうほう</rt></ruby>を<ruby>使<rt>つか</rt></ruby>っていますか？"
+  ],
+  "discussionEn": [
+    "Which is more common in your country: cash or cashless payments?",
+    "Which payment method does the teacher usually use?"
+  ],
+  "teacherGuideJa": "先生の普段の支払い方法やSuicaなどのエピソードを交えて話しましょう。",
+  "teacherGuideEn": "Share your personal experience with cashless payments or transit IC cards."
+}
