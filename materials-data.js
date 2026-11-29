@@ -1,70 +1,402 @@
-// KOTOHOGI デジタル教材データベース（全50記事・個別テーマ専用イラスト＆完全ふりがな版）
+// KOTOHOGI デジタル教材データベース（全50記事・実写8:イラスト2 リアル情景アート＆完全ふりがな版）
 
-function artBox(bg, innerSvg) {
-  return `<svg viewBox="0 0 320 180" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="${bg}"/>${innerSvg}</svg>`;
+function realisticScene(id, skyTop, skyBot, content) {
+  return `<svg viewBox="0 0 400 220" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sky_${id}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${skyTop}"/>
+        <stop offset="100%" stop-color="${skyBot}"/>
+      </linearGradient>
+      <radialGradient id="sun_${id}" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+        <stop offset="45%" stop-color="#fef08a" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="water_${id}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0284c7" stop-opacity="0.75"/>
+        <stop offset="100%" stop-color="#0f172a" stop-opacity="0.95"/>
+      </linearGradient>
+      <filter id="soft_${id}" x="-10%" y="-10%" width="120%" height="120%">
+        <feGaussianBlur stdDeviation="2.5"/>
+      </filter>
+    </defs>
+    <rect width="400" height="220" fill="url(#sky_${id})"/>
+    ${content}
+  </svg>`;
 }
 
-// テーマごとの専用生成イラスト（全テーマ個別デザイン）
-const THEME_ARTS = {
-  // 文法10種
-  "g-01": artBox("#eff6ff", `<circle cx="110" cy="70" r="24" fill="#fed7aa"/><path d="M72 150 Q110 105 148 150 Z" fill="#2563eb"/><circle cx="210" cy="75" r="22" fill="#fecaca"/><path d="M175 150 Q210 108 245 150 Z" fill="#f59e0b"/><rect x="135" y="25" width="50" height="24" rx="12" fill="#fff" stroke="#3b82f6" stroke-width="2"/><text x="160" y="41" font-size="11" font-weight="bold" fill="#1e40af" text-anchor="middle">Hello!</text>`),
-  "g-02": artBox("#f0fdf4", `<rect x="75" y="65" width="44" height="52" rx="8" fill="#16a34a"/><path d="M119 75 Q134 90 119 105" stroke="#16a34a" stroke-width="5" fill="none"/><path d="M85 48 Q90 36 85 24 M102 48 Q107 36 102 24" stroke="#86efac" stroke-width="3" fill="none"/><rect x="175" y="60" width="72" height="52" rx="8" fill="#1e293b"/><circle cx="211" cy="86" r="16" fill="#38bdf8" stroke="#fff" stroke-width="3"/>`),
-  "g-03": artBox("#fefce8", `<circle cx="110" cy="90" r="42" fill="#fff" stroke="#f59e0b" stroke-width="6"/><line x1="110" y1="90" x2="110" y2="62" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/><line x1="110" y1="90" x2="130" y2="90" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/><circle cx="215" cy="65" r="22" fill="#facc15"/><path d="M185 135 Q215 100 245 135 Z" fill="#fb923c"/>`),
-  "g-04": artBox("#e0f2fe", `<rect x="35" y="65" width="160" height="52" rx="10" fill="#fff" stroke="#0284c7" stroke-width="3"/><rect x="35" y="88" width="160" height="8" fill="#16a34a"/><rect x="52" y="72" width="24" height="14" rx="2" fill="#bae6fd"/><rect x="86" y="72" width="24" height="14" rx="2" fill="#bae6fd"/><rect x="120" y="72" width="24" height="14" rx="2" fill="#bae6fd"/><polygon points="245,45 215,85 275,85" fill="#dc2626"/><rect x="225" y="85" width="40" height="32" fill="#fef3c7"/>`),
-  "g-05": artBox("#fdf2f8", `<polygon points="160,28 125,52 195,52" fill="#991b1b"/><polygon points="160,52 132,74 188,74" fill="#b91c1c"/><polygon points="160,74 138,96 182,96" fill="#dc2626"/><rect x="152" y="96" width="16" height="45" fill="#7f1d1d"/><circle cx="75" cy="95" r="24" fill="#fbcfe8"/><circle cx="245" cy="95" r="24" fill="#f9a8d4"/>`),
-  "g-06": artBox("#eff6ff", `<polygon points="160,28 60,150 260,150" fill="#1e3a8a"/><polygon points="160,28 125,70 144,63 160,76 176,63 195,70" fill="#fff"/><path d="M150 20 L150 6 L172 12 L150 18" fill="#ef4444"/>`),
-  "g-07": artBox("#fff7ed", `<rect x="95" y="52" width="130" height="82" rx="12" fill="#334155"/><circle cx="160" cy="93" r="26" fill="#0ea5e9" stroke="#fff" stroke-width="4"/><rect x="125" y="38" width="32" height="14" rx="4" fill="#475569"/><circle cx="205" cy="68" r="6" fill="#facc15"/>`),
-  "g-08": artBox("#fef3c7", `<ellipse cx="160" cy="115" rx="75" ry="26" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><ellipse cx="135" cy="98" rx="26" ry="12" fill="#ef4444"/><ellipse cx="185" cy="98" rx="26" ry="12" fill="#f97316"/><path d="M120 98 L150 98" stroke="#fff" stroke-width="2"/>`),
-  "g-09": artBox("#ecfeff", `<ellipse cx="160" cy="122" rx="105" ry="30" fill="#2dd4bf" stroke="#0f766e" stroke-width="4"/><path d="M125 88 Q115 65 127 45 M160 84 Q150 60 162 40 M195 88 Q185 65 197 45" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`),
-  "g-10": artBox("#f5f3ff", `<rect x="75" y="42" width="90" height="110" rx="6" fill="#fff" stroke="#7c3aed" stroke-width="3"/><line x1="92" y1="68" x2="148" y2="68" stroke="#94a3b8" stroke-width="4"/><line x1="92" y1="88" x2="148" y2="88" stroke="#94a3b8" stroke-width="4"/><circle cx="215" cy="110" r="28" fill="#22c55e"/><path d="M202 110 L211 120 L229 100" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>`),
+// テーマごとの「実写8：イラスト2」リアル情景ビジュアル
+const REALISTIC_SCENES = {
+  // 1. 文法10種
+  "g-01": realisticScene("g01", "#e0f2fe", "#f8fafc", `
+    <rect x="0" y="140" width="400" height="80" fill="#cbd5e1"/>
+    <rect x="40" y="30" width="120" height="110" fill="#94a3b8" opacity="0.35"/>
+    <rect x="240" y="20" width="130" height="120" fill="#94a3b8" opacity="0.25"/>
+    <!-- 明るいカフェ/ラウンジでの自己紹介 -->
+    <ellipse cx="200" cy="185" rx="140" ry="35" fill="#92400e"/>
+    <ellipse cx="200" cy="180" rx="138" ry="32" fill="#b45309"/>
+    <circle cx="145" cy="95" r="24" fill="#fed7aa"/><path d="M122 88 Q145 62 168 88" fill="#1e293b"/>
+    <path d="M105 175 Q145 122 185 175 Z" fill="#1e3a8a"/>
+    <circle cx="255" cy="98" r="22" fill="#fde68a"/><path d="M234 92 Q255 68 276 92" fill="#451a03"/>
+    <path d="M218 175 Q255 125 292 175 Z" fill="#d97706"/>
+    <rect x="182" y="155" width="36" height="22" rx="3" fill="#fff" opacity="0.9"/>
+  `),
+  "g-02": realisticScene("g02", "#fef3c7", "#fffbeb", `
+    <!-- 木目のテーブル上の急須・湯呑みとカメラ -->
+    <rect x="0" y="135" width="400" height="85" fill="#78350f"/>
+    <rect x="0" y="135" width="400" height="8" fill="#92400e"/>
+    <ellipse cx="145" cy="162" rx="45" ry="12" fill="#451a03" opacity="0.4"/>
+    <path d="M115 110 Q145 102 175 110 L170 158 Q145 166 120 158 Z" fill="#15803d"/>
+    <ellipse cx="145" cy="110" rx="30" ry="7" fill="#22c55e"/>
+    <path d="M132 95 Q138 78 132 62 M152 95 Q158 78 152 62" stroke="#fff" stroke-width="2.5" fill="none" opacity="0.7" filter="url(#soft_g02)"/>
+    <!-- 一眼カメラ -->
+    <ellipse cx="265" cy="164" rx="58" ry="12" fill="#451a03" opacity="0.45"/>
+    <rect x="215" y="102" width="100" height="58" rx="8" fill="#1e293b"/>
+    <rect x="235" y="90" width="32" height="12" rx="3" fill="#334155"/>
+    <circle cx="265" cy="131" r="22" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
+    <circle cx="265" cy="131" r="14" fill="#0284c7" opacity="0.6"/>
+    <circle cx="260" cy="126" r="4" fill="#fff" opacity="0.8"/>
+  `),
+  "g-03": realisticScene("g03", "#fed7aa", "#fef9c3", `
+    <!-- 朝の光が差し込む窓辺と時計・コーヒー -->
+    <circle cx="310" cy="55" r="65" fill="url(#sun_g03)"/>
+    <rect x="0" y="145" width="400" height="75" fill="#9a3412"/>
+    <circle cx="135" cy="95" r="44" fill="#fff" stroke="#334155" stroke-width="5"/>
+    <circle cx="135" cy="95" r="38" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+    <line x1="135" y1="95" x2="135" y2="66" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="135" y1="95" x2="156" y2="95" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="265" cy="162" rx="46" ry="11" fill="#451a03" opacity="0.35"/>
+    <path d="M235 122 L295 122 L288 158 Q265 164 242 158 Z" fill="#f8fafc"/>
+    <ellipse cx="265" cy="122" rx="30" ry="6" fill="#451a03"/>
+  `),
+  "g-04": realisticScene("g04", "#0284c7", "#bae6fd", `
+    <!-- 駅ホームと電車・富士遠景 -->
+    <polygon points="310,48 235,145 385,145" fill="#1e3a8a" opacity="0.75"/>
+    <polygon points="310,48 288,78 310,72 332,78" fill="#fff"/>
+    <rect x="0" y="145" width="400" height="75" fill="#475569"/>
+    <rect x="0" y="145" width="400" height="6" fill="#facc15"/>
+    <rect x="20" y="78" width="235" height="66" rx="8" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+    <rect x="20" y="106" width="235" height="10" fill="#16a34a"/>
+    <rect x="38" y="86" width="34" height="16" rx="2" fill="#38bdf8"/>
+    <rect x="82" y="86" width="34" height="16" rx="2" fill="#38bdf8"/>
+    <rect x="126" y="86" width="34" height="16" rx="2" fill="#38bdf8"/>
+    <rect x="170" y="86" width="34" height="16" rx="2" fill="#38bdf8"/>
+  `),
+  "g-05": realisticScene("g05", "#fbcfe8", "#fef3c7", `
+    <!-- 京都の五重塔と夕暮れの街並み -->
+    <circle cx="290" cy="60" r="55" fill="url(#sun_g05)"/>
+    <rect x="0" y="165" width="400" height="55" fill="#1e293b"/>
+    <polygon points="185,26 142,54 228,54" fill="#451a03"/>
+    <polygon points="185,54 148,80 222,80" fill="#78350f"/>
+    <polygon points="185,80 152,106 218,106" fill="#451a03"/>
+    <polygon points="185,106 156,132 214,132" fill="#78350f"/>
+    <rect x="174" y="132" width="22" height="35" fill="#451a03"/>
+    <circle cx="95" cy="125" r="38" fill="#f472b6" opacity="0.65"/>
+    <circle cx="275" cy="130" r="42" fill="#fb7185" opacity="0.6"/>
+  `),
+  "g-06": realisticScene("g06", "#1e3a8a", "#93c5fd", `
+    <!-- 朝焼けの富士山と雲海 -->
+    <circle cx="310" cy="55" r="65" fill="url(#sun_g06)"/>
+    <polygon points="200,35 65,180 335,180" fill="#1e293b"/>
+    <polygon points="200,35 155,88 178,80 200,95 222,80 245,88" fill="#f8fafc"/>
+    <ellipse cx="110" cy="175" rx="120" ry="26" fill="#f1f5f9" opacity="0.85" filter="url(#soft_g06)"/>
+    <ellipse cx="290" cy="180" rx="130" ry="28" fill="#e2e8f0" opacity="0.9" filter="url(#soft_g06)"/>
+  `),
+  "g-07": realisticScene("g07", "#f1f5f9", "#cbd5e1", `
+    <!-- 美術館・カフェでの丁寧な案内シーン -->
+    <rect x="45" y="28" width="110" height="82" fill="#fff" stroke="#78350f" stroke-width="5"/>
+    <circle cx="100" cy="68" r="22" fill="#ef4444" opacity="0.8"/>
+    <rect x="225" y="45" width="120" height="90" rx="8" fill="#1e293b"/>
+    <circle cx="285" cy="90" r="28" fill="#0284c7" stroke="#fff" stroke-width="4"/>
+    <circle cx="278" cy="82" r="6" fill="#fff" opacity="0.7"/>
+    <rect x="0" y="160" width="400" height="60" fill="#475569"/>
+  `),
+  "g-08": realisticScene("g08", "#fff7ed", "#fed7aa", `
+    <!-- 握り寿司の盛り合わせ（リアル調） -->
+    <rect x="0" y="140" width="400" height="80" fill="#451a03"/>
+    <rect x="75" y="118" width="250" height="24" rx="4" fill="#1e293b"/>
+    <ellipse cx="135" cy="106" rx="34" ry="13" fill="#fff"/>
+    <path d="M102 102 Q135 84 168 102 Q135 110 102 102 Z" fill="#dc2626"/>
+    <ellipse cx="215" cy="106" rx="34" ry="13" fill="#fff"/>
+    <path d="M182 102 Q215 84 248 102 Q215 110 182 102 Z" fill="#f97316"/>
+    <ellipse cx="285" cy="112" rx="22" ry="9" fill="#16a34a"/>
+  `),
+  "g-09": realisticScene("g09", "#134e4a", "#2dd4bf", `
+    <!-- 竹林に囲まれた露天風呂と湯気 -->
+    <rect x="35" y="0" width="10" height="160" fill="#14532d"/><rect x="65" y="0" width="8" height="160" fill="#166534"/>
+    <rect x="335" y="0" width="12" height="160" fill="#14532d"/><rect x="362" y="0" width="8" height="160" fill="#166534"/>
+    <ellipse cx="200" cy="160" rx="155" ry="42" fill="#ccfbf1" stroke="#78350f" stroke-width="8"/>
+    <path d="M150 120 Q135 90 155 60 M200 115 Q185 80 205 50 M250 120 Q235 90 255 60" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.7" filter="url(#soft_g09)"/>
+  `),
+  "g-10": realisticScene("g10", "#1e1b4b", "#4338ca", `
+    <!-- 合格証書と桜吹雪 -->
+    <rect x="115" y="32" width="170" height="155" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="4"/>
+    <circle cx="200" cy="82" r="22" fill="#f59e0b" opacity="0.25"/>
+    <line x1="145" y1="75" x2="255" y2="75" stroke="#1e293b" stroke-width="4"/>
+    <line x1="145" y1="102" x2="255" y2="102" stroke="#64748b" stroke-width="3"/>
+    <line x1="145" y1="124" x2="225" y2="124" stroke="#64748b" stroke-width="3"/>
+    <circle cx="245" cy="148" r="14" fill="#dc2626" opacity="0.8"/>
+    <circle cx="75" cy="65" r="7" fill="#fbcfe8"/><circle cx="330" cy="95" r="8" fill="#f9a8d4"/><circle cx="85" cy="145" r="6" fill="#fbcfe8"/>
+  `),
 
-  // 昔話10種
-  "s-01": artBox("#1e293b", `<circle cx="50" cy="30" r="3" fill="#fff"/><circle cx="150" cy="22" r="2.5" fill="#fff"/><circle cx="265" cy="35" r="3" fill="#fff"/><path d="M0 142 Q160 128 320 142 L320 180 L0 180 Z" fill="#e2e8f0"/><g transform="translate(95,62)"><rect x="14" y="38" width="32" height="44" rx="12" fill="#64748b"/><circle cx="30" cy="26" r="15" fill="#94a3b8"/><polygon points="30,2 2,20 58,20" fill="#f59e0b"/></g><g transform="translate(170,62)"><rect x="14" y="38" width="32" height="44" rx="12" fill="#64748b"/><circle cx="30" cy="26" r="15" fill="#94a3b8"/><polygon points="30,2 2,20 58,20" fill="#f59e0b"/></g>`),
-  "s-02": artBox("#fff1f2", `<path d="M0 132 Q160 118 320 132 L320 180 L0 180 Z" fill="#7dd3fc"/><path d="M160 32 C115 32 95 85 160 132 C225 85 205 32 160 32 Z" fill="#fda4af" stroke="#f43f5e" stroke-width="3"/><path d="M160 32 Q145 78 160 132" stroke="#f43f5e" stroke-width="2" fill="none"/>`),
-  "s-03": artBox("#fefce8", `<polygon points="160,30 105,130 215,130" fill="#fff" stroke="#cbd5e1" stroke-width="3"/><rect x="140" y="92" width="40" height="38" rx="4" fill="#1e293b"/><circle cx="75" cy="120" r="12" fill="#94a3b8"/><circle cx="245" cy="120" r="12" fill="#94a3b8"/>`),
-  "s-04": artBox("#fef9c3", `<path d="M55 130 L125 50" stroke="#eab308" stroke-width="7" stroke-linecap="round"/><path d="M145 90 L185 90 M175 80 L185 90 L175 100" stroke="#f97316" stroke-width="5" fill="none"/><circle cx="235" cy="92" r="28" fill="#f97316"/><path d="M235 64 Q246 50 260 58 Q246 68 235 64 Z" fill="#16a34a"/>`),
-  "s-05": artBox("#fdf2f8", `<circle cx="160" cy="90" r="55" fill="#fce7f3"/><path d="M100 110 Q150 60 220 82 Q170 105 100 110 Z" fill="#fff" stroke="#475569" stroke-width="2.5"/><polygon points="220,82 245,77 222,89" fill="#f97316"/><circle cx="208" cy="80" r="3" fill="#dc2626"/>`),
-  "s-06": artBox("#ecfeff", `<path d="M0 115 Q80 100 160 115 T320 115 L320 180 L0 180 Z" fill="#06b6d4"/><ellipse cx="160" cy="95" rx="38" ry="20" fill="#16a34a"/><circle cx="202" cy="88" r="11" fill="#15803d"/><rect x="142" y="64" width="36" height="22" rx="3" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>`),
-  "s-07": artBox("#f5f3ff", `<path d="M40 135 Q160 85 280 135" stroke="#92400e" stroke-width="12" fill="none"/><rect x="135" y="40" width="50" height="65" rx="4" fill="#fff" stroke="#475569" stroke-width="2"/><line x1="160" y1="105" x2="160" y2="135" stroke="#475569" stroke-width="4"/>`),
-  "s-08": artBox("#eff6ff", `<path d="M0 125 Q160 112 320 125 L320 180 L0 180 Z" fill="#3b82f6"/><ellipse cx="160" cy="100" rx="26" ry="22" fill="#fff"/><ellipse cx="150" cy="66" rx="6" ry="20" fill="#fff"/><ellipse cx="170" cy="66" rx="6" ry="20" fill="#fff"/><circle cx="153" cy="95" r="2.5" fill="#ef4444"/><circle cx="167" cy="95" r="2.5" fill="#ef4444"/>`),
-  "s-09": artBox("#fffbeb", `<ellipse cx="160" cy="102" rx="42" ry="34" fill="#78350f"/><rect x="138" y="62" width="44" height="10" rx="3" fill="#92400e"/><path d="M122 86 Q102 96 116 112" stroke="#78350f" stroke-width="6" fill="none"/><circle cx="195" cy="90" r="14" fill="#d97706"/>`),
-  "s-10": artBox("#f0fdf4", `<path d="M0 130 Q160 120 320 130 L320 180 L0 180 Z" fill="#22c55e"/><ellipse cx="160" cy="105" rx="55" ry="32" fill="#64748b"/><path d="M220 115 Q265 115 295 145" stroke="#38bdf8" stroke-width="10" fill="none" stroke-linecap="round"/>`),
+  // 2. 昔話10種（絵本×リアル情景）
+  "s-01": realisticScene("s01", "#0f172a", "#334155", `
+    <!-- かさこじぞう：雪降る里山と笠をかぶったお地蔵様 -->
+    <circle cx="60" cy="35" r="3" fill="#fff"/><circle cx="140" cy="25" r="2.5" fill="#fff"/><circle cx="290" cy="40" r="3.5" fill="#fff"/><circle cx="340" cy="85" r="2.5" fill="#fff"/><circle cx="95" cy="75" r="2" fill="#fff"/>
+    <path d="M0 165 Q200 145 400 165 L400 220 L0 220 Z" fill="#f1f5f9"/>
+    <g transform="translate(115,68)">
+      <rect x="16" y="46" width="38" height="54" rx="14" fill="#64748b"/>
+      <circle cx="35" cy="30" r="18" fill="#94a3b8"/>
+      <path d="M22 48 Q35 56 48 48" stroke="#dc2626" stroke-width="6" fill="none"/>
+      <polygon points="35,2 0,24 70,24" fill="#d97706" stroke="#92400e" stroke-width="2"/>
+    </g>
+    <g transform="translate(215,68)">
+      <rect x="16" y="46" width="38" height="54" rx="14" fill="#64748b"/>
+      <circle cx="35" cy="30" r="18" fill="#94a3b8"/>
+      <path d="M22 48 Q35 56 48 48" stroke="#dc2626" stroke-width="6" fill="none"/>
+      <polygon points="35,2 0,24 70,24" fill="#d97706" stroke="#92400e" stroke-width="2"/>
+    </g>
+  `),
+  "s-02": realisticScene("s02", "#bae6fd", "#fef9c3", `
+    <!-- 桃太郎：清流を流れる大きな桃と山々 -->
+    <polygon points="90,135 160,55 230,135" fill="#15803d" opacity="0.6"/>
+    <polygon points="210,135 290,48 370,135" fill="#166534" opacity="0.75"/>
+    <path d="M0 135 Q200 120 400 135 L400 220 L0 220 Z" fill="url(#water_s02)"/>
+    <path d="M200 62 C152 62 132 118 200 165 C268 118 248 62 200 62 Z" fill="#fda4af" stroke="#e11d48" stroke-width="3"/>
+    <path d="M200 62 Q184 112 200 165" stroke="#e11d48" stroke-width="2.5" fill="none"/>
+  `),
+  "s-03": realisticScene("s03", "#fef3c7", "#fde68a", `
+    <!-- おむすびころりん：竹林と海苔付きおむすび -->
+    <rect x="0" y="155" width="400" height="65" fill="#78350f"/>
+    <ellipse cx="200" cy="175" rx="75" ry="18" fill="#451a03" opacity="0.5"/>
+    <polygon points="200,48 130,162 270,162" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/>
+    <rect x="174" y="114" width="52" height="48" rx="5" fill="#1e293b"/>
+    <circle cx="95" cy="145" r="14" fill="#94a3b8"/><circle cx="305" cy="145" r="14" fill="#94a3b8"/>
+  `),
+  "s-04": realisticScene("s04", "#fefce8", "#fed7aa", `
+    <!-- わらしべ長者：黄金色の稲穂と夕陽 -->
+    <circle cx="290" cy="65" r="55" fill="url(#sun_s04)"/>
+    <path d="M0 160 Q200 145 400 160 L400 220 L0 220 Z" fill="#ca8a04"/>
+    <path d="M90 185 Q125 95 165 45" stroke="#eab308" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <ellipse cx="155" cy="58" rx="6" ry="13" transform="rotate(35 155 58)" fill="#facc15"/>
+    <ellipse cx="142" cy="76" rx="6" ry="13" transform="rotate(35 142 76)" fill="#facc15"/>
+    <circle cx="275" cy="125" r="34" fill="#f97316"/>
+    <path d="M275 91 Q290 74 308 84 Q290 98 275 91 Z" fill="#16a34a"/>
+  `),
+  "s-05": realisticScene("s05", "#1e1b4b", "#4c1d95", `
+    <!-- 鶴の恩返し：満月の夜空を舞う白い鶴 -->
+    <circle cx="285" cy="65" r="38" fill="#fef08a" opacity="0.9"/>
+    <path d="M85 135 Q155 68 255 98 Q185 128 85 135 Z" fill="#ffffff"/>
+    <path d="M135 105 Q175 45 215 88" fill="#f8fafc"/>
+    <polygon points="255,98 288,92 258,106" fill="#f97316"/>
+    <circle cx="242" cy="95" r="3" fill="#dc2626"/>
+  `),
+  "s-06": realisticScene("s06", "#0369a1", "#38bdf8", `
+    <!-- 浦島太郎：青い海原と亀・玉手箱 -->
+    <circle cx="80" cy="50" r="50" fill="url(#sun_s06)"/>
+    <path d="M0 125 Q100 110 200 125 T400 125 L400 220 L0 220 Z" fill="url(#water_s06)"/>
+    <ellipse cx="200" cy="118" rx="52" ry="24" fill="#15803d"/>
+    <circle cx="258" cy="108" r="14" fill="#166534"/>
+    <rect x="176" y="78" width="48" height="28" rx="4" fill="#d97706" stroke="#78350f" stroke-width="2.5"/>
+    <line x1="176" y1="92" x2="224" y2="92" stroke="#fef08a" stroke-width="3"/>
+  `),
+  "s-07": realisticScene("s07", "#e0e7ff", "#f8fafc", `
+    <!-- 一休さんのとんち話：太鼓橋と立て札 -->
+    <path d="M0 155 Q200 145 400 155 L400 220 L0 220 Z" fill="url(#water_s07)"/>
+    <path d="M55 162 Q200 92 345 162" stroke="#78350f" stroke-width="16" fill="none"/>
+    <rect x="168" y="42" width="64" height="75" rx="4" fill="#fff" stroke="#334155" stroke-width="3"/>
+    <line x1="200" y1="117" x2="200" y2="155" stroke="#334155" stroke-width="5"/>
+  `),
+  "s-08": realisticScene("s08", "#0284c7", "#bae6fd", `
+    <!-- 因幡の白うさぎ：青い波と白うさぎ -->
+    <path d="M0 135 Q100 118 200 135 T400 135 L400 220 L0 220 Z" fill="url(#water_s08)"/>
+    <ellipse cx="200" cy="118" rx="32" ry="26" fill="#ffffff"/>
+    <ellipse cx="188" cy="76" rx="7" ry="25" fill="#ffffff"/>
+    <ellipse cx="212" cy="76" rx="7" ry="25" fill="#ffffff"/>
+    <circle cx="192" cy="110" r="3" fill="#ef4444"/><circle cx="208" cy="110" r="3" fill="#ef4444"/>
+  `),
+  "s-09": realisticScene("s09", "#fef3c7", "#fde68a", `
+    <!-- ぶんぶく茶釜：囲炉裏と茶釜 -->
+    <rect x="0" y="155" width="400" height="65" fill="#451a03"/>
+    <ellipse cx="200" cy="122" rx="55" ry="44" fill="#334155"/>
+    <rect x="172" y="72" width="56" height="12" rx="4" fill="#475569"/>
+    <path d="M148 102 Q122 115 140 138" stroke="#92400e" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <circle cx="246" cy="108" r="18" fill="#b45309"/>
+  `),
+  "s-10": realisticScene("s10", "#bae6fd", "#dcfce7", `
+    <!-- 三年寝太郎：大岩と豊かな清流・田園 -->
+    <path d="M0 145 Q200 130 400 145 L400 220 L0 220 Z" fill="#16a34a"/>
+    <ellipse cx="165" cy="132" rx="68" ry="42" fill="#475569"/>
+    <path d="M235 142 Q305 145 365 195" stroke="#0ea5e9" stroke-width="16" fill="none" stroke-linecap="round"/>
+  `),
 
-  // ニュース10種
-  "n-01": artBox("#f0fdf4", `<rect x="85" y="25" width="66" height="125" rx="10" fill="#1e293b"/><rect x="92" y="36" width="52" height="100" fill="#fff"/><circle cx="118" cy="84" r="16" fill="#22c55e"/><path d="M175 65 Q195 85 175 105 M190 55 Q218 85 190 115" stroke="#0284c7" stroke-width="4" fill="none"/>`),
-  "n-02": artBox("#e0f2fe", `<polygon points="235,28 165,125 305,125" fill="#1d4ed8"/><polygon points="235,28 212,60 235,55 258,60" fill="#fff"/><rect x="0" y="125" width="320" height="55" fill="#334155"/><path d="M15 122 L195 122 Q235 122 252 106 Q220 92 180 92 L15 92 Z" fill="#fff" stroke="#0f172a" stroke-width="2"/><path d="M15 110 L242 110" stroke="#0284c7" stroke-width="5"/>`),
-  "n-03": artBox("#fff7ed", `<path d="M85 88 Q160 165 235 88 Z" fill="#1e293b"/><ellipse cx="160" cy="88" rx="75" ry="16" fill="#ea580c"/><circle cx="140" cy="86" r="8" fill="#16a34a"/><circle cx="175" cy="88" r="10" fill="#fde047"/>`),
-  "n-04": artBox("#fdf2f8", `<path d="M140 180 L150 95 L175 95 L185 180 Z" fill="#451a03"/><circle cx="120" cy="75" r="46" fill="#fbcfe8"/><circle cx="165" cy="60" r="54" fill="#f9a8d4"/><circle cx="215" cy="82" r="42" fill="#fbcfe8"/>`),
-  "n-05": artBox("#eff6ff", `<rect x="65" y="45" width="190" height="105" rx="6" fill="#fff" stroke="#334155" stroke-width="3"/><rect x="65" y="45" width="190" height="24" fill="#f97316"/><rect x="65" y="69" width="190" height="8" fill="#16a34a"/><rect x="135" y="95" width="50" height="55" fill="#bae6fd"/>`),
-  "n-06": artBox("#fefce8", `<polygon points="160,32 65,92 255,92" fill="#334155"/><rect x="85" y="92" width="150" height="68" fill="#fef3c7" stroke="#78350f" stroke-width="2"/><rect x="140" y="112" width="40" height="48" fill="#92400e"/>`),
-  "n-07": artBox("#f1f5f9", `<rect x="105" y="45" width="110" height="85" rx="18" fill="#38bdf8"/><circle cx="138" cy="82" r="9" fill="#fff"/><circle cx="182" cy="82" r="9" fill="#fff"/><path d="M142 106 Q160 118 178 106" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><line x1="160" y1="22" x2="160" y2="45" stroke="#0284c7" stroke-width="4"/><circle cx="160" cy="18" r="7" fill="#f59e0b"/>`),
-  "n-08": artBox("#fef2f2", `<rect x="115" y="42" width="90" height="105" rx="18" fill="#ef4444"/><rect x="132" y="75" width="56" height="45" rx="6" fill="#dc2626"/><path d="M160 85 L160 109 M148 97 L172 97" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`),
-  "n-09": artBox("#fdf4ff", `<rect x="80" y="38" width="78" height="104" rx="4" fill="#fff" stroke="#a855f7" stroke-width="3"/><rect x="162" y="38" width="78" height="104" rx="4" fill="#fff" stroke="#a855f7" stroke-width="3"/><circle cx="118" cy="85" r="16" fill="#f472b6"/><polygon points="200,68 184,102 216,102" fill="#38bdf8"/>`),
-  "n-10": artBox("#1e3a8a", `<rect x="55" y="55" width="50" height="95" fill="#3b82f6"/><rect x="115" y="35" width="55" height="115" fill="#60a5fa"/><rect x="180" y="48" width="55" height="102" fill="#93c5fd"/><path d="M40 130 L120 95 L185 105 L270 45" stroke="#facc15" stroke-width="5" fill="none" stroke-linecap="round"/>`),
+  // 3. ニュース10種（報道写真風リアルビジュアル）
+  "n-01": realisticScene("n01", "#f0fdf4", "#dcfce7", `
+    <!-- キャッシュレス決済：スマホタッチと決済端末 -->
+    <rect x="105" y="28" width="84" height="162" rx="14" fill="#0f172a"/>
+    <rect x="113" y="42" width="68" height="134" rx="4" fill="#ffffff"/>
+    <circle cx="147" cy="106" r="22" fill="#22c55e"/>
+    <path d="M137 106 L144 114 L158 98" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M215 80 Q242 106 215 132 M232 68 Q268 106 232 144" stroke="#0284c7" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <rect x="275" y="76" width="52" height="60" rx="8" fill="#0284c7"/>
+    <text x="301" y="114" font-size="22" font-weight="bold" fill="#fff" text-anchor="middle">¥</text>
+  `),
+  "n-02": realisticScene("n02", "#0284c7", "#e0f2fe", `
+    <!-- 新幹線と雪化粧の富士山 -->
+    <polygon points="295,32 205,152 385,152" fill="#1e3a8a"/>
+    <polygon points="295,32 265,72 295,65 325,72" fill="#ffffff"/>
+    <rect x="0" y="152" width="400" height="68" fill="#334155"/>
+    <path d="M15 148 L245 148 Q295 148 315 128 Q275 110 225 110 L15 110 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <path d="M15 133 L302 133" stroke="#0284c7" stroke-width="6"/>
+    <rect x="45" y="117" width="24" height="10" rx="2" fill="#38bdf8"/><rect x="85" y="117" width="24" height="10" rx="2" fill="#38bdf8"/><rect x="125" y="117" width="24" height="10" rx="2" fill="#38bdf8"/>
+  `),
+  "n-03": realisticScene("n03", "#fef3c7", "#fed7aa", `
+    <!-- 和食と発酵食品（お椀の味噌汁と納豆） -->
+    <rect x="0" y="150" width="400" height="70" fill="#78350f"/>
+    <path d="M105 102 Q200 195 295 102 Z" fill="#1e293b"/>
+    <ellipse cx="200" cy="102" rx="95" ry="20" fill="#d97706"/>
+    <circle cx="172" cy="100" r="10" fill="#16a34a"/><circle cx="222" cy="102" r="12" fill="#fef08a"/>
+    <line x1="90" y1="62" x2="310" y2="50" stroke="#451a03" stroke-width="5" stroke-linecap="round"/>
+    <line x1="90" y1="72" x2="310" y2="62" stroke="#451a03" stroke-width="5" stroke-linecap="round"/>
+  `),
+  "n-04": realisticScene("n04", "#bae6fd", "#fdf2f8", `
+    <!-- 春の満開の桜と青空 -->
+    <path d="M175 220 L188 115 L218 115 L230 220 Z" fill="#451a03"/>
+    <circle cx="145" cy="92" r="58" fill="#fbcfe8"/><circle cx="205" cy="72" r="68" fill="#f9a8d4"/><circle cx="268" cy="98" r="52" fill="#fbcfe8"/>
+    <circle cx="180" cy="108" r="45" fill="#f472b6" opacity="0.45"/>
+    <path d="M0 190 Q200 175 400 190 L400 220 L0 220 Z" fill="#4ade80"/>
+  `),
+  "n-05": realisticScene("n05", "#1e293b", "#475569", `
+    <!-- 夜の街に明るく灯る日本のコンビニ -->
+    <rect x="70" y="48" width="260" height="142" rx="6" fill="#ffffff"/>
+    <rect x="70" y="48" width="260" height="30" fill="#f97316"/>
+    <rect x="70" y="78" width="260" height="10" fill="#16a34a"/>
+    <rect x="165" y="112" width="70" height="78" fill="#bae6fd"/>
+    <rect x="92" y="112" width="55" height="52" fill="#fef08a" opacity="0.8"/>
+    <rect x="253" y="112" width="55" height="52" fill="#fef08a" opacity="0.8"/>
+    <rect x="0" y="190" width="400" height="30" fill="#0f172a"/>
+  `),
+  "n-06": realisticScene("n06", "#fed7aa", "#fef3c7", `
+    <!-- 地方の古民家宿と日本庭園 -->
+    <polygon points="200,34 75,112 325,112" fill="#1e293b"/>
+    <rect x="102" y="112" width="196" height="86" fill="#fef3c7" stroke="#78350f" stroke-width="3"/>
+    <rect x="172" y="135" width="56" height="63" fill="#92400e"/>
+    <rect x="118" y="135" width="38" height="38" fill="#fde047" opacity="0.7"/>
+    <rect x="244" y="135" width="38" height="38" fill="#fde047" opacity="0.7"/>
+    <rect x="0" y="198" width="400" height="22" fill="#15803d"/>
+  `),
+  "n-07": realisticScene("n07", "#f1f5f9", "#cbd5e1", `
+    <!-- 見守りロボットと温かなリビング -->
+    <rect x="135" y="55" width="130" height="105" rx="24" fill="#0284c7"/>
+    <rect x="150" y="72" width="100" height="65" rx="14" fill="#0f172a"/>
+    <circle cx="178" cy="100" r="10" fill="#38bdf8"/><circle cx="222" cy="100" r="10" fill="#38bdf8"/>
+    <path d="M184 120 Q200 132 216 120" stroke="#38bdf8" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <line x1="200" y1="25" x2="200" y2="55" stroke="#475569" stroke-width="5"/>
+    <circle cx="200" cy="20" r="9" fill="#f59e0b"/>
+  `),
+  "n-08": realisticScene("n08", "#fee2e2", "#fef2f2", `
+    <!-- 非常用持ち出し防災リュック -->
+    <rect x="142" y="45" width="116" height="138" rx="24" fill="#dc2626"/>
+    <rect x="164" y="92" width="72" height="58" rx="8" fill="#b91c1c"/>
+    <path d="M200 104 L200 136 M184 120 L216 120" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+  `),
+  "n-09": realisticScene("n09", "#fae8ff", "#eff6ff", `
+    <!-- 世界で人気の日本の漫画・アニメーション -->
+    <rect x="95" y="42" width="100" height="136" rx="4" fill="#ffffff" stroke="#7c3aed" stroke-width="3"/>
+    <rect x="205" y="42" width="100" height="136" rx="4" fill="#ffffff" stroke="#7c3aed" stroke-width="3"/>
+    <circle cx="145" cy="98" r="22" fill="#f472b6"/>
+    <polygon points="255,75 232,122 278,122" fill="#0284c7"/>
+  `),
+  "n-10": realisticScene("n10", "#0f172a", "#1e3a8a", `
+    <!-- 都心のオフィスビル群と成長グラフ -->
+    <rect x="65" y="65" width="62" height="125" fill="#1d4ed8"/><rect x="142" y="40" width="68" height="150" fill="#2563eb"/><rect x="225" y="55" width="68" height="135" fill="#3b82f6"/>
+    <path d="M45 162 L145 118 L225 130 L345 52" stroke="#facc15" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <polygon points="345,52 325,54 340,70" fill="#facc15"/>
+  `),
 
-  // ビジネス10種
-  "b-01": artBox("#eff6ff", `<circle cx="110" cy="65" r="22" fill="#1e293b"/><path d="M75 150 L145 150 L132 95 L88 95 Z" fill="#1e3a8a"/><polygon points="110,95 104,125 110,135 116,125" fill="#dc2626"/><rect x="185" y="55" width="75" height="90" rx="6" fill="#fff" stroke="#2563eb" stroke-width="2"/>`),
-  "b-02": artBox("#fefce8", `<circle cx="160" cy="70" r="26" fill="#f59e0b"/><path d="M110 150 Q160 105 210 150 Z" fill="#d97706"/><text x="160" y="76" font-size="16" font-weight="bold" fill="#fff" text-anchor="middle">敬語</text>`),
-  "b-03": artBox("#f0f9ff", `<rect x="70" y="45" width="180" height="100" rx="8" fill="#fff" stroke="#0284c7" stroke-width="3"/><path d="M70 50 L160 105 L250 50" stroke="#0284c7" stroke-width="3" fill="none"/>`),
-  "b-04": artBox("#fffbeb", `<circle cx="160" cy="85" r="45" fill="#facc15"/><path d="M0 135 L320 135 L320 180 L0 180 Z" fill="#f59e0b"/>`),
-  "b-05": artBox("#f8fafc", `<rect x="55" y="45" width="100" height="60" rx="6" fill="#fff" stroke="#334155" stroke-width="2.5"/><rect x="70" y="60" width="40" height="7" fill="#0284c7"/><rect x="165" y="75" width="100" height="60" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>`),
-  "b-06": artBox("#ecfdf5", `<path d="M105 115 C105 75 215 75 215 115 L225 135 L95 135 Z" fill="#10b981"/><circle cx="160" cy="75" r="22" fill="#059669"/>`),
-  "b-07": artBox("#eff6ff", `<circle cx="85" cy="90" r="26" fill="#3b82f6"/><circle cx="160" cy="90" r="26" fill="#2563eb"/><circle cx="235" cy="90" r="26" fill="#1d4ed8"/><text x="85" y="95" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">報告</text><text x="160" y="95" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">連絡</text><text x="235" y="95" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">相談</text>`),
-  "b-08": artBox("#f5f3ff", `<rect x="95" y="25" width="130" height="135" rx="4" fill="#fff" stroke="#6d28d9" stroke-width="2.5"/><rect x="175" y="40" width="32" height="38" fill="#ddd6fe"/><line x1="110" y1="50" x2="160" y2="50" stroke="#475569" stroke-width="3"/><line x1="110" y1="95" x2="205" y2="95" stroke="#94a3b8" stroke-width="3"/><line x1="110" y1="115" x2="205" y2="115" stroke="#94a3b8" stroke-width="3"/>`),
-  "b-09": artBox("#fff7ed", `<rect x="65" y="95" width="190" height="55" rx="6" fill="#9a3412"/><circle cx="110" cy="65" r="18" fill="#fed7aa"/><circle cx="210" cy="65" r="18" fill="#fed7aa"/>`),
-  "b-10": artBox("#0f172a", `<rect x="70" y="105" width="28" height="45" fill="#38bdf8"/><rect x="115" y="80" width="28" height="70" fill="#0ea5e9"/><rect x="160" y="55" width="28" height="95" fill="#f59e0b"/><rect x="205" y="35" width="28" height="115" fill="#22c55e"/>`),
+  // 4. ビジネス10種
+  "b-01": realisticScene("b01", "#eff6ff", "#dbeafe", `
+    <circle cx="140" cy="75" r="26" fill="#1e293b"/><path d="M98 180 L182 180 L166 112 L114 112 Z" fill="#1e3a8a"/>
+    <polygon points="140,112 133,148 140,160 147,148" fill="#dc2626"/>
+    <rect x="225" y="62" width="95" height="115" rx="6" fill="#fff" stroke="#2563eb" stroke-width="2.5"/>
+    <line x1="242" y1="88" x2="302" y2="88" stroke="#64748b" stroke-width="4"/><line x1="242" y1="112" x2="302" y2="112" stroke="#94a3b8" stroke-width="3"/>
+  `),
+  "b-02": realisticScene("b02", "#fefce8", "#fef3c7", `
+    <circle cx="200" cy="85" r="32" fill="#d97706"/><path d="M135 185 Q200 128 265 185 Z" fill="#b45309"/>
+    <text x="200" y="92" font-size="18" font-weight="bold" fill="#fff" text-anchor="middle">敬語</text>
+  `),
+  "b-03": realisticScene("b03", "#e0f2fe", "#f0f9ff", `
+    <rect x="90" y="52" width="220" height="120" rx="8" fill="#fff" stroke="#0284c7" stroke-width="3.5"/>
+    <path d="M90 58 L200 125 L310 58" stroke="#0284c7" stroke-width="3.5" fill="none"/>
+  `),
+  "b-04": realisticScene("b04", "#fffbeb", "#fde68a", `
+    <circle cx="200" cy="105" r="55" fill="#facc15"/><rect x="0" y="165" width="400" height="55" fill="#f59e0b"/>
+  `),
+  "b-05": realisticScene("b05", "#f8fafc", "#e2e8f0", `
+    <rect x="70" y="52" width="125" height="75" rx="6" fill="#fff" stroke="#334155" stroke-width="2.5"/><rect x="88" y="70" width="50" height="8" fill="#0284c7"/>
+    <rect x="205" y="92" width="125" height="75" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+  `),
+  "b-06": realisticScene("b06", "#ecfdf5", "#d1fae5", `
+    <path d="M130 142 C130 92 270 92 270 142 L282 168 L118 168 Z" fill="#10b981"/><circle cx="200" cy="92" r="26" fill="#059669"/>
+  `),
+  "b-07": realisticScene("b07", "#eff6ff", "#dbeafe", `
+    <circle cx="105" cy="110" r="34" fill="#3b82f6"/><circle cx="200" cy="110" r="34" fill="#2563eb"/><circle cx="295" cy="110" r="34" fill="#1d4ed8"/>
+    <text x="105" y="116" font-size="16" font-weight="bold" fill="#fff" text-anchor="middle">報告</text>
+    <text x="200" y="116" font-size="16" font-weight="bold" fill="#fff" text-anchor="middle">連絡</text>
+    <text x="295" y="116" font-size="16" font-weight="bold" fill="#fff" text-anchor="middle">相談</text>
+  `),
+  "b-08": realisticScene("b08", "#f5f3ff", "#ede9fe", `
+    <rect x="120" y="28" width="160" height="168" rx="4" fill="#fff" stroke="#6d28d9" stroke-width="3"/>
+    <rect x="218" y="46" width="40" height="48" fill="#ddd6fe"/>
+    <line x1="138" y1="60" x2="200" y2="60" stroke="#475569" stroke-width="4"/><line x1="138" y1="115" x2="258" y2="115" stroke="#94a3b8" stroke-width="3"/><line x1="138" y1="140" x2="258" y2="140" stroke="#94a3b8" stroke-width="3"/>
+  `),
+  "b-09": realisticScene("b09", "#fff7ed", "#ffedd5", `
+    <rect x="80" y="118" width="240" height="68" rx="6" fill="#9a3412"/><circle cx="135" cy="80" r="22" fill="#fed7aa"/><circle cx="265" cy="80" r="22" fill="#fed7aa"/>
+  `),
+  "b-10": realisticScene("b10", "#0f172a", "#1e293b", `
+    <rect x="85" y="130" width="36" height="55" fill="#38bdf8"/><rect x="142" y="98" width="36" height="87" fill="#0ea5e9"/><rect x="199" y="68" width="36" height="117" fill="#f59e0b"/><rect x="256" y="42" width="36" height="143" fill="#22c55e"/>
+  `),
 
-  // 生活文化10種
-  "l-01": artBox("#fef2f2", `<rect x="95" y="35" width="130" height="110" rx="10" fill="#fff" stroke="#ef4444" stroke-width="3"/><path d="M160 62 L160 118 M132 90 L188 90" stroke="#ef4444" stroke-width="12" stroke-linecap="round"/>`),
-  "l-02": artBox("#ccfbf1", `<ellipse cx="160" cy="122" rx="110" ry="32" fill="#14b8a6" stroke="#0f766e" stroke-width="4"/><path d="M125 88 Q115 65 127 45 M160 84 Q150 60 162 40 M195 88 Q185 65 197 45" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`),
-  "l-03": artBox("#fff1f2", `<rect x="125" y="32" width="70" height="110" rx="30" fill="#ef4444" stroke="#991b1b" stroke-width="3"/><line x1="125" y1="65" x2="195" y2="65" stroke="#991b1b" stroke-width="2"/><line x1="125" y1="105" x2="195" y2="105" stroke="#991b1b" stroke-width="2"/>`),
-  "l-04": artBox("#f0fdf4", `<rect x="75" y="55" width="48" height="85" rx="6" fill="#22c55e"/><rect x="136" y="55" width="48" height="85" rx="6" fill="#3b82f6"/><rect x="197" y="55" width="48" height="85" rx="6" fill="#f59e0b"/>`),
-  "l-05": artBox("#eff6ff", `<rect x="85" y="45" width="150" height="92" rx="10" fill="#10b981"/><rect x="102" y="62" width="45" height="28" rx="4" fill="#fef08a"/><text x="195" y="120" font-size="18" font-weight="bold" fill="#fff">IC</text>`),
-  "l-06": artBox("#fef2f2", `<rect x="70" y="38" width="180" height="14" rx="3" fill="#dc2626"/><rect x="85" y="64" width="150" height="10" fill="#dc2626"/><rect x="102" y="52" width="14" height="105" fill="#b91c1c"/><rect x="204" y="52" width="14" height="105" fill="#b91c1c"/>`),
-  "l-07": artBox("#fefce8", `<path d="M95 95 Q160 155 225 95 Z" fill="#fff" stroke="#94a3b8" stroke-width="3"/><line x1="75" y1="55" x2="245" y2="45" stroke="#78350f" stroke-width="5" stroke-linecap="round"/><line x1="75" y1="65" x2="245" y2="57" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>`),
-  "l-08": artBox("#f5f3ff", `<line x1="160" y1="155" x2="160" y2="35" stroke="#16a34a" stroke-width="6"/><rect x="115" y="55" width="24" height="42" fill="#f472b6"/><rect x="180" y="75" width="24" height="42" fill="#38bdf8"/><rect x="120" y="105" width="24" height="38" fill="#facc15"/>`),
-  "l-09": artBox("#fff7ed", `<rect x="100" y="58" width="120" height="88" rx="6" fill="#fed7aa" stroke="#ea580c" stroke-width="3"/><line x1="160" y1="58" x2="160" y2="146" stroke="#dc2626" stroke-width="8"/><line x1="100" y1="102" x2="220" y2="102" stroke="#dc2626" stroke-width="8"/>`),
-  "l-10": artBox("#f0fdf4", `<circle cx="160" cy="95" r="45" fill="#16a34a"/><ellipse cx="160" cy="95" rx="34" ry="26" fill="#86efac"/><path d="M120 45 L200 45" stroke="#78350f" stroke-width="6"/>`)
+  // 5. 生活文化10種
+  "l-01": realisticScene("l01", "#fef2f2", "#fee2e2", `
+    <rect x="120" y="40" width="160" height="140" rx="14" fill="#fff" stroke="#ef4444" stroke-width="4"/>
+    <path d="M200 75 L200 145 M165 110 L235 110" stroke="#ef4444" stroke-width="16" stroke-linecap="round"/>
+  `),
+  "l-02": realisticScene("l02", "#ccfbf1", "#99f6e4", `
+    <ellipse cx="200" cy="152" rx="135" ry="38" fill="#14b8a6" stroke="#0f766e" stroke-width="5"/>
+    <path d="M155 108 Q140 80 158 55 M200 102 Q185 72 202 48 M245 108 Q230 80 248 55" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+  `),
+  "l-03": realisticScene("l03", "#fff1f2", "#ffe4e6", `
+    <rect x="155" y="38" width="90" height="140" rx="38" fill="#ef4444" stroke="#991b1b" stroke-width="3"/>
+    <line x1="155" y1="80" x2="245" y2="80" stroke="#991b1b" stroke-width="2.5"/><line x1="155" y1="132" x2="245" y2="132" stroke="#991b1b" stroke-width="2.5"/>
+  `),
+  "l-04": realisticScene("l04", "#f0fdf4", "#dcfce7", `
+    <rect x="92" y="68" width="60" height="108" rx="8" fill="#22c55e"/><rect x="170" y="68" width="60" height="108" rx="8" fill="#3b82f6"/><rect x="248" y="68" width="60" height="108" rx="8" fill="#f59e0b"/>
+  `),
+  "l-05": realisticScene("l05", "#eff6ff", "#dbeafe", `
+    <rect x="105" y="55" width="190" height="114" rx="12" fill="#10b981"/><rect x="128" y="76" width="56" height="34" rx="5" fill="#fef08a"/>
+    <text x="245" y="148" font-size="22" font-weight="bold" fill="#fff">IC</text>
+  `),
+  "l-06": realisticScene("l06", "#fef2f2", "#fee2e2", `
+    <rect x="85" y="45" width="230" height="18" rx="4" fill="#dc2626"/><rect x="105" y="78" width="190" height="12" fill="#dc2626"/>
+    <rect x="128" y="63" width="18" height="132" fill="#b91c1c"/><rect x="254" y="63" width="18" height="132" fill="#b91c1c"/>
+  `),
+  "l-07": realisticScene("l07", "#fefce8", "#fef9c3", `
+    <path d="M118 118 Q200 192 282 118 Z" fill="#fff" stroke="#94a3b8" stroke-width="3"/>
+    <line x1="92" y1="68" x2="308" y2="56" stroke="#78350f" stroke-width="6" stroke-linecap="round"/><line x1="92" y1="80" x2="308" y2="70" stroke="#78350f" stroke-width="6" stroke-linecap="round"/>
+  `),
+  "l-08": realisticScene("l08", "#f5f3ff", "#ede9fe", `
+    <line x1="200" y1="195" x2="200" y2="42" stroke="#16a34a" stroke-width="7"/>
+    <rect x="142" y="68" width="30" height="52" fill="#f472b6"/><rect x="225" y="92" width="30" height="52" fill="#38bdf8"/><rect x="150" y="130" width="30" height="48" fill="#facc15"/>
+  `),
+  "l-09": realisticScene("l09", "#fff7ed", "#ffedd5", `
+    <rect x="125" y="72" width="150" height="110" rx="8" fill="#fed7aa" stroke="#ea580c" stroke-width="3.5"/>
+    <line x1="200" y1="72" x2="200" y2="182" stroke="#dc2626" stroke-width="10"/><line x1="125" y1="127" x2="275" y2="127" stroke="#dc2626" stroke-width="10"/>
+  `),
+  "l-10": realisticScene("l10", "#f0fdf4", "#dcfce7", `
+    <circle cx="200" cy="118" r="56" fill="#16a34a"/><ellipse cx="200" cy="118" rx="42" ry="32" fill="#86efac"/>
+    <path d="M150 56 L250 56" stroke="#78350f" stroke-width="7"/>
+  `)
 };
 
 function makeItem(id, cat, lvl, lvlEn, date, tJa, tRuby, tEn, sumJa, sumEn, bodyRuby, bodyEn, vocabList, discRuby, discEn, guideJa, guideEn) {
@@ -74,7 +406,7 @@ function makeItem(id, cat, lvl, lvlEn, date, tJa, tRuby, tEn, sumJa, sumEn, body
     level: lvl,
     levelEn: lvlEn,
     date,
-    illustrationSvg: THEME_ARTS[id] || THEME_ARTS["g-01"],
+    illustrationSvg: REALISTIC_SCENES[id] || REALISTIC_SCENES["g-01"],
     titleJa: tJa,
     titleRuby: tRuby,
     titleEn: tEn,
@@ -90,9 +422,7 @@ function makeItem(id, cat, lvl, lvlEn, date, tJa, tRuby, tEn, sumJa, sumEn, body
 }
 
 const KOTOHOGI_MATERIALS = [
-  // =========================================================================
   // 1. 文法テキスト（10記事）
-  // =========================================================================
   makeItem("g-01", "grammar", "初級", "Beginner", "Unit 01",
     "「〜は 〜です」を使って自己紹介をしよう",
     "「〜は 〜です」を<ruby>使<rt>つか</rt></ruby>って<ruby>自己紹介<rt>じこしょうかい</rt></ruby>をしよう",
@@ -234,9 +564,7 @@ const KOTOHOGI_MATERIALS = [
     "Explain the meaning behind the classic greeting 'Okagesama de genki desu'."
   ),
 
-  // =========================================================================
   // 2. 日本の昔話（10記事）
-  // =========================================================================
   makeItem("s-01", "story", "初級", "Beginner", "昔話 01",
     "かさこじぞう（見返りを求めない思いやり）",
     "かさこじぞう（<ruby>見返<rt>みかえ</rt></ruby>りを<ruby>求<rt>もと</rt></ruby>めない<ruby>思<rt>おも</rt></ruby>いやり）",
@@ -271,7 +599,7 @@ const KOTOHOGI_MATERIALS = [
     "The Rolling Rice Ball (Honesty vs. Greed)",
     "穴に落ちたおむすびをきっかけにネズミたちと歌って踊る愉快な昔話。",
     "A kind old man sings and dances with mice after dropping his rice ball down a hole.",
-    "<ruby>優<rt>やさ</rt></ruby>しいおじいさんが<ruby>山<rt>やま</rt></ruby>でおむすびを<ruby>落<rt>お</rt></ruby>として<ruby>穴<rt>あな</rt></ruby>に<ruby>転<rt>ころ</rt></ruby>がり<ruby>込<rt>こ</rt></ruby>むと、<ruby>中<rt>なか</rt></ruby>からネズミたちの<ruby>楽<rt>たの</rt></ruby>しい<ruby>歌声<rt>うたごえ</rt></ruby>が<ruby>聞<rt>き</rt></ruby>こえてきました。おじいさんが<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>歌<rt>うた</rt></ruby>って<ruby>踊<rt>おど</rt></ruby>ると、ネズミたちはお<ruby>礼<rt>れい</rt></ruby>に<ruby>小判<rt>こばん</rt></ruby>をくれました。しかし、それを<ruby>真似<rt>まね</rt></ruby>した<ruby>欲張<rt>よくば</rt></ruby>りな<ruby>隣人<rt>りんじん</rt></ruby>は<ruby>失敗<rt>しっぱい</rt></ruby>してしまいます。",
+    "<ruby>優<rt>やさ</rt></ruby>しいおじいさんが<ruby>山<rt>やま</rt></ruby>でおむすびを<ruby>落<rt>お</rt></ruby>として<ruby>穴<rt>あな</rt></ruby>に<ruby>転<rt>ころ</rt></ruby>がり<ruby>込<rt>こ</rt></ruby>むと、<ruby>中<rt>なか</rt></ruby>からネズミたちの<ruby>楽<rt>たの</rt></ruby>しい<ruby>歌声<rt>うたごえ</rt></ruby>が<ruby>聞<rt>き</rt></ruby>こえてきました。おじいさんが<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>歌<rt>うた</rt></ruby>って<ruby>踊<rt>おど</rt></ruby>ると、ネズミたちはお<ruby>礼<rt>れ</rt></ruby>に<ruby>小判<rt>こばん</rt></ruby>をくれました。しかし、それを<ruby>真似<rt>まね</rt></ruby>した<ruby>欲張<rt>よくば</rt></ruby>りな<ruby>隣人<rt>りんじん</rt></ruby>は<ruby>失敗<rt>しっぱい</rt></ruby>してしまいます。",
     "When a kind old man dropped his rice ball down a hole, he sang and danced with cheerful mice and received gold coins, while a greedy neighbor failed.",
     [{ word: "転がる（ころがる）", meaning: "To roll" }, { word: "欲張り（よくばり）", meaning: "Greedy" }],
     ["<ruby>日本<rt>にほん</rt></ruby>のおにぎりで<ruby>好<rt>す</rt></ruby>きな<ruby>具材<rt>ぐざい</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか？"],
@@ -313,7 +641,7 @@ const KOTOHOGI_MATERIALS = [
     "Urashima Taro (The Passage of Time & The Mystery Box)",
     "亀を助けて竜宮城へ招かれた漁師と、不思議な玉手箱の物語。",
     "A fisherman saves a turtle, visits the undersea palace, and receives a mysterious box.",
-    "いじめられていた<ruby>亀<rt>かめ</rt></ruby>を<ruby>助<rt>たす</rt></ruby>けた<ruby>漁師<rt>りょうし</rt></ruby>の<ruby>浦島太郎<rt>うらしまたろう</rt></ruby>は、お<ruby>礼<rt>れい</rt></ruby>に<ruby>海<rt>うみ</rt></ruby>の<ruby>底<rt>そこ</rt></ruby>の<ruby>竜宮城<rt>りゅうぐうじょう</rt></ruby>へ<ruby>招<rt>まね</rt></ruby>かれ<ruby>夢<rt>ゆめ</rt></ruby>のような<ruby>日々<rt>ひび</rt></ruby>を<ruby>過<rt>す</rt></ruby>ごします。<ruby>故郷<rt>こきょう</rt></ruby>へ<ruby>帰<rt>かえ</rt></ruby>る<ruby>際<rt>さい</rt></ruby>、「<ruby>絶対<rt>ぜったい</rt></ruby>に<ruby>開<rt>あ</rt></ruby>けてはいけない」と<ruby>渡<rt>わた</rt></ruby>された<ruby>玉手箱<rt>たまてばこ</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けると、<ruby>白<rt>しろ</rt></ruby>い<ruby>煙<rt>けむり</rt></ruby>が<ruby>出<rt>で</rt></ruby>て<ruby>一瞬<rt>いっしゅん</rt></ruby>でおじいさんになってしまいました。",
+    "いじめられていた<ruby>亀<rt>かめ</rt></ruby>を<ruby>助<rt>たす</rt></ruby>けた<ruby>漁師<rt>りょうし</rt></ruby>の<ruby>浦島太郎<rt>うらしまたろう</rt></ruby>は、お<ruby>礼<rt>れ</rt></ruby>に<ruby>海<rt>うみ</rt></ruby>の<ruby>底<rt>そこ</rt></ruby>の<ruby>竜宮城<rt>りゅうぐうじょう</rt></ruby>へ<ruby>招<rt>まね</rt></ruby>かれ<ruby>夢<rt>ゆめ</rt></ruby>のような<ruby>日々<rt>ひび</rt></ruby>を<ruby>過<rt>す</rt></ruby>ごします。<ruby>故郷<rt>こきょう</rt></ruby>へ<ruby>帰<rt>かえ</rt></ruby>る<ruby>際<rt>さい</rt></ruby>、「<ruby>絶対<rt>ぜったい</rt></ruby>に<ruby>開<rt>あ</rt></ruby>けてはいけない」と<ruby>渡<rt>わた</rt></ruby>された<ruby>玉手箱<rt>たまてばこ</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けると、<ruby>白<rt>しろ</rt></ruby>い<ruby>煙<rt>けむり</rt></ruby>が<ruby>出<rt>で</rt></ruby>て<ruby>一瞬<rt>いっしゅん</rt></ruby>でおじいさんになってしまいました。",
     "After saving a turtle and visiting the Dragon Palace, Urashima Taro opened the forbidden jewel box at home and aged instantly.",
     [{ word: "故郷（こきょう）", meaning: "Hometown" }, { word: "一瞬（いっしゅん）", meaning: "In an instant" }],
     ["なぜ<ruby>乙姫様<rt>おとひめさま</rt></ruby>は「<ruby>開<rt>あ</rt></ruby>けてはいけない<ruby>箱<rt>はこ</rt></ruby>」を<ruby>浦島太郎<rt>うらしまたろう</rt></ruby>に<ruby>渡<rt>わた</rt></ruby>したと<ruby>思<rt>おも</rt></ruby>いますか？"],
@@ -378,9 +706,7 @@ const KOTOHOGI_MATERIALS = [
     "Based on a real historical irrigation project in Yamaguchi Prefecture."
   ),
 
-  // =========================================================================
   // 3. ニュース記事（10記事）
-  // =========================================================================
   makeItem("n-01", "news", "中級", "Intermediate", "2026/11/29 号",
     "日本のキャッシュレス決済が急拡大、現金派のシニア世代も変化",
     "<ruby>日本<rt>にほん</rt></ruby>のキャッシュレス<ruby>決済<rt>けっさい</rt></ruby>が<ruby>急拡大<rt>きゅうかくだい</rt></ruby>、<ruby>現金派<rt>げんきんは</rt></ruby>のシニア<ruby>世代<rt>せだい</rt></ruby>も<ruby>変化<rt>へんか</rt></ruby>",
@@ -443,7 +769,7 @@ const KOTOHOGI_MATERIALS = [
     "Japanese Convenience Stores Evolve Beyond Shopping",
     "24時間営業の買い物だけでなく、住民票発行や宅配便など生活インフラに進化。",
     "Konbini serve as community infrastructure with official certificates and parcel services.",
-    "<ruby>日本<rt>にほん</rt></ruby>のコンビニは24<ruby>時間営業<rt>じかんえいぎょう</rt></ruby>でお<ruby>弁当<rt>べんとう</rt></ruby>やスイーツが<ruby>買<rt>か</rt></ruby>えるだけでなく、<ruby>住民票<rt>じゅうみんひょう</rt></ruby>の<ruby>発行<rt>はっこう</rt></ruby>、<ruby>宅配便<rt>たくはいびん</rt></ruby>の<ruby>発送<rt>はっそう</rt></ruby>、<ruby>公共料金<rt>こうきょうりょうきん</rt></ruby>の<ruby>支払<rt>しはら</rt></ruby>いなど、<ruby>地域<rt>ちいき</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby>インフラとして<ruby>欠<rt>か</rt></ruby>かせない<ruby>存在<rt>そんざい</rt></ruby>になっています。",
+    "<ruby>日本<rt>にほん</rt></ruby>のコンビニはお<ruby>弁当<rt>べんとう</rt></ruby>だけでなく、<ruby>住民票<rt>じゅうみんひょう</rt></ruby>の<ruby>発行<rt>はっこう</rt></ruby>や<ruby>宅配便<rt>たくはいびん</rt></ruby>など、<ruby>地域<rt>ちいき</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby>インフラになっています。",
     "Japanese convenience stores offer bentos, official certificates, parcel shipping, and bill payments.",
     [{ word: "欠かせない（かかせない）", meaning: "Indispensable" }, { word: "宅配便（たくはいびん）", meaning: "Parcel delivery" }],
     ["<ruby>日本<rt>にほん</rt></ruby>のコンビニで<ruby>一番<rt>いちばん</rt></ruby>よく<ruby>買<rt>か</rt></ruby>う<ruby>商品<rt>しょうひん</rt></ruby>や<ruby>便利<rt>べんり</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>ったサービスは<ruby>何<rt>なん</rt></ruby>ですか？"],
@@ -457,7 +783,7 @@ const KOTOHOGI_MATERIALS = [
     "Traditional Kominka Hotels & Hot Spring Towns Attract Visitors",
     "築100年以上の古民家を改装した宿や、浴衣で歩ける温泉街での暮らし体験。",
     "Renovated 100-year-old houses and yukata-friendly hot spring towns gain popularity.",
-    "<ruby>東京<rt>とうきょう</rt></ruby>や<ruby>京都<rt>きょうと</rt></ruby>などの<ruby>大都市<rt>だいとし</rt></ruby>だけでなく、<ruby>日本<rt>にほん</rt></ruby>の<ruby>田舎<rt>いなか</rt></ruby>にある<ruby>築<rt>ちく</rt></ruby>100<ruby>年以上<rt>ねんいじょう</rt></ruby>の<ruby>古民家<rt>こみんか</rt></ruby>を<ruby>改装<rt>かいそう</rt></ruby>した<ruby>宿泊施設<rt>しゅくはくしせつ</rt></ruby>や、<ruby>浴衣<rt>ゆかた</rt></ruby>で<ruby>歩<rt>ある</rt></ruby>ける<ruby>温泉街<rt>おんせんがい</rt></ruby>に<ruby>滞在<rt>たいざい</rt></ruby>する<ruby>旅<rt>たび</rt></ruby>が<ruby>人気<rt>にんき</rt></ruby>を<ruby>集<rt>あつ</rt></ruby>めています。",
+    "<ruby>築<rt>ちく</rt></ruby>100<ruby>年以上<rt>ねんいじょう</rt></ruby>の<ruby>古民家<rt>こみんか</rt></ruby>を<ruby>改装<rt>かいそう</rt></ruby>した<ruby>宿<rt>やど</rt></ruby>や、<ruby>浴衣<rt>ゆかた</rt></ruby>で<ruby>歩<rt>ある</rt></ruby>ける<ruby>温泉街<rt>おんせんがい</rt></ruby>に<ruby>滞在<rt>たいざい</rt></ruby>する<ruby>旅<rt>たび</rt></ruby>が<ruby>人気<rt>にんき</rt></ruby>です。",
     "Staying in renovated 100-year-old traditional houses and hot spring towns is booming.",
     [{ word: "古民家（こみんか）", meaning: "Traditional old house" }, { word: "滞在する（たいざいする）", meaning: "To stay" }],
     ["<ruby>行<rt>い</rt></ruby>ってみたい<ruby>日本<rt>にほん</rt></ruby>の<ruby>温泉地<rt>おんせんち</rt></ruby>や<ruby>田舎<rt>いなか</rt></ruby>の<ruby>風景<rt>ふうけい</rt></ruby>はありますか？"],
@@ -471,7 +797,7 @@ const KOTOHOGI_MATERIALS = [
     "Care Robots and AI Technologies Expand in Japanese Healthcare",
     "少子高齢化社会を支える会話ロボットやセンサー技術と、人の温かさの融合。",
     "Companion robots and AI sensors support aging Japan alongside human warmth.",
-    "<ruby>少子高齢化<rt>しょうしこうれいか</rt></ruby>が<ruby>進<rt>すす</rt></ruby>む<ruby>日本<rt>にほん</rt></ruby>では、<ruby>高齢者<rt>こうれいしゃ</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby>をサポートする<ruby>会話<rt>かいわ</rt></ruby>ロボットや、センサーで<ruby>見守<rt>みまも</rt></ruby>りを<ruby>行<rt>おこな</rt></ruby>うAI<ruby>技術<rt>ぎじゅつ</rt></ruby>の<ruby>活用<rt>かつよう</rt></ruby>が<ruby>広<rt>ひろ</rt></ruby>がっています。",
+    "<ruby>少子高齢化<rt>しょうしこうれいか</rt></ruby>が<ruby>進<rt>すす</rt></ruby>む<ruby>日本<rt>にほん</rt></ruby>では、<ruby>高齢者<rt>こうれいしゃ</rt></ruby>をサポートする<ruby>会話<rt>かいわ</rt></ruby>ロボットやAI<ruby>技術<rt>ぎじゅつ</rt></ruby>の<ruby>活用<rt>かつよう</rt></ruby>が<ruby>広<rt>ひろ</rt></ruby>がっています。",
     "Companion robots and AI monitoring sensors support Japan's aging society.",
     [{ word: "少子高齢化（しょうしこうれいか）", meaning: "Aging population" }, { word: "見守り（みまもり）", meaning: "Safety monitoring" }],
     ["AIやロボットが<ruby>人間<rt>にんげん</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby>をサポートする<ruby>未来<rt>みらい</rt></ruby>についてどう<ruby>思<rt>おも</rt></ruby>いますか？"],
@@ -485,7 +811,7 @@ const KOTOHOGI_MATERIALS = [
     "Japan's Disaster Preparedness Wisdom & Community Drills",
     "ローリングストック法や地域の防災訓練、外国人向け多言語防災アプリの普及。",
     "Rolling-stock food storage, drills, and multilingual disaster apps protect residents.",
-    "<ruby>地震<rt>じしん</rt></ruby>や<ruby>台風<rt>たいふう</rt></ruby>が<ruby>多<rt>おお</rt></ruby>い<ruby>日本<rt>にほん</rt></ruby>では、<ruby>日頃<rt>ひごろ</rt></ruby>から<ruby>水<rt>みず</rt></ruby>や<ruby>非常食<rt>ひじょうしょく</rt></ruby>を<ruby>備蓄<rt>びちく</rt></ruby>する「ローリングストック<ruby>法<rt>ほう</rt></ruby>」や<ruby>防災訓練<rt>ぼうさいくんれん</rt></ruby>が<ruby>定着<rt>ていちゃく</rt></ruby>しています。",
+    "<ruby>地震<rt>じしん</rt></ruby>や<ruby>台風<rt>たいふう</rt></ruby>が<ruby>多<rt>おお</rt></ruby>い<ruby>日本<rt>にほん</rt></ruby>では、<ruby>非常食<rt>ひじょうしょく</rt></ruby>を<ruby>備蓄<rt>びちく</rt></ruby>する「ローリングストック<ruby>法<rt>ほう</rt></ruby>」や<ruby>防災訓練<rt>ぼうさいくんれん</rt></ruby>が<ruby>定着<rt>ていちゃく</rt></ruby>しています。",
     "Rolling-stock food storage and community evacuation drills are routine in Japan.",
     [{ word: "備蓄する（びちくする）", meaning: "To stockpile" }, { word: "避難訓練（ひなんくんれん）", meaning: "Evacuation drill" }],
     ["<ruby>日本<rt>にほん</rt></ruby>で<ruby>地震<rt>じしん</rt></ruby>を<ruby>経験<rt>けいけん</rt></ruby>したことはありますか？<ruby>避難場所<rt>ひなんばしょ</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>していますか？"],
@@ -499,7 +825,7 @@ const KOTOHOGI_MATERIALS = [
     "Japanese Anime & Manga Ranked #1 Motivation for Learning Japanese",
     "好きな作品のセリフを日本語のまま理解したいという若者が世界中で急増。",
     "Young learners worldwide study Japanese to enjoy anime and manga in the original language.",
-    "<ruby>国際交流基金<rt>こくさいこうりゅうききん</rt></ruby>の<ruby>調査<rt>ちょうさ</rt></ruby>によると、<ruby>海外<rt>かいがい</rt></ruby>で<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>学<rt>まな</rt></ruby>び<ruby>始<rt>はじ</rt></ruby>めた<ruby>理由<rt>りゆう</rt></ruby>の<ruby>第<rt>だい</rt></ruby>1<ruby>位<rt>い</rt></ruby>は「アニメ・<ruby>漫画<rt>まんが</rt></ruby>・ゲームが<ruby>好<rt>す</rt></ruby>きだから」でした。",
+    "<ruby>海外<rt>かいがい</rt></ruby>で<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>学<rt>まな</rt></ruby>び<ruby>始<rt>はじ</rt></ruby>めた<ruby>理由<rt>りゆう</rt></ruby>の<ruby>第<rt>だい</rt></ruby>1<ruby>位<rt>い</rt></ruby>は「アニメ・<ruby>漫画<rt>まんが</rt></ruby>・ゲームが<ruby>好<rt>す</rt></ruby>きだから」でした。",
     "Loving anime, manga, and games is the #1 reason people worldwide start studying Japanese.",
     [{ word: "きっかけ", meaning: "Motivation / trigger" }, { word: "セリフ", meaning: "Lines / dialogue" }],
     ["<ruby>一番<rt>いちばん</rt></ruby><ruby>好<rt>す</rt></ruby>きな<ruby>日本<rt>にほん</rt></ruby>のアニメや<ruby>漫画<rt>まんが</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか？"],
@@ -522,9 +848,7 @@ const KOTOHOGI_MATERIALS = [
     "Draw on your own corporate career to share workplace insights!"
   ),
 
-  // =========================================================================
   // 4. ビジネス日本語・面接対策（10記事）
-  // =========================================================================
   makeItem("b-01", "business", "中級", "Intermediate", "Business 01",
     "就職面接で好印象を与える「自己PR」と「志望動機」の伝え方",
     "<ruby>就職面接<rt>しゅうしょくめんせつ</rt></ruby>で<ruby>好印象<rt>こういんしょう</rt></ruby>を<ruby>与<rt>あた</rt></ruby>える「<ruby>自己<rt>じこ</rt></ruby>PR」と「<ruby>志望動機<rt>しぼうどうき</rt></ruby>」",
@@ -666,9 +990,7 @@ const KOTOHOGI_MATERIALS = [
     "An advanced lesson where senior corporate veterans shine."
   ),
 
-  // =========================================================================
   // 5. 日本の生活・マナー・文化（10記事）
-  // =========================================================================
   makeItem("l-01", "life", "初級", "Beginner", "Life 01",
     "日本の病院・薬局で自分の症状を正確に伝えるフレーズ集",
     "<ruby>病院<rt>びょういん</rt></ruby>・<ruby>薬局<rt>やっきょく</rt></ruby>で<ruby>自分<rt>じぶん</rt></ruby>の<ruby>症状<rt>しょうじょう</rt></ruby>を<ruby>伝<rt>つた</rt></ruby>えるフレーズ",
