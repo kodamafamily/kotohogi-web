@@ -23,118 +23,63 @@
     header {
       background: #fff;
       border-bottom: 3px solid var(--primary);
-      padding: 0.9rem 2rem;
+      padding: 0.85rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.8rem;
+      gap: 0.6rem;
     }
-    .logo-area {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .logo {
-      font-size: 1.55rem;
-      font-weight: bold;
-      color: var(--primary-dark);
-      letter-spacing: 0.05em;
-      line-height: 1.25;
-    }
-    .logo span {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      font-weight: normal;
-      letter-spacing: 0.02em;
-      margin-top: 0.1rem;
-    }
+    .logo-area { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
+    .brand-link { display: inline-flex; align-items: center; gap: 0.65rem; text-decoration: none; }
+    .logo-svg { width: 52px; height: 32px; flex-shrink: 0; }
+    .logo-text { font-size: 1.45rem; font-weight: 800; color: var(--primary-dark); letter-spacing: 0.04em; line-height: 1.15; }
+    .logo-text span { display: block; font-size: 0.72rem; color: var(--text-muted); font-weight: normal; margin-top: 2px; }
     .role-badge {
-      font-size: 0.9rem;
-      font-weight: bold;
-      color: var(--text-main);
-      background: #fef3c7;
-      border: 1px solid #f59e0b;
-      padding: 0.3rem 0.8rem;
-      border-radius: 6px;
+      font-size: 0.88rem; font-weight: bold; color: var(--text-main);
+      background: #fef3c7; border: 1px solid #f59e0b; padding: 0.25rem 0.75rem; border-radius: 6px;
     }
-    .container {
-      max-width: 1000px;
-      margin: 2rem auto;
-      padding: 0 1rem;
-    }
+    .container { max-width: 1050px; margin: 1.8rem auto; padding: 0 1rem; }
     .status-banner {
-      background: #fff;
-      border: 2px solid var(--primary);
-      border-radius: 12px;
-      padding: 1.5rem 2rem;
-      margin-bottom: 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
+      background: #fff; border: 2px solid var(--primary); border-radius: 12px;
+      padding: 1.4rem 1.8rem; margin-bottom: 1.8rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
     }
-    .status-banner h1 { font-size: 1.5rem; }
+    .status-banner h1 { font-size: 1.45rem; }
     .rank-pill {
-      background: #fef3c7;
-      border: 2px solid #f59e0b;
-      color: #92400e;
-      padding: 0.5rem 1rem;
-      border-radius: 8px;
-      font-weight: bold;
-      font-size: 1.05rem;
+      background: #fef3c7; border: 2px solid #f59e0b; color: #92400e;
+      padding: 0.45rem 0.95rem; border-radius: 8px; font-weight: bold; font-size: 1rem;
     }
     .senior-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.5rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem;
     }
     .senior-card {
-      background: #fff;
-      border: 2px solid #d6d3d1;
-      border-radius: 12px;
-      padding: 1.8rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      background: #fff; border: 2px solid #d6d3d1; border-radius: 12px;
+      padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;
       box-shadow: 0 2px 6px rgba(0,0,0,0.04);
     }
-    .senior-card h2 {
-      font-size: 1.35rem;
-      margin-bottom: 0.8rem;
-      color: var(--text-main);
-    }
-    .senior-card p {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      margin-bottom: 1.5rem;
-    }
+    .senior-card h2 { font-size: 1.25rem; margin-bottom: 0.7rem; color: var(--text-main); }
+    .senior-card p { font-size: 0.98rem; color: var(--text-muted); margin-bottom: 1.3rem; }
     .senior-btn {
-      padding: 1.1rem 1.2rem;
-      font-size: 1.15rem;
-      font-weight: bold;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-      width: 100%;
-      transition: 0.2s;
+      display: block; text-align: center; text-decoration: none;
+      padding: 1rem 1rem; font-size: 1.08rem; font-weight: bold;
+      background: var(--primary); color: #fff; border: none; border-radius: 10px;
+      cursor: pointer; width: 100%; transition: 0.2s;
     }
     .senior-btn:hover { opacity: 0.9; }
+    .btn-green { background: #16a34a; }
     .btn-blue { background: #0284c7; }
     .btn-gray { background: #57534e; }
     .support-box {
-      margin-top: 2.5rem;
-      background: #fffbeb;
-      border: 1px solid #fcd34d;
-      border-radius: 10px;
-      padding: 1.2rem 1.5rem;
-      font-size: 1rem;
-      text-align: center;
+      margin-top: 2rem; background: #fffbeb; border: 1px solid #fcd34d;
+      border-radius: 10px; padding: 1.1rem 1.4rem; font-size: 0.98rem; text-align: center;
+    }
+    @media (max-width: 640px) {
+      header { padding: 0.65rem 0.9rem; }
+      .logo-svg { width: 44px; height: 28px; }
+      .logo-text { font-size: 1.25rem; }
+      .status-banner { padding: 1.1rem; }
+      .status-banner h1 { font-size: 1.25rem; }
     }
   </style>
 </head>
@@ -142,13 +87,32 @@
 
   <header>
     <div class="logo-area">
-      <div class="logo">
-        KOTOHOGI
-        <span>〜日本語教育に経験を。人生にやりがいを。〜</span>
-      </div>
+      <a href="teacher.html" class="brand-link">
+        <!-- 公式握手ロゴマーク -->
+        <svg class="logo-svg" viewBox="0 0 260 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M48 16L68 34L32 76L12 58" stroke="#f97316" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter"/>
+          <path d="M58 44C76 54 98 54 114 46" stroke="#f97316" stroke-width="11" stroke-linecap="round"/>
+          <path d="M24 68L42 86" stroke="#f97316" stroke-width="11" stroke-linecap="round"/>
+          <path d="M138 66L182 104C189 110 189 120 182 126C176 132 166 132 160 126L134 103" stroke="#f97316" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M164 128C171 134 171 144 164 150C158 156 148 156 142 150L114 125" stroke="#f97316" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M144 148C138 154 128 154 122 148L104 132" stroke="#f97316" stroke-width="10" stroke-linecap="round"/>
+          <path d="M124 84L168 122" stroke="#f97316" stroke-width="10" stroke-linecap="round"/>
+          <path d="M212 16L192 34L228 76L248 58" stroke="#f59e0b" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter"/>
+          <path d="M202 44C184 46 170 42 156 38C144 35 132 37 122 44L90 66C83 71 82 81 88 87C94 93 104 92 111 86L128 72L138 66" stroke="#f59e0b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M236 68L216 86C206 94 194 96 184 94" stroke="#f59e0b" stroke-width="11" stroke-linecap="round"/>
+          <rect x="46" y="84" width="22" height="36" rx="11" transform="rotate(42 46 84)" stroke="#f59e0b" stroke-width="9.5" fill="#fff"/>
+          <rect x="62" y="98" width="22" height="38" rx="11" transform="rotate(42 62 98)" stroke="#f59e0b" stroke-width="9.5" fill="#fff"/>
+          <rect x="78" y="112" width="22" height="38" rx="11" transform="rotate(42 78 112)" stroke="#f59e0b" stroke-width="9.5" fill="#fff"/>
+          <rect x="94" y="126" width="22" height="34" rx="11" transform="rotate(42 94 126)" stroke="#f59e0b" stroke-width="9.5" fill="#fff"/>
+        </svg>
+        <div class="logo-text">
+          KOTOHOGI
+          <span>〜日本語教育に経験を。人生にやりがいを。〜</span>
+        </div>
+      </a>
       <span class="role-badge">らくらく講師用サイト</span>
     </div>
-    <div style="font-weight: bold; font-size: 1rem;">
+    <div style="font-weight: bold; font-size: 0.98rem;">
       こんにちは、石原 美緒子 先生
     </div>
   </header>
@@ -157,7 +121,7 @@
     <div class="status-banner">
       <div>
         <h1>現在のランク：プレミアム先生</h1>
-        <p style="font-size: 1.05rem; margin-top: 0.3rem;">累計授業時間：<strong>124時間</strong> ／ 生徒からの評価：<strong>★ 4.6</strong></p>
+        <p style="font-size: 1rem; margin-top: 0.25rem;">累計授業時間：<strong>124時間</strong> ／ 生徒からの評価：<strong>★ 4.6</strong></p>
       </div>
       <div class="rank-pill">
         1授業（1時間）の受取報酬：2,000円
@@ -168,9 +132,18 @@
       <div class="senior-card">
         <div>
           <h2>📅 本日の授業予定</h2>
-          <p><strong>2月15日（土）10:00〜11:00</strong><br>生徒：Jocelyn（ジョスリン）さん<br>内容：日常会話・ドラマトーク</p>
+          <p><strong>2026/2/15 (土) 10:00〜11:00</strong><br>生徒：Jocelyn（ジョスリン）さん<br>内容：日常会話・昔話トーク</p>
         </div>
         <button class="senior-btn" onclick="alert('Zoom会議室をワンクリックで起動します！')">授業を始める（Zoom起動）</button>
+      </div>
+
+      <!-- 新規追加：デジタル教材を開くボタン -->
+      <div class="senior-card" style="border-color: #16a34a;">
+        <div>
+          <h2>📖 デジタル教材一覧</h2>
+          <p>文法テキスト・日本の昔話・最新ニュース記事を開き、Zoomの画面共有で生徒と一緒に読めます。</p>
+        </div>
+        <a href="material.html?role=teacher" class="senior-btn btn-green">デジタル教材を開く</a>
       </div>
 
       <div class="senior-card">
