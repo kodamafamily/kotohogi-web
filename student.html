@@ -440,7 +440,7 @@
 <body>
 
   <header>
-    <a href="student.html" class="brand-link">
+    <a href="student.html" class="brand-link" id="student-logo-link">
       <svg class="logo-svg" viewBox="0 0 260 160" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M48 16L68 34L32 76L12 58" stroke="#f97316" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter"/>
         <path d="M58 44C76 54 98 54 114 46" stroke="#f97316" stroke-width="11" stroke-linecap="round"/>
@@ -518,7 +518,7 @@
   <div class="container">
     <div class="results-header">
       <h2><span id="txt-results-prefix">検索結果</span>（<span id="teacher-count">0</span><span id="txt-results-suffix">名の先生</span>）</h2>
-      <select id="sort-select" onchange="renderTeachers()" style="padding: 0.45rem 0.6rem; border-radius: 6px; border: 1px solid #d6d3d1;"></select>
+      <select id="sort-select" onchange="handleSortChange()" style="padding: 0.45rem 0.6rem; border-radius: 6px; border: 1px solid #d6d3d1;"></select>
     </div>
 
     <div class="teacher-grid" id="teacher-grid"></div>
@@ -584,6 +584,8 @@
 
   <script>
     const STORAGE_KEY = "kotohogi_demo_state_v4";
+    const FILTER_SESSION_KEY = "kotohogi_student_search_state_v1";
+
     const flagSVGs = {
       JP: `<span class="flag-item" title="Japanese"><svg width="30" height="20" viewBox="0 0 32 22"><rect width="32" height="22" fill="#fff"/><circle cx="16" cy="11" r="6" fill="#bc002d"/></svg></span>`,
       US: `<span class="flag-item" title="English (US)"><svg width="30" height="20" viewBox="0 0 32 22"><rect width="32" height="22" fill="#b22234"/><path d="M0 3.4h32M0 6.8h32M0 10.2h32M0 13.6h32M0 17h32M0 20.4h32" stroke="#fff" stroke-width="1.7"/><rect width="14" height="12" fill="#3c3b6e"/></svg></span>`,
@@ -768,14 +770,60 @@
     let selectedLangs = new Set();
     let selectedLevels = new Set();
     let selectedHobbies = new Set();
+    let currentSortBy = 'rating';
     let activeTabs = {};
     let reviewSortModes = {};
     let currentTeacher = null;
     let bookingSelectedDay = null;
     let bookingSelectedStart = null;
 
+    // 現在の検索・UI状態のスナップショット作成
+    function captureSearchSnapshot() {
+      return {
+        lang: uiLang,
+        ranks: [...selectedRanks],
+        dates: [...selectedDates],
+        times: [...selectedStartTimes],
+        period: currentTimePeriod,
+        langs: [...selectedLangs],
+        levels: [...selectedLevels],
+        hobbies: [...selectedHobbies],
+        sortBy: currentSortBy,
+        book: currentTeacher ? currentTeacher.id : null
+      };
+    }
+
+    function applySearchSnapshot(snap) {
+      if (!snap) return;
+      uiLang = snap.lang === 'en' ? 'en' : 'ja';
+      selectedRanks = new Set(snap.ranks || []);
+      selectedDates = new Set(snap.dates || []);
+      selectedStartTimes = new Set(snap.times || []);
+      currentTimePeriod = snap.period || 'all';
+      selectedLangs = new Set(snap.langs || []);
+      selectedLevels = new Set(snap.levels || []);
+      selectedHobbies = new Set(snap.hobbies || []);
+      currentSortBy = snap.sortBy || 'rating';
+
+      applyLanguageTexts();
+
+      if (snap.book) {
+        const found = teachers.find(t => t.id === Number(snap.book));
+        if (found) {
+          renderModalContent(found);
+          document.getElementById('booking-modal').style.display = 'flex';
+        }
+      } else {
+        currentTeacher = null;
+        document.getElementById('booking-modal').style.display = 'none';
+      }
+    }
+
     // ① リフレッシュ時保持 & ② ブラウザの戻る/進むボタン対応
     function syncUrlHistory(push = true) {
+      const snap = captureSearchSnapshot();
+      sessionStorage.setItem(FILTER_SESSION_KEY, JSON.stringify(snap));
+
       const url = new URL(window.location.href);
       if (uiLang === 'en') {
         url.searchParams.set('lang', 'en');
@@ -787,39 +835,39 @@
       } else {
         url.searchParams.delete('book');
       }
-      const stateObj = { lang: uiLang, book: currentTeacher ? currentTeacher.id : null };
+
       if (push) {
-        window.history.pushState(stateObj, '', url.toString());
+        window.history.pushState(snap, '', url.toString());
       } else {
-        window.history.replaceState(stateObj, '', url.toString());
+        window.history.replaceState(snap, '', url.toString());
       }
     }
 
-    function applyUrlState(push = false) {
+    function initFromUrlAndSession() {
       const p = new URLSearchParams(window.location.search);
-      const targetLang = p.get('lang') === 'en' ? 'en' : 'ja';
-      const bookId = p.get('book');
+      const savedRaw = sessionStorage.getItem(FILTER_SESSION_KEY);
+      let snap = savedRaw ? JSON.parse(savedRaw) : {};
 
-      uiLang = targetLang;
-      applyLanguageTexts();
+      if (p.has('lang')) {
+        snap.lang = p.get('lang') === 'en' ? 'en' : 'ja';
+      }
+      if (p.has('book')) {
+        snap.book = Number(p.get('book'));
+      } else if (savedRaw && !p.has('book')) {
+        snap.book = null;
+      }
 
-      if (bookId) {
-        const found = teachers.find(t => t.id === Number(bookId));
-        if (found) {
-          renderModalContent(found);
-          document.getElementById('booking-modal').style.display = 'flex';
-        }
-      } else {
-        currentTeacher = null;
-        document.getElementById('booking-modal').style.display = 'none';
-      }
-      if (!push) {
-        syncUrlHistory(false);
-      }
+      applySearchSnapshot(snap);
+      syncUrlHistory(false);
     }
 
-    window.addEventListener('popstate', () => {
-      applyUrlState(true);
+    window.addEventListener('popstate', (e) => {
+      if (e.state) {
+        applySearchSnapshot(e.state);
+        sessionStorage.setItem(FILTER_SESSION_KEY, JSON.stringify(e.state));
+      } else {
+        initFromUrlAndSession();
+      }
     });
 
     function formatHour(val) {
@@ -874,11 +922,10 @@
       ).join('');
 
       const sortSel = document.getElementById('sort-select');
-      const curSort = sortSel.value || 'rating';
       sortSel.innerHTML = uiLang === 'ja'
         ? `<option value="rating">並び替え: 評価順</option><option value="price_asc">並び替え: 料金が安い順</option><option value="reviews_desc">並び替え: レビュー件数順</option>`
         : `<option value="rating">Sort: Highest Rating</option><option value="price_asc">Sort: Lowest Price</option><option value="reviews_desc">Sort: Most Reviews</option>`;
-      sortSel.value = curSort;
+      sortSel.value = currentSortBy;
     }
 
     function toggleSetFilter(type, val) {
@@ -887,29 +934,40 @@
       set.has(val) ? set.delete(val) : set.add(val);
       renderAllFilterChips();
       renderTeachers();
+      syncUrlHistory(true);
     }
 
-    // ③ 英語キャッチコピー：Life Experience for Learning. New Purpose for Living.
+    function handleSortChange() {
+      currentSortBy = document.getElementById('sort-select').value;
+      renderTeachers();
+      syncUrlHistory(true);
+    }
+
     function applyLanguageTexts() {
-      document.getElementById('txt-tagline').textContent = uiLang === 'ja'
+      const isJa = uiLang === 'ja';
+      const langQuery = isJa ? '' : '?lang=en';
+
+      document.documentElement.lang = isJa ? 'ja' : 'en';
+      document.getElementById('student-logo-link').href = `student.html${langQuery}`;
+      document.getElementById('txt-tagline').textContent = isJa
         ? "〜日本語教育に経験を。人生にやりがいを。〜"
         : "Life Experience for Learning. New Purpose for Living.";
-      document.getElementById('btn-ui-lang').textContent = uiLang === 'ja' ? "🌐 English" : "🌐 日本語";
-      document.getElementById('txt-search-title').textContent = uiLang === 'ja' ? "🔍 あなたにぴったりの先生を探す" : "🔍 Find Your Ideal Japanese Teacher";
-      document.getElementById('txt-btn-myfilter').textContent = uiLang === 'ja' ? "⭐ マイフィルター適用" : "⭐ My Filter";
-      document.getElementById('txt-btn-reset').textContent = uiLang === 'ja' ? "✕ クリア" : "✕ Clear";
-      document.getElementById('lbl-rank').textContent = uiLang === 'ja' ? "講師ランク・料金" : "Teacher Rank & Fee";
-      document.getElementById('lbl-date').innerHTML = uiLang === 'ja'
+      document.getElementById('btn-ui-lang').textContent = isJa ? "🌐 English" : "🌐 日本語";
+      document.getElementById('txt-search-title').textContent = isJa ? "🔍 あなたにぴったりの先生を探す" : "🔍 Find Your Ideal Japanese Teacher";
+      document.getElementById('txt-btn-myfilter').textContent = isJa ? "⭐ マイフィルター適用" : "⭐ My Filter";
+      document.getElementById('txt-btn-reset').textContent = isJa ? "✕ クリア" : "✕ Clear";
+      document.getElementById('lbl-rank').textContent = isJa ? "講師ランク・料金" : "Teacher Rank & Fee";
+      document.getElementById('lbl-date').innerHTML = isJa
         ? `希望の日付<br><span style="font-size:0.74rem; font-weight:normal; color:var(--text-muted);">※複数選択可</span>`
         : `Preferred Dates<br><span style="font-size:0.74rem; font-weight:normal; color:var(--text-muted);">*Multi-select</span>`;
-      document.getElementById('lbl-time').innerHTML = uiLang === 'ja'
+      document.getElementById('lbl-time').innerHTML = isJa
         ? `希望の開始時間<br><span style="font-size:0.74rem; font-weight:normal; color:var(--text-muted);">※複数選択可（1h授業）</span>`
         : `Start Time (1h)<br><span style="font-size:0.74rem; font-weight:normal; color:var(--text-muted);">*Multi-select</span>`;
-      document.getElementById('lbl-lang').textContent = uiLang === 'ja' ? "可能言語" : "Languages Spoken";
-      document.getElementById('lbl-level').textContent = uiLang === 'ja' ? "授業レベル・内容" : "Lesson Level";
-      document.getElementById('lbl-hobby').textContent = uiLang === 'ja' ? "趣味・関心テーマ" : "Hobbies & Interests";
-      document.getElementById('txt-results-prefix').textContent = uiLang === 'ja' ? "検索結果" : "Results";
-      document.getElementById('txt-results-suffix').textContent = uiLang === 'ja' ? "名の先生" : " Teachers";
+      document.getElementById('lbl-lang').textContent = isJa ? "可能言語" : "Languages Spoken";
+      document.getElementById('lbl-level').textContent = isJa ? "授業レベル・内容" : "Lesson Level";
+      document.getElementById('lbl-hobby').textContent = isJa ? "趣味・関心テーマ" : "Hobbies & Interests";
+      document.getElementById('txt-results-prefix').textContent = isJa ? "検索結果" : "Results";
+      document.getElementById('txt-results-suffix').textContent = isJa ? "名の先生" : " Teachers";
 
       renderAuthHeader();
       renderAllFilterChips();
@@ -977,6 +1035,7 @@
           selectedStartTimes.has(t) ? selectedStartTimes.delete(t) : selectedStartTimes.add(t);
           renderTimeSlotButtons();
           renderTeachers();
+          syncUrlHistory(true);
         };
         container.appendChild(btn);
       }
@@ -991,9 +1050,10 @@
     function switchTimePeriod(period) {
       currentTimePeriod = period;
       renderAllFilterChips();
+      syncUrlHistory(true);
     }
 
-    function resetFilters() {
+    function resetFilters(skipHistory = false) {
       selectedRanks.clear();
       selectedDates.clear();
       selectedStartTimes.clear();
@@ -1002,10 +1062,11 @@
       selectedHobbies.clear();
       renderAllFilterChips();
       renderTeachers();
+      if (!skipHistory) syncUrlHistory(true);
     }
 
     function applyMyFilter() {
-      resetFilters();
+      resetFilters(true);
       studentState = loadState();
       const mf = studentState.myFilter;
       if (mf.lang) selectedLangs.add(mf.lang);
@@ -1013,6 +1074,7 @@
       if (mf.hobby) selectedHobbies.add(mf.hobby);
       renderAllFilterChips();
       renderTeachers();
+      syncUrlHistory(true);
     }
 
     function switchTab(teacherId, tabName) {
@@ -1030,7 +1092,7 @@
     }
 
     function renderTeachers() {
-      const sortBy = document.getElementById('sort-select').value;
+      const sortBy = currentSortBy;
 
       let filtered = teachers.filter(t => {
         const rankMatch = selectedRanks.size === 0 || selectedRanks.has(t.rank);
@@ -1423,7 +1485,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      applyUrlState(false);
+      initFromUrlAndSession();
     });
   </script>
 </body>
