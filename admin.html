@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>KOTOHOGI 運営管理画面（財務・法務・個人情報管理）</title>
+  <title>KOTOHOGI | 運営管理用ページ</title>
   <style>
     :root {
       --primary: #f59e0b;
@@ -81,7 +81,6 @@
   </header>
 
   <div class="container">
-    <!-- 口座分別管理＆KPIサマリー -->
     <div class="kpi-grid">
       <div class="kpi-card">
         <div class="kpi-label">【受託用口座】預かり受講料残高</div>
@@ -105,7 +104,6 @@
       </div>
     </div>
 
-    <!-- 資金決済法（1,000万円供託ライン）監視パネル -->
     <div class="legal-monitor">
       <div class="legal-header">
         <div>
@@ -124,7 +122,6 @@
       </div>
     </div>
 
-    <!-- 新設：登録生徒・個人情報管理テーブル（PCI DSS非保持化対応） -->
     <div class="panel">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem; flex-wrap:wrap; gap:0.5rem;">
         <div>
@@ -151,10 +148,10 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "kotohogi_demo_state_v2";
+    const STORAGE_KEY = "kotohogi_demo_state_v4";
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
     const users = (saved && saved.registeredUsers) ? saved.registeredUsers : [
-      { id: "USR-1001", name: "Jocelyn さん", email: "shun.sk.kodama@gmail.com", country: "アメリカ / 英語", cardToken: "tok_stripe_99a8b7", tickets: 3.5, joinedAt: "2026年1月15日" }
+      { id: "USR-1001", name: "Jocelyn さん", email: "shun.sk.kodama@gmail.com", country: "アメリカ / 英語", cardToken: "tok_stripe_99a8b7", tickets: 3.5, joinedAt: "2026/1/15" }
     ];
 
     if (saved && users.length > 0) {
