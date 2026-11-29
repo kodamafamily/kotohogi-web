@@ -205,22 +205,22 @@
         <div class="name-age-grid">
           <div class="form-group">
             <label>お名前（表示名）</label>
-            <input type="text" id="t-name" class="form-control" placeholder="例：児玉 卓" required>
+            <input type="text" id="t-name" class="form-control draft-field" placeholder="例：児玉 卓" required>
           </div>
           <div class="form-group">
             <label>ご年齢</label>
-            <input type="number" id="t-age" class="form-control" placeholder="例：65" required>
+            <input type="number" id="t-age" class="form-control draft-field" placeholder="例：65" required>
           </div>
         </div>
 
         <div class="form-group">
           <label>最終学歴（学校名・学部）</label>
-          <input type="text" id="t-edu" class="form-control" placeholder="例：九州大学 理工学部卒業" required>
+          <input type="text" id="t-edu" class="form-control draft-field" placeholder="例：九州大学 理工学部卒業" required>
         </div>
 
         <div class="form-group">
           <label>主なご経歴（会社名・職種など）</label>
-          <input type="text" id="t-career" class="form-control" placeholder="例：株式会社リコー 勤務経験あり" required>
+          <input type="text" id="t-career" class="form-control draft-field" placeholder="例：株式会社リコー 勤務経験あり" required>
         </div>
 
         <div class="form-group">
@@ -267,12 +267,12 @@
 
         <div class="form-group">
           <label>趣味・自己紹介（日本語でご入力ください）</label>
-          <textarea id="t-bio-ja" class="form-control" rows="2" placeholder="例：趣味は写真撮影と温泉旅行です。長年メーカーで技術職をしていました。" required></textarea>
+          <textarea id="t-bio-ja" class="form-control draft-field" rows="2" placeholder="例：趣味は写真撮影と温泉旅行です。長年メーカーで技術職をしていました。" required></textarea>
         </div>
 
         <div class="form-group">
           <label>生徒へのメッセージ（日本語でご入力ください）</label>
-          <textarea id="t-msg-ja" class="form-control" rows="2" placeholder="例：日本の文化や技術について、楽しくおしゃべりしましょう！初心者の方も大歓迎です。" required></textarea>
+          <textarea id="t-msg-ja" class="form-control draft-field" rows="2" placeholder="例：日本の文化や技術について、楽しくおしゃべりしましょう！初心者の方も大歓迎です。" required></textarea>
         </div>
 
         <div class="ai-translate-box">
@@ -285,19 +285,19 @@
           </p>
           <div class="form-group" style="margin-bottom:0.65rem;">
             <label style="font-size:0.85rem;">最終学歴（英語・自動生成）</label>
-            <input type="text" id="t-edu-en" class="form-control" placeholder="例：Graduated from Kyushu University, Faculty of Science and Engineering">
+            <input type="text" id="t-edu-en" class="form-control draft-field" placeholder="例：Graduated from Kyushu University, Faculty of Science and Engineering">
           </div>
           <div class="form-group" style="margin-bottom:0.65rem;">
             <label style="font-size:0.85rem;">主なご経歴（英語・自動生成）</label>
-            <input type="text" id="t-career-en" class="form-control" placeholder="例：Former Engineer at Ricoh Co., Ltd.">
+            <input type="text" id="t-career-en" class="form-control draft-field" placeholder="例：Former Engineer at Ricoh Co., Ltd.">
           </div>
           <div class="form-group" style="margin-bottom:0.65rem;">
             <label style="font-size:0.85rem;">自己紹介（英語・自動生成）</label>
-            <textarea id="t-bio-en" class="form-control" rows="2" placeholder="上の青いボタンを押すと英語文が自動入力されます"></textarea>
+            <textarea id="t-bio-en" class="form-control draft-field" rows="2" placeholder="上の青いボタンを押すと英語文が自動入力されます"></textarea>
           </div>
           <div class="form-group" style="margin-bottom:0;">
             <label style="font-size:0.85rem;">生徒へのメッセージ（英語・自動生成）</label>
-            <textarea id="t-msg-en" class="form-control" rows="2" placeholder="上の青いボタンを押すと英語文が自動入力されます"></textarea>
+            <textarea id="t-msg-en" class="form-control draft-field" rows="2" placeholder="上の青いボタンを押すと英語文が自動入力されます"></textarea>
           </div>
         </div>
 
@@ -308,10 +308,82 @@
 
   <script>
     const STORAGE_KEY = "kotohogi_demo_state_v4";
+    const DRAFT_KEY = "kotohogi_teacher_register_draft_v1";
+
+    // ① リフレッシュ時の入力・選択保持 & ② ブラウザの戻る/進むボタン対応
+    function captureDraftState() {
+      return {
+        name: document.getElementById('t-name').value,
+        age: document.getElementById('t-age').value,
+        edu: document.getElementById('t-edu').value,
+        career: document.getElementById('t-career').value,
+        bioJa: document.getElementById('t-bio-ja').value,
+        msgJa: document.getElementById('t-msg-ja').value,
+        eduEn: document.getElementById('t-edu-en').value,
+        careerEn: document.getElementById('t-career-en').value,
+        bioEn: document.getElementById('t-bio-en').value,
+        msgEn: document.getElementById('t-msg-en').value,
+        langs: [...document.querySelectorAll('#t-lang-group .chip.active')].map(el => el.dataset.val),
+        levels: [...document.querySelectorAll('#t-level-group .chip.active')].map(el => el.dataset.val),
+        hobbies: [...document.querySelectorAll('#t-hobby-group .chip.active')].map(el => el.dataset.val)
+      };
+    }
+
+    function applyDraftState(draft) {
+      if (!draft) return;
+      document.getElementById('t-name').value = draft.name || '';
+      document.getElementById('t-age').value = draft.age || '';
+      document.getElementById('t-edu').value = draft.edu || '';
+      document.getElementById('t-career').value = draft.career || '';
+      document.getElementById('t-bio-ja').value = draft.bioJa || '';
+      document.getElementById('t-msg-ja').value = draft.msgJa || '';
+      document.getElementById('t-edu-en').value = draft.eduEn || '';
+      document.getElementById('t-career-en').value = draft.careerEn || '';
+      document.getElementById('t-bio-en').value = draft.bioEn || '';
+      document.getElementById('t-msg-en').value = draft.msgEn || '';
+
+      if (Array.isArray(draft.langs)) {
+        document.querySelectorAll('#t-lang-group .chip').forEach(btn => {
+          btn.classList.toggle('active', draft.langs.includes(btn.dataset.val));
+        });
+      }
+      if (Array.isArray(draft.levels)) {
+        document.querySelectorAll('#t-level-group .chip').forEach(btn => {
+          btn.classList.toggle('active', draft.levels.includes(btn.dataset.val));
+        });
+      }
+      if (Array.isArray(draft.hobbies)) {
+        document.querySelectorAll('#t-hobby-group .chip').forEach(btn => {
+          btn.classList.toggle('active', draft.hobbies.includes(btn.dataset.val));
+        });
+      }
+    }
+
+    function syncDraftHistory(push = false) {
+      const draft = captureDraftState();
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+      if (push) {
+        window.history.pushState({ draft }, '', window.location.href);
+      } else {
+        window.history.replaceState({ draft }, '', window.location.href);
+      }
+    }
+
+    window.addEventListener('popstate', (e) => {
+      if (e.state && e.state.draft) {
+        applyDraftState(e.state.draft);
+        sessionStorage.setItem(DRAFT_KEY, JSON.stringify(e.state.draft));
+      }
+    });
+
+    document.querySelectorAll('.draft-field').forEach(el => {
+      el.addEventListener('input', () => syncDraftHistory(false));
+    });
 
     document.querySelectorAll('.chip').forEach(btn => {
       btn.addEventListener('click', () => {
         btn.classList.toggle('active');
+        syncDraftHistory(true);
       });
     });
 
@@ -364,6 +436,7 @@
       document.getElementById('t-msg-en').value =
         `Let's enjoy practicing natural Japanese conversation together! Beginners are very welcome. (${msgJa})`;
 
+      syncDraftHistory(true);
       alert("✨ AIが学校名・会社名・自己紹介・メッセージをすべて英訳しました！内容をご確認のうえ登録ボタンを押してください。");
     }
 
@@ -417,9 +490,18 @@
       });
 
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      sessionStorage.removeItem(DRAFT_KEY);
       alert(`${name} 先生の講師登録が完了しました！生徒側の検索画面（日本語・英語両方）にも即座に掲載されます。`);
       window.location.href = "teacher.html";
     }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedDraft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "null");
+      if (savedDraft) {
+        applyDraftState(savedDraft);
+      }
+      syncDraftHistory(false);
+    });
   </script>
 </body>
 </html>
