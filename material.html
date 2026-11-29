@@ -171,7 +171,7 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.03);
     }
 
-    /* 横1列の横長ブロック一覧（実写写真サムネイル対応） */
+    /* 横1列の横長ブロック一覧 */
     .theme-list-vertical { display: flex; flex-direction: column; gap: 1rem; }
     .theme-row-card {
       display: flex;
@@ -408,10 +408,8 @@
   </div>
 
   <script>
-    const params = new URLSearchParams(window.location.search);
-    const role = params.get('role') || 'student';
-    const initialCat = params.get('cat');
-    const initialId = params.get('id');
+    const initialParams = new URLSearchParams(window.location.search);
+    const role = initialParams.get('role') || 'student';
 
     if (role === 'teacher') {
       document.title = "KOTOHOGI | 先生用教材ライブラリ";
@@ -465,91 +463,105 @@
       }
     ];
 
-    let articleIndex = []; // articles/index.json の目次データ
-    let articleCache = {}; // 読み込んだ個別記事のキャッシュ
+    let articleIndex = [];
+    let articleCache = {};
     let currentView = 'categories';
     let selectedCategory = null;
     let selectedMaterialId = null;
     let showEn = true;
 
-    // 1. 最初に軽量な目次ファイル（articles/index.json）だけを読み込む
+    // URLから現在の状態を読み取る共通関数
+    function applyStateFromUrl() {
+      const p = new URLSearchParams(window.location.search);
+      const cat = p.get('cat');
+      const id = p.get('id');
+
+      if (id) {
+        const found = articleIndex.find(m => m.id === id);
+        if (found) {
+          selectedCategory = found.category;
+          selectedMaterialId = found.id;
+          currentView = 'detail';
+          return;
+        }
+      }
+      if (cat && CATEGORIES.some(c => c.key === cat)) {
+        selectedCategory = cat;
+        selectedMaterialId = null;
+        currentView = 'themes';
+        return;
+      }
+      selectedCategory = null;
+      selectedMaterialId = null;
+      currentView = 'categories';
+    }
+
+    // ブラウザ履歴に状態を追加（戻る・進むボタン対応 & リフレッシュ時保持）
+    function navigateTo(view, cat, id) {
+      currentView = view;
+      selectedCategory = cat || null;
+      selectedMaterialId = id || null;
+
+      const newUrl = new URL(window.location.href);
+      newUrl.searchParams.set('role', role);
+      if (view === 'categories') {
+        newUrl.searchParams.delete('cat');
+        newUrl.searchParams.delete('id');
+      } else if (view === 'themes') {
+        newUrl.searchParams.set('cat', selectedCategory);
+        newUrl.searchParams.delete('id');
+      } else if (view === 'detail') {
+        newUrl.searchParams.set('cat', selectedCategory);
+        newUrl.searchParams.set('id', selectedMaterialId);
+      }
+      window.history.pushState({ view, cat: selectedCategory, id: selectedMaterialId }, '', newUrl.toString());
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ブラウザの「戻る」「進む」ボタンが押された時のイベント
+    window.addEventListener('popstate', () => {
+      applyStateFromUrl();
+      render();
+    });
+
     async function initApp() {
       try {
         const res = await fetch('articles/index.json?v=' + Date.now());
         if (!res.ok) throw new Error('index.json not found');
         articleIndex = await res.json();
 
-        if (initialId) {
-          const found = articleIndex.find(m => m.id === initialId);
-          if (found) {
-            selectedCategory = found.category;
-            selectedMaterialId = found.id;
-            currentView = 'detail';
-          }
-        } else if (initialCat && CATEGORIES.some(c => c.key === initialCat)) {
-          selectedCategory = initialCat;
-          currentView = 'themes';
-        }
+        applyStateFromUrl();
+        // 初期状態をreplaceStateで履歴に記録
+        const initUrl = new URL(window.location.href);
+        initUrl.searchParams.set('role', role);
+        window.history.replaceState({ view: currentView, cat: selectedCategory, id: selectedMaterialId }, '', initUrl.toString());
 
-        syncUrlState();
         await render();
       } catch (err) {
         document.getElementById('main-view-container').innerHTML = `
           <div style="background:#fef2f2; border:2px solid #ef4444; padding:1.5rem; border-radius:12px; color:#991b1b;">
             <strong>⚠️ 教材目次ファイル（articles/index.json）が見つかりません</strong><br>
-            GitHubのリポジトリ内に <code>articles/index.json</code> と各記事ファイル（例：<code>articles/g-01.json</code>）を作成してください。
+            GitHubのリポジトリ内に <code>articles/index.json</code> と各記事ファイルを作成してください。
           </div>
         `;
       }
     }
 
-    function syncUrlState() {
-      const newUrl = new URL(window.location.href);
-      newUrl.searchParams.set('role', role);
-      if (currentView === 'categories') {
-        newUrl.searchParams.delete('cat');
-        newUrl.searchParams.delete('id');
-      } else if (currentView === 'themes') {
-        newUrl.searchParams.set('cat', selectedCategory);
-        newUrl.searchParams.delete('id');
-      } else if (currentView === 'detail') {
-        newUrl.searchParams.set('cat', selectedCategory);
-        newUrl.searchParams.set('id', selectedMaterialId);
-      }
-      window.history.replaceState({}, '', newUrl.toString());
+    function openCategory(catKey) {
+      navigateTo('themes', catKey, null);
     }
 
-    async function openCategory(catKey) {
-      selectedCategory = catKey;
-      currentView = 'themes';
-      syncUrlState();
-      await render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function backToCategories() {
+      navigateTo('categories', null, null);
     }
 
-    async function backToCategories() {
-      selectedCategory = null;
-      selectedMaterialId = null;
-      currentView = 'categories';
-      syncUrlState();
-      await render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function openMaterial(matId) {
+      navigateTo('detail', selectedCategory, matId);
     }
 
-    async function openMaterial(matId) {
-      selectedMaterialId = matId;
-      currentView = 'detail';
-      syncUrlState();
-      await render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    async function backToThemes() {
-      selectedMaterialId = null;
-      currentView = 'themes';
-      syncUrlState();
-      await render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function backToThemes() {
+      navigateTo('themes', selectedCategory, null);
     }
 
     function toggleEnglish() {
@@ -560,7 +572,6 @@
       document.body.classList.toggle('hide-en', !showEn);
     }
 
-    // 個別記事ファイル（articles/{id}.json）を必要な時だけ取得
     async function fetchArticleDetail(id) {
       if (articleCache[id]) return articleCache[id];
       const res = await fetch(`articles/${id}.json?v=` + Date.now());
@@ -573,7 +584,6 @@
     async function render() {
       const container = document.getElementById('main-view-container');
 
-      // 画面1：大カテゴリー選択
       if (currentView === 'categories') {
         const cardsHtml = CATEGORIES.map(cat => {
           const count = articleIndex.filter(m => m.category === cat.key).length;
@@ -601,7 +611,6 @@
         return;
       }
 
-      // 画面2：テーマ一覧（左上に戻るボタン ＋ 実写写真付き横長ブロック）
       if (currentView === 'themes') {
         const catInfo = CATEGORIES.find(c => c.key === selectedCategory);
         const list = articleIndex.filter(m => m.category === selectedCategory);
@@ -642,7 +651,6 @@
         return;
       }
 
-      // 画面3：個別記事の本文ビューア（articles/{id}.json を動的読み込み）
       if (currentView === 'detail') {
         container.innerHTML = `<div class="loading-box">記事を読み込んでいます... / Loading Article...</div>`;
         try {
