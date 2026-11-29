@@ -1,0 +1,30 @@
+{
+  "id": "l-02",
+  "category": "life",
+  "level": "初級",
+  "levelEn": "Beginner",
+  "date": "Life 02",
+  "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Crect width='800' height='450' fill='%23fef2f2'/%3E%3Crect x='240' y='82' width='320' height='285' rx='28' fill='%23fff' stroke='%23ef4444' stroke-width='8'/%3E%3Cpath d='M400 152 L400 296 M330 224 L470 224' stroke='%23ef4444' stroke-width='32' stroke-linecap='round'/%3E%3C/svg%3E",
+  "titleRuby": "<ruby>日本<rt>にほん</rt></ruby>の<ruby>病院<rt>びょういん</rt></ruby>・<ruby>薬局<rt>やっきょく</rt></ruby>で<ruby>自分<rt>じぶん</rt></ruby>の<ruby>症状<rt>しょうじょう</rt></ruby>を<ruby>正確<rt>せいかく</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>えるフレーズ<ruby>集<rt>しゅう</rt></ruby>",
+  "titleEn": "Explaining Symptoms at a Japanese Hospital or Pharmacy",
+  "sections": [
+    {
+      "headingJa": "病院で使える表現",
+      "headingEn": "Useful Medical Phrases",
+      "ruby": "「<ruby>昨日<rt>きのう</rt></ruby>から<ruby>喉<rt>のど</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>くて、<ruby>熱<rt>ねつ</rt></ruby>があります。」「<ruby>咳<rt>せき</rt></ruby>と<ruby>鼻水<rt>はなみず</rt></ruby>が<ruby>出<rt>で</rt></ruby>ます。」「<ruby>薬<rt>くすり</rt></ruby>のアレルギーはありません。」",
+      "en": "'My throat has hurt since yesterday and I have a fever.' / 'I have no drug allergies.'"
+    }
+  ],
+  "vocab": [
+    { "word": "熱がある（ねつがある）", "meaning": "To have a fever" },
+    { "word": "処方箋（しょほうせん）", "meaning": "Prescription" }
+  ],
+  "discussionRuby": [
+    "お<ruby>医者<rt>いしゃ</rt></ruby>さん<ruby>役<rt>やく</rt></ruby>（<ruby>先生<rt>せんせい</rt></ruby>）と<ruby>患者<rt>かんじゃ</rt></ruby>さん<ruby>役<rt>やく</rt></ruby>（<ruby>生徒<rt>せいと</rt></ruby>）で<ruby>診察<rt>しんさつ</rt></ruby>のロールプレイをしましょう！"
+  ],
+  "discussionEn": [
+    "Roleplay a doctor's visit together!"
+  ],
+  "teacherGuideJa": "日本在住の留学生やご家族に大変喜ばれる実践的なサバイバル日本語です。",
+  "teacherGuideEn": "Invaluable survival Japanese for learners living in Japan."
+}
