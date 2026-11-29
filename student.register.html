@@ -85,9 +85,27 @@
     .req-badge { background: #dc2626; color: #fff; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 4px; margin-left: 0.4rem; }
     .opt-badge { background: #78716c; color: #fff; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 4px; margin-left: 0.4rem; }
     .form-control {
-      width: 100%; padding: 0.65rem 0.85rem; border: 1px solid #d6d3d1;
-      border-radius: 8px; font-size: 0.95rem;
+      width: 100%; padding: 0.65rem 0.85rem; border: 1.5px solid #d6d3d1;
+      border-radius: 8px; font-size: 0.95rem; transition: border-color 0.2s, box-shadow 0.2s;
     }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+    }
+    /* 未入力時のやさしいハイライト表示 */
+    .field-highlight {
+      border-color: #f59e0b !important;
+      background-color: #fffbeb !important;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22) !important;
+    }
+    .agree-highlight {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+    }
+
     .card-security-box {
       background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px;
       padding: 1rem; margin-top: 1.1rem;
@@ -98,7 +116,64 @@
     .btn-submit {
       width: 100%; padding: 0.95rem; background: var(--primary); color: #fff; border: none;
       border-radius: 10px; font-size: 1.08rem; font-weight: bold; cursor: pointer; margin-top: 1.4rem;
+      transition: background 0.2s;
     }
+    .btn-submit:hover { background: var(--primary-dark); }
+
+    /* やさしい案内ポップアップモーダル */
+    .val-modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(28, 25, 23, 0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 300;
+      padding: 1rem;
+    }
+    .val-modal {
+      background: #fff;
+      border: 2.5px solid var(--primary);
+      border-radius: 16px;
+      padding: 1.7rem 1.6rem;
+      max-width: 460px;
+      width: 100%;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.16);
+      text-align: center;
+    }
+    .val-modal-icon { font-size: 2.4rem; margin-bottom: 0.4rem; }
+    .val-modal h3 { font-size: 1.2rem; color: var(--text-main); margin-bottom: 0.45rem; }
+    .val-modal-lead { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.95rem; }
+    .val-missing-list {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 0.85rem 1.1rem;
+      text-align: left;
+      margin-bottom: 1.2rem;
+      list-style: none;
+    }
+    .val-missing-list li {
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: #92400e;
+      padding: 0.22rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .val-modal-btn {
+      width: 100%;
+      padding: 0.85rem;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .val-modal-btn:hover { background: var(--primary-dark); }
 
     @media (max-width: 640px) {
       header { padding: 0.65rem 0.9rem; }
@@ -190,20 +265,20 @@
       <h2 id="form-title">✨ 生徒アカウント新規登録（無料）</h2>
       <p class="form-sub" id="form-sub">登録後すぐに先生のスケジュール確認・授業予約が可能になります。</p>
 
-      <form onsubmit="handleRegister(event)">
+      <form novalidate onsubmit="handleRegister(event)">
         <div class="form-group">
           <label id="lbl-name">お名前（ニックネーム可）<span class="req-badge">必須</span></label>
-          <input type="text" id="reg-name" class="form-control draft-input" placeholder="例：Jocelyn（ジョスリン）" required>
+          <input type="text" id="reg-name" class="form-control draft-input" placeholder="例：Jocelyn（ジョスリン）">
         </div>
 
         <div class="form-group">
           <label id="lbl-email">メールアドレス（予約確定通知・Zoomリンク送付先）<span class="req-badge">必須</span></label>
-          <input type="email" id="reg-email" class="form-control draft-input" value="shun.sk.kodama@gmail.com" required>
+          <input type="email" id="reg-email" class="form-control draft-input" value="shun.sk.kodama@gmail.com">
         </div>
 
         <div class="form-group">
           <label id="lbl-pass">パスワード<span class="req-badge">必須</span></label>
-          <input type="password" id="reg-pass" class="form-control draft-input" placeholder="8文字以上の英数字" value="password123" required>
+          <input type="password" id="reg-pass" class="form-control draft-input" placeholder="8文字以上の英数字" value="password123">
         </div>
 
         <div class="form-group">
@@ -233,9 +308,9 @@
           </div>
         </div>
 
-        <div style="margin-top: 1.1rem; font-size: 0.82rem;">
-          <label style="display:flex; align-items:center; gap:0.5rem;">
-            <input type="checkbox" id="reg-agree" class="draft-input" required checked>
+        <div id="agree-wrapper" style="margin-top: 1.1rem; font-size: 0.82rem; transition: 0.2s;">
+          <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+            <input type="checkbox" id="reg-agree" class="draft-input" checked>
             <span id="lbl-agree"><strong>利用規約</strong> および <strong>プライバシーポリシー</strong> に同意する</span>
           </label>
         </div>
@@ -245,12 +320,23 @@
     </div>
   </div>
 
+  <!-- やさしい入力案内ポップアップ -->
+  <div class="val-modal-overlay" id="validation-modal">
+    <div class="val-modal">
+      <div class="val-modal-icon">💡</div>
+      <h3 id="val-modal-title">あと少しで登録が完了します</h3>
+      <p class="val-modal-lead" id="val-modal-lead">スムーズな授業予約・ご連絡のため、以下の項目をご入力ください。</p>
+      <ul class="val-missing-list" id="val-missing-list"></ul>
+      <button type="button" class="val-modal-btn" id="val-modal-btn" onclick="closeValidationModal()">入力画面に戻って修正する</button>
+    </div>
+  </div>
+
   <script>
     const STORAGE_KEY = "kotohogi_demo_state_v4";
     const DRAFT_KEY = "kotohogi_student_register_draft_v1";
     let regLang = 'ja';
+    let firstInvalidElement = null;
 
-    // フォームの入力値を下書き保存・復元する関数
     function saveFormDraft() {
       const draft = {
         name: document.getElementById('reg-name').value,
@@ -281,13 +367,19 @@
       } catch (e) {}
     }
 
-    // 入力イベントを監視して即座に下書き保存
     document.querySelectorAll('.draft-input').forEach(el => {
-      el.addEventListener('input', saveFormDraft);
-      el.addEventListener('change', saveFormDraft);
+      el.addEventListener('input', () => {
+        el.classList.remove('field-highlight');
+        if (el.id === 'reg-agree') document.getElementById('agree-wrapper').classList.remove('agree-highlight');
+        saveFormDraft();
+      });
+      el.addEventListener('change', () => {
+        el.classList.remove('field-highlight');
+        if (el.id === 'reg-agree') document.getElementById('agree-wrapper').classList.remove('agree-highlight');
+        saveFormDraft();
+      });
     });
 
-    // ① リフレッシュ時の状態保持 & ② ブラウザの戻る/進むボタン対応
     function syncUrlHistory(push = true) {
       const url = new URL(window.location.href);
       if (regLang === 'en') {
@@ -399,12 +491,93 @@
       syncUrlHistory(true);
     }
 
+    function showValidationModal(missingItems, firstEl) {
+      const isJa = regLang === 'ja';
+      firstInvalidElement = firstEl;
+
+      document.getElementById('val-modal-title').textContent = isJa
+        ? "あと少しで登録が完了します"
+        : "Just a few more details needed";
+      document.getElementById('val-modal-lead').textContent = isJa
+        ? "スムーズな授業予約・ご連絡のため、以下の項目をご入力ください。"
+        : "Please complete the following items so we can send your lesson confirmations smoothly:";
+      document.getElementById('val-modal-btn').textContent = isJa
+        ? "入力画面に戻って修正する"
+        : "Back to Form";
+
+      const listEl = document.getElementById('val-missing-list');
+      listEl.innerHTML = missingItems.map(item => `<li><span>✏️</span><span>${item}</span></li>`).join('');
+
+      document.getElementById('validation-modal').style.display = 'flex';
+    }
+
+    function closeValidationModal() {
+      document.getElementById('validation-modal').style.display = 'none';
+      if (firstInvalidElement) {
+        firstInvalidElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => {
+          firstInvalidElement.focus();
+        }, 250);
+      }
+    }
+
     function handleRegister(e) {
       e.preventDefault();
-      const name = document.getElementById('reg-name').value.trim();
-      const email = document.getElementById('reg-email').value.trim();
-      const country = document.getElementById('reg-country').value;
+      const isJa = regLang === 'ja';
+
+      // ハイライトを一旦リセット
+      document.querySelectorAll('.field-highlight').forEach(el => el.classList.remove('field-highlight'));
+      document.getElementById('agree-wrapper').classList.remove('agree-highlight');
+
+      const nameEl = document.getElementById('reg-name');
+      const emailEl = document.getElementById('reg-email');
+      const passEl = document.getElementById('reg-pass');
+      const countryEl = document.getElementById('reg-country');
+      const agreeEl = document.getElementById('reg-agree');
+
+      const name = nameEl.value.trim();
+      const email = emailEl.value.trim();
+      const pass = passEl.value.trim();
+      const country = countryEl.value.trim();
       const cardInput = document.getElementById('reg-card-num').value.trim();
+
+      const missing = [];
+      let firstInvalid = null;
+
+      if (!name) {
+        missing.push(isJa ? "お名前（ニックネーム可）" : "Your Name (Nickname OK)");
+        nameEl.classList.add('field-highlight');
+        if (!firstInvalid) firstInvalid = nameEl;
+      }
+
+      if (!email || !email.includes('@')) {
+        missing.push(isJa ? "メールアドレス（正しい形式で入力してください）" : "Valid Email Address");
+        emailEl.classList.add('field-highlight');
+        if (!firstInvalid) firstInvalid = emailEl;
+      }
+
+      if (!pass || pass.length < 8) {
+        missing.push(isJa ? "パスワード（8文字以上の英数字）" : "Password (8+ characters)");
+        passEl.classList.add('field-highlight');
+        if (!firstInvalid) firstInvalid = passEl;
+      }
+
+      if (!country) {
+        missing.push(isJa ? "出身国・地域 / 母語" : "Country / Native Language");
+        countryEl.classList.add('field-highlight');
+        if (!firstInvalid) firstInvalid = countryEl;
+      }
+
+      if (!agreeEl.checked) {
+        missing.push(isJa ? "利用規約・プライバシーポリシーへの同意チェック" : "Agreement to Terms & Privacy Policy");
+        document.getElementById('agree-wrapper').classList.add('agree-highlight');
+        if (!firstInvalid) firstInvalid = agreeEl;
+      }
+
+      if (missing.length > 0) {
+        showValidationModal(missing, firstInvalid);
+        return;
+      }
 
       const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
       const state = existing || {
@@ -439,10 +612,10 @@
 
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       sessionStorage.removeItem(DRAFT_KEY);
-      alert(regLang === 'ja'
+      alert(isJa
         ? `ようこそ、${name} さん！会員登録が完了しました。`
         : `Welcome, ${name}! Your registration is complete.`);
-      const langQuery = regLang === 'en' ? '?lang=en' : '';
+      const langQuery = isJa ? '' : '?lang=en';
       window.location.href = `student.html${langQuery}`;
     }
 
