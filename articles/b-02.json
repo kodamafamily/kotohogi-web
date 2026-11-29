@@ -1,0 +1,30 @@
+{
+  "id": "b-02",
+  "category": "business",
+  "level": "上級",
+  "levelEn": "Advanced",
+  "date": "Business 02",
+  "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Crect width='800' height='450' fill='%23fefce8'/%3E%3Ccircle cx='400' cy='175' r='68' fill='%23d97706'/%3E%3Cpath d='M265 385 Q400 265 535 385 Z' fill='%23b45309'/%3E%3Ctext x='400' y='190' font-size='38' font-weight='bold' fill='%23fff' text-anchor='middle' font-family='sans-serif'%3E敬語%3C/text%3E%3C/svg%3E",
+  "titleRuby": "<ruby>間違<rt>まちが</rt></ruby>えやすい「<ruby>尊敬語<rt>そんけいご</rt></ruby>」と「<ruby>謙譲語<rt>けんじょうご</rt></ruby>」をスッキリ<ruby>使<rt>つか</rt></ruby>い<ruby>分<rt>わ</rt></ruby>けよう",
+  "titleEn": "Mastering Honorific (Sonkeigo) vs. Humble (Kenjougo) Expressions",
+  "sections": [
+    {
+      "headingJa": "敬語の基本ルール",
+      "headingEn": "Keigo Rules",
+      "ruby": "<ruby>相手<rt>あいて</rt></ruby>の<ruby>行動<rt>こうどう</rt></ruby>（<ruby>尊敬語<rt>そんけいご</rt></ruby>）：いらっしゃる・おっしゃる・ご<ruby>覧<rt>らん</rt></ruby>になる\n<ruby>自分<rt>じぶん</rt></ruby>の<ruby>行動<rt>こうどう</rt></ruby>（<ruby>謙譲語<rt>けんじょうご</rt></ruby>）：<ruby>伺<rt>うかが</rt></ruby>う・<ruby>申<rt>もう</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げる・<ruby>拝見<rt>はいけん</rt></ruby>する",
+      "en": "Sonkeigo: irassharu, ossharu / Kenjougo: ukagau, moushiageru, haiken suru."
+    }
+  ],
+  "vocab": [
+    { "word": "拝見する（はいけんする）", "meaning": "To humbly look at" },
+    { "word": "伺う（うかがう）", "meaning": "To humbly visit/ask" }
+  ],
+  "discussionRuby": [
+    "<ruby>取引先<rt>とりひきさき</rt></ruby>との<ruby>打<rt>う</rt></ruby>ち<ruby>合<rt>あ</rt></ruby>わせを<ruby>想定<rt>そうてい</rt></ruby>して<ruby>敬語<rt>けいご</rt></ruby>ロールプレイをしましょう！"
+  ],
+  "discussionEn": [
+    "Roleplay a client meeting using proper keigo!"
+  ],
+  "teacherGuideJa": "実際の職場でよく使うフレーズに絞って反復練習しましょう。",
+  "teacherGuideEn": "Focus on practical workplace keigo phrases."
+}
